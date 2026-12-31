@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://onrender.com"; // Replace this with your Koyeb cloud URL when deployed.
+const API_BASE_URL = "https://kerala-transit-live.onrender.com"; // Replace this with your Koyeb cloud URL when deployed.
 
 const STOPS_STORAGE_KEY = "kerala_transit_stops";
 const ARRIVALS_STORAGE_PREFIX = "kerala_transit_arrivals_";
