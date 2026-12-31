@@ -1,0 +1,7 @@
+stop_code,name_en,name_ml,district,pincode,lat,lon,stop_type
+KYM-KSRTC,Kayamkulam KSRTC Stand,കായംകുളം കെ.എസ്.ആർ.ടി.സി,Alappuzha,690502,9.1726,76.5015,bus_stop
+HPD-KSRTC,Haripad KSRTC Stand,ഹരിപ്പാട് കെ.എസ്.ആർ.ടി.സി,Alappuzha,690514,9.2797,76.4589,bus_stop
+AMP-JN,Ambalapuzha Junction,അമ്പലപ്പുഴ ജംഗ്ഷൻ,Alappuzha,688561,9.3812,76.3688,bus_stop
+ALP-KSRTC,Alappuzha KSRTC Stand,ആലപ്പുഴ കെ.എസ്.ആർ.ടി.സി,Alappuzha,688001,9.4981,76.3388,bus_stop
+CTL-STAND,Cherthala Bus Stand,ചേർത്തല ബസ് സ്റ്റാൻഡ്,Alappuzha,688524,9.6845,76.3364,bus_stop
+VYT-HUB,Vyttila Mobility Hub,വൈറ്റില മൊബിലിറ്റി ഹബ്,Ernakulam,682019,9.9685,76.3182,bus_stop

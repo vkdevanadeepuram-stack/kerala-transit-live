@@ -1,0 +1,8 @@
+{
+  "name": "Kerala Transit Live",
+  "short_name": "Transit KL",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e"
+}

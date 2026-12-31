@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="description" content="Live transit arrivals and crowd-powered updates for Kerala commuters.">
+    <title>Kerala Transit Live</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Kerala Transit Live home" data-i18n-aria-label="homeLabel">
+        <span class="brand-mark" aria-hidden="true">KL</span>
+        <span class="brand-copy">
+          <strong data-i18n="appName">Kerala Transit Live</strong>
+          <span data-i18n="tagline">Your journey, in real time</span>
+        </span>
+      </a>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Malayalam">
+        EN / മലയാളം
+      </button>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow" data-i18n="eyebrow">TRANSIT, MADE SIMPLE</p>
+        <h1 id="page-title" data-i18n="pageTitle">Where are you headed?</h1>
+        <p class="intro-copy" data-i18n="introCopy">Find your next bus, train or ferry across Kerala.</p>
+      </section>
+
+      <section class="search-panel" aria-label="Journey search" data-i18n-aria-label="journeySearch">
+        <div class="stop-field">
+          <label for="from-stop" data-i18n="fromLabel">From Stop (പുറപ്പെടുന്ന സ്ഥലം)</label>
+          <select id="from-stop" name="from-stop">
+            <option value="" data-i18n="selectStop">Choose a stop</option>
+          </select>
+        </div>
+        <button class="swap-button" id="swap-stops" type="button" aria-label="Swap stops" title="Swap stops">
+          <span aria-hidden="true">⇄</span>
+        </button>
+        <div class="stop-field">
+          <label for="to-stop" data-i18n="toLabel">To Stop (എത്തിച്ചേരുന്ന സ്ഥലം)</label>
+          <select id="to-stop" name="to-stop">
+            <option value="" data-i18n="selectStop">Choose a stop</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="results-section" aria-labelledby="results-title" aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow" data-i18n="resultsEyebrow">UP NEXT</p>
+            <h2 id="results-title" data-i18n="resultsTitle">Live arrivals</h2>
+          </div>
+          <span class="connection-indicator" id="connection-indicator">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span data-i18n="ready">Ready</span>
+          </span>
+        </div>
+        <p class="results-message" id="results-message" data-i18n="chooseStops">
+          Choose your departure and destination to see arrivals.
+        </p>
+        <div class="arrival-list" id="arrival-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-symbol" aria-hidden="true">✳</span>
+      <span data-i18n="footer">Built for Kerala. Updated by commuters.</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

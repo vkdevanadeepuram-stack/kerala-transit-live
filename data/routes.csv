@@ -1,0 +1,2 @@
+route_number,name_en,name_ml,mode,stop_sequence_list,distances_km_list,mins_from_origin_list
+FP-205,Kayamkulam - Ernakulam Fast Passenger,കായംകുളം - എറണാകുളം ഫാസ്റ്റ് പാസഞ്ചർ,ksrtc,KYM-KSRTC|HPD-KSRTC|AMP-JN|ALP-KSRTC|CTL-STAND|VYT-HUB,0|14.5|28.0|42.0|64.5|96.0,0|20|40|60|95|145
