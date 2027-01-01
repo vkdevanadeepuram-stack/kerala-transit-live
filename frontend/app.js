@@ -1,5 +1,4 @@
 const API_BASE_URL = "https://kerala-transit-live.onrender.com"; // Replace this with your Koyeb cloud URL when deployed.
-const SHARE_URL = "https://kerala-transit-live.pages.dev";
 
 const STOPS_STORAGE_KEY = "kerala_transit_stops";
 const ARRIVALS_STORAGE_PREFIX = "kerala_transit_arrivals_";
@@ -1410,12 +1409,13 @@ function setupStopSearch() {
 
 async function shareApp() {
   const message = text("shareMessage");
+  const shareUrl = window.location.origin;
   if (navigator.share) {
     try {
       await navigator.share({
         title: text("appName"),
         text: message,
-        url: SHARE_URL
+        url: shareUrl
       });
       return;
     } catch (error) {
@@ -1430,7 +1430,7 @@ async function shareApp() {
     if (!navigator.clipboard || !navigator.clipboard.writeText) {
       throw new Error("Clipboard access is unavailable.");
     }
-    await navigator.clipboard.writeText(`${message} ${SHARE_URL}`);
+    await navigator.clipboard.writeText(`${message} ${shareUrl}`);
     showToast(text("shareCopied"));
   } catch (error) {
     console.error("Could not copy the Saathi Transit share link:", error);
