@@ -1,6 +1,6 @@
 {
-  "name": "Kerala Transit Live",
-  "short_name": "Transit KL",
+  "name": "Saathi Transit",
+  "short_name": "Saathi Transit",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",

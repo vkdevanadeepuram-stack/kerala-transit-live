@@ -1,4 +1,5 @@
 const API_BASE_URL = "https://kerala-transit-live.onrender.com"; // Replace this with your Koyeb cloud URL when deployed.
+const SHARE_URL = "https://kerala-transit-live.pages.dev";
 
 const STOPS_STORAGE_KEY = "kerala_transit_stops";
 const ARRIVALS_STORAGE_PREFIX = "kerala_transit_arrivals_";
@@ -36,10 +37,10 @@ function getDeviceId() {
 const DEVICE_ID = getDeviceId();
 const translations = {
   en: {
-    appName: "Kerala Transit Live",
-    homeLabel: "Kerala Transit Live home",
+    appName: "Saathi Transit",
+    homeLabel: "Saathi Transit home",
     journeySearch: "Journey search",
-    tagline: "Your journey, in real time",
+    tagline: "Every Bus. Every Train. Live & Local.",
     eyebrow: "TRANSIT, MADE SIMPLE",
     pageTitle: "Where are you headed?",
     introCopy: "Find your next bus, train or ferry across Kerala.",
@@ -73,6 +74,10 @@ const translations = {
     gpsUnavailable: "Your location could not be read. Check GPS and try again.",
     checkInFailed: "Check-in failed. Please try again.",
     switchLanguage: "Switch to Malayalam",
+    shareApp: "Share",
+    shareMessage: "Discover Saathi Transit — Every Bus. Every Train. Live & Local.",
+    shareCopied: "Saathi Transit link copied.",
+    shareFailed: "Could not share the Saathi Transit link.",
     swapStops: "Swap stops",
     modePrivate: "Private",
     modeRail: "Rail",
@@ -100,10 +105,10 @@ const translations = {
     voiceError: "Voice search could not start. Please try again."
   },
   ml: {
-    appName: "കേരള ട്രാൻസിറ്റ് ലൈവ്",
-    homeLabel: "കേരള ട്രാൻസിറ്റ് ലൈവ് ഹോം",
+    appName: "സാഥി ട്രാൻസിറ്റ്",
+    homeLabel: "സാഥി ട്രാൻസിറ്റ് ഹോം",
     journeySearch: "യാത്ര തിരയുക",
-    tagline: "നിങ്ങളുടെ യാത്ര, തത്സമയം",
+    tagline: "എല്ലാ ബസ്സും ട്രെയിനും — തത്സമയ വിവരങ്ങൾ.",
     eyebrow: "യാത്ര ഇനി ലളിതം",
     pageTitle: "എങ്ങോട്ടാണ് യാത്ര?",
     introCopy: "കേരളത്തിലുടനീളമുള്ള ബസ്, ട്രെയിൻ, ഫെറി വിവരങ്ങൾ കണ്ടെത്തൂ.",
@@ -137,6 +142,10 @@ const translations = {
     gpsUnavailable: "ലൊക്കേഷൻ ലഭിച്ചില്ല. GPS പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
     checkInFailed: "ചെക്ക്-ഇൻ പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.",
     switchLanguage: "Switch to English",
+    shareApp: "പങ്കിടുക",
+    shareMessage: "സാഥി ട്രാൻസിറ്റ് — എല്ലാ ബസ്സും ട്രെയിനും — തത്സമയ വിവരങ്ങൾ.",
+    shareCopied: "സാഥി ട്രാൻസിറ്റ് ലിങ്ക് പകർത്തി.",
+    shareFailed: "സാഥി ട്രാൻസിറ്റ് ലിങ്ക് പങ്കിടാനായില്ല.",
     swapStops: "സ്റ്റോപ്പുകൾ മാറ്റുക",
     modePrivate: "സ്വകാര്യ ബസ്",
     modeRail: "റെയിൽ",
@@ -172,6 +181,7 @@ const resultsMessage = document.querySelector("#results-message");
 const connectionIndicator = document.querySelector("#connection-indicator");
 const toast = document.querySelector("#toast");
 const languageToggle = document.querySelector("#language-toggle");
+const shareButton = document.querySelector("#share-app");
 let currentLanguage = "en";
 let availableStops = [];
 let searchableStops = [];
@@ -1131,8 +1141,39 @@ function setupStopSearch() {
   });
 }
 
+async function shareApp() {
+  const message = text("shareMessage");
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: text("appName"),
+        text: message,
+        url: SHARE_URL
+      });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") {
+        return;
+      }
+      console.error("Could not open the Saathi Transit share sheet:", error);
+    }
+  }
+
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      throw new Error("Clipboard access is unavailable.");
+    }
+    await navigator.clipboard.writeText(`${message} ${SHARE_URL}`);
+    showToast(text("shareCopied"));
+  } catch (error) {
+    console.error("Could not copy the Saathi Transit share link:", error);
+    showToast(text("shareFailed"), true);
+  }
+}
+
 function setLanguage(language) {
   currentLanguage = language;
+  document.title = text("appName");
   document.documentElement.lang = language;
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
@@ -1172,6 +1213,7 @@ document.querySelector("#swap-stops").addEventListener("click", () => {
   loadArrivals();
 });
 
+shareButton.addEventListener("click", shareApp);
 fromStopSelect.addEventListener("change", loadArrivals);
 toStopSelect.addEventListener("change", loadArrivals);
 languageToggle.addEventListener("click", () => {

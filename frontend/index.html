@@ -5,23 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0f766e">
     <meta name="description" content="Live transit arrivals and crowd-powered updates for Kerala commuters.">
-    <title>Kerala Transit Live</title>
+    <title>Saathi Transit</title>
     <link rel="manifest" href="./manifest.json">
     <link rel="stylesheet" href="./style.css">
     <script src="./app.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="./" aria-label="Kerala Transit Live home" data-i18n-aria-label="homeLabel">
-        <span class="brand-mark" aria-hidden="true">KL</span>
+      <a class="brand" href="./" aria-label="Saathi Transit home" data-i18n-aria-label="homeLabel">
+        <svg class="brand-emblem" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M8 41c6-6 8-14 10-27M27 41c6-6 8-14 10-27" fill="none" stroke="#0F766E" stroke-linecap="round" stroke-width="5"/>
+          <path d="M17 34h3m2-10h3m2-10h3" fill="none" stroke="#F59E0B" stroke-linecap="round" stroke-width="2.5"/>
+          <path d="M13 13c5-6 12-9 21-8m-5-3 5 3-4 5" fill="none" stroke="#F59E0B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+        </svg>
         <span class="brand-copy">
-          <strong data-i18n="appName">Kerala Transit Live</strong>
-          <span data-i18n="tagline">Your journey, in real time</span>
+          <strong data-i18n="appName">Saathi Transit</strong>
+          <span data-i18n="tagline">Every Bus. Every Train. Live &amp; Local.</span>
         </span>
       </a>
-      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Malayalam">
-        EN / മലയാളം
-      </button>
+      <div class="header-actions">
+        <button class="share-button" id="share-app" type="button" aria-label="Share Saathi Transit" data-i18n-aria-label="shareApp">
+          <span aria-hidden="true">↗</span>
+          <span data-i18n="shareApp">Share</span>
+        </button>
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Malayalam">
+          EN / മലയാളം
+        </button>
+      </div>
     </header>
 
     <main class="page-shell">
@@ -126,6 +136,7 @@
     <footer class="site-footer">
       <span class="footer-symbol" aria-hidden="true">✳</span>
       <span data-i18n="footer">Built for Kerala. Updated by commuters.</span>
+      <span class="footer-initiative">A Saathi Public Mobility Initiative • സൗജന്യ പൊതുയാത്രാ സഹായി</span>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
