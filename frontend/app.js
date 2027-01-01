@@ -3,6 +3,8 @@ const API_BASE_URL = "https://kerala-transit-live.onrender.com"; // Replace this
 const STOPS_STORAGE_KEY = "kerala_transit_stops";
 const ARRIVALS_STORAGE_PREFIX = "kerala_transit_arrivals_";
 const DEVICE_ID_STORAGE_KEY = "kerala_transit_device_id";
+const RAILWAY_STATION_SEARCH_RADIUS_KM = 100;
+const OTHER_STOP_SEARCH_RADIUS_KM = 10;
 
 function createDeviceId() {
   if (crypto.randomUUID) {
@@ -106,6 +108,7 @@ const translations = {
     nearMeTimeout: "Location lookup timed out. Please try again.",
     nearMeUnsupported: "Location is not available in this browser.",
     nearMeNoStops: "No stops with valid location data are available nearby.",
+    noRailwayStationWithin100Km: "No Railway Station within 100 KM",
     distanceMeters: "{distance} m away",
     distanceKilometers: "{distance} km away",
     voiceSearch: "Search by voice",
@@ -185,6 +188,7 @@ const translations = {
     nearMeTimeout: "ലൊക്കേഷൻ കണ്ടെത്താൻ സമയപരിധി കഴിഞ്ഞു. വീണ്ടും ശ്രമിക്കുക.",
     nearMeUnsupported: "ഈ ബ്രൗസറിൽ ലൊക്കേഷൻ ലഭ്യമല്ല.",
     nearMeNoStops: "സമീപ സ്റ്റോപ്പുകൾക്ക് സാധുവായ ലൊക്കേഷൻ വിവരങ്ങൾ ലഭ്യമല്ല.",
+    noRailwayStationWithin100Km: "100 കി.മീ. പരിധിയിൽ റെയിൽവേ സ്റ്റേഷൻ ഇല്ല",
     distanceMeters: "{distance} മീറ്റർ അകലെ",
     distanceKilometers: "{distance} കി.മീ. അകലെ",
     voiceSearch: "ശബ്ദം ഉപയോഗിച്ച് തിരയുക",
@@ -242,6 +246,9 @@ const stopSearchFields = [
     activeIndex: -1
   }
 ];
+const fromStopSearchField = stopSearchFields.find(
+  (field) => field.select === fromStopSelect
+);
 
 function text(key, values = {}) {
   const template = translations[currentLanguage][key] || translations.en[key] || key;
@@ -317,6 +324,16 @@ function isStopAllowed(stop) {
   return true;
 }
 
+function hasActiveRoutes(stop) {
+  return stop.has_routes === true || stop.has_routes === 1;
+}
+
+function isGenericDirectionalStop(stop) {
+  return [stop.name_en, stop.name_ml].some((name) =>
+    /^\s*to\s+/i.test(String(name || ""))
+  );
+}
+
 function formatReachabilityBadge(entry) {
   const distance = entry.roadKm < 1
     ? text("reachabilityMeters", { distance: Math.round(entry.roadKm * 1000) })
@@ -332,8 +349,22 @@ function formatReachabilityBadge(entry) {
 
 function findNearestStops(userLat, userLon) {
   const nearest = [];
+  const activeRouteStopsWithinRange = [];
+  const insertByDistance = (entries, entry) => {
+    let index = 0;
+    while (index < entries.length && entries[index].distanceM <= entry.distanceM) {
+      index += 1;
+    }
+    if (index < 5) {
+      entries.splice(index, 0, entry);
+      if (entries.length > 5) {
+        entries.pop();
+      }
+    }
+  };
+
   for (const stop of availableStops) {
-    if (!isStopAllowed(stop)) {
+    if (!isStopAllowed(stop) || isGenericDirectionalStop(stop)) {
       continue;
     }
     if (stop.lat === null || stop.lat === "" || stop.lon === null || stop.lon === "") {
@@ -360,38 +391,61 @@ function findNearestStops(userLat, userLon) {
       Math.ceil((roadKm / (walking ? 4.5 : 25)) * 60)
     );
     const distanceM = roadKm * 1000;
-    let index = 0;
-    while (index < nearest.length && nearest[index].distanceM <= distanceM) {
-      index += 1;
-    }
-    if (index < 5) {
-      nearest.splice(index, 0, {
-        stop,
-        distanceM,
-        roadKm,
-        travelMins,
-        travelMode: walking ? "walk" : "ride"
-      });
-      if (nearest.length > 5) {
-        nearest.pop();
-      }
+    const entry = {
+      stop,
+      distanceM,
+      haversineKm,
+      roadKm,
+      travelMins,
+      travelMode: walking ? "walk" : "ride"
+    };
+    insertByDistance(nearest, entry);
+    const activeRouteRadiusKm =
+      stop.stop_type === "rail_station"
+        ? RAILWAY_STATION_SEARCH_RADIUS_KM
+        : OTHER_STOP_SEARCH_RADIUS_KM;
+    if (hasActiveRoutes(stop) && haversineKm <= activeRouteRadiusKm) {
+      insertByDistance(activeRouteStopsWithinRange, entry);
     }
   }
-  return nearest;
+
+  if (activeRouteStopsWithinRange.length === 0) {
+    return nearest;
+  }
+
+  const activeRouteStopIds = new Set(
+    activeRouteStopsWithinRange.map((entry) => String(entry.stop.stop_id))
+  );
+  return [
+    ...activeRouteStopsWithinRange,
+    ...nearest
+      .filter((entry) => !activeRouteStopIds.has(String(entry.stop.stop_id)))
+      .slice(0, 5 - activeRouteStopsWithinRange.length)
+  ];
 }
 
 function findStopMatches(query) {
   const normalizedQuery = normalizeStopQuery(query);
   if (!normalizedQuery) {
     return searchableStops
-      .filter((entry) => isStopAllowed(entry.stop))
+      .filter(
+        (entry) =>
+          isStopAllowed(entry.stop) &&
+          !isGenericDirectionalStop(entry.stop)
+      )
+      .sort(
+        (left, right) =>
+          Number(hasActiveRoutes(right.stop)) -
+            Number(hasActiveRoutes(left.stop)) ||
+          left.sortName.localeCompare(right.sortName)
+      )
       .slice(0, 8)
       .map((entry) => entry.stop);
   }
 
   const topMatches = [];
   for (const entry of searchableStops) {
-    if (!isStopAllowed(entry.stop)) {
+    if (!isStopAllowed(entry.stop) || isGenericDirectionalStop(entry.stop)) {
       continue;
     }
     const exact = entry.names.some((name) => name === normalizedQuery);
@@ -402,21 +456,23 @@ function findStopMatches(query) {
       continue;
     }
 
+    const match = { stop: entry.stop, sortName: entry.sortName, rank };
     let index = 0;
-    while (
-      index < topMatches.length &&
-      (topMatches[index].rank < rank ||
-        (topMatches[index].rank === rank &&
-          topMatches[index].sortName.localeCompare(entry.sortName) <= 0))
-    ) {
+    while (index < topMatches.length) {
+      const current = topMatches[index];
+      const routePriority =
+        Number(hasActiveRoutes(current.stop)) -
+        Number(hasActiveRoutes(match.stop));
+      const matchPriority =
+        current.rank - match.rank ||
+        current.sortName.localeCompare(match.sortName);
+      if (routePriority < 0 || (routePriority === 0 && matchPriority > 0)) {
+        break;
+      }
       index += 1;
     }
     if (index < 8) {
-      topMatches.splice(index, 0, {
-        stop: entry.stop,
-        sortName: entry.sortName,
-        rank
-      });
+      topMatches.splice(index, 0, match);
       if (topMatches.length > 8) {
         topMatches.pop();
       }
@@ -462,6 +518,7 @@ function renderStopSearch(field) {
     const metadata = [secondaryName, stop.district]
       .filter((value) => value && value !== primaryName)
       .join(" · ");
+    const routeLabel = hasActiveRoutes(stop) ? "Live Routes" : "";
     const distanceLabel = distanceM === null
       ? ""
       : entry.travelMins === undefined
@@ -469,11 +526,18 @@ function renderStopSearch(field) {
         : formatReachabilityBadge(entry);
     option.setAttribute(
       "aria-label",
-      [primaryName, metadata, distanceLabel].filter(Boolean).join(", ")
+      [primaryName, metadata, routeLabel, distanceLabel]
+        .filter(Boolean)
+        .join(", ")
     );
     option.append(makeElement("span", "", primaryName));
     if (metadata) {
       option.append(makeElement("span", "stop-search-option-secondary", metadata));
+    }
+    if (routeLabel) {
+      option.append(
+        makeElement("span", "stop-search-route-badge", `● ${routeLabel}`)
+      );
     }
     if (distanceLabel) {
       option.append(makeElement("span", "stop-search-distance", distanceLabel));
@@ -495,6 +559,7 @@ function selectStop(field, stop) {
   field.input.value = getStopName(stop);
   field.nearbyStops = [];
   closeStopSearch(field);
+  field.input.blur();
   updateSearchClearButton(field);
   field.select.dispatchEvent(new Event("change", { bubbles: true }));
 }
@@ -1101,7 +1166,12 @@ async function submitCheckIn(arrival, button) {
   }
 }
 
-function requestNearbyStops(field) {
+function requestNearbyStops() {
+  const field = fromStopSearchField;
+  if (!field || !field.nearButton) {
+    throw new Error("The From Stop search field is unavailable.");
+  }
+
   if (!navigator.geolocation) {
     showToast(text("nearMeUnsupported"), true);
     return;
@@ -1120,23 +1190,40 @@ function requestNearbyStops(field) {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         finish();
-        field.nearbyStops = findNearestStops(
+        const nearbyStops = findNearestStops(
           position.coords.latitude,
           position.coords.longitude
         );
-        if (!field.nearbyStops.length) {
+        if (
+          activeMode === "train" &&
+          !nearbyStops.some(
+            (entry) =>
+              entry.stop.stop_type === "rail_station" &&
+              entry.haversineKm <= RAILWAY_STATION_SEARCH_RADIUS_KM
+          )
+        ) {
+          showToast(text("noRailwayStationWithin100Km"), true);
+          return;
+        }
+        if (!nearbyStops.length) {
           showToast(text("nearMeNoStops"), true);
           return;
         }
 
+        field.nearbyStops = nearbyStops;
         const closest = field.nearbyStops[0];
         userNearestStopId = String(closest.stop.stop_id);
         userTravelMins = closest.travelMins;
         field.select.value = userNearestStopId;
         field.input.value = getStopName(closest.stop);
-        field.input.focus();
-        renderStopSearch(field);
+        closeStopSearch(field);
         field.select.dispatchEvent(new Event("change", { bubbles: true }));
+        if (!toStopSelect.value) {
+          const toField = stopSearchFields.find(
+            (searchField) => searchField.select === toStopSelect
+          );
+          toField?.input.focus();
+        }
         showToast(text("nearbyStopsFound"));
       },
       (error) => {
@@ -1394,7 +1481,7 @@ function setupStopSearch() {
     });
     field.voiceButton.addEventListener("click", () => handleVoiceSearch(field));
     if (field.nearButton) {
-      field.nearButton.addEventListener("click", () => requestNearbyStops(field));
+      field.nearButton.addEventListener("click", requestNearbyStops);
     }
   }
 

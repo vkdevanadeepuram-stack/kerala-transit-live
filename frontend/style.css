@@ -379,6 +379,12 @@ p {
   font-size: 0.72rem;
 }
 
+.stop-search-route-badge {
+  color: #64877d;
+  font-size: 0.65rem;
+  font-weight: 650;
+}
+
 .stop-search-distance {
   display: inline-flex;
   width: max-content;
