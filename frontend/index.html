@@ -33,8 +33,31 @@
 
       <section class="search-panel" aria-label="Journey search" data-i18n-aria-label="journeySearch">
         <div class="stop-field">
-          <label for="from-stop" data-i18n="fromLabel">From Stop (പുറപ്പെടുന്ന സ്ഥലം)</label>
-          <select id="from-stop" name="from-stop">
+          <label for="from-stop-search" data-i18n="fromLabel">From Stop (പുറപ്പെടുന്ന സ്ഥലം)</label>
+          <div class="stop-search-wrapper">
+            <input
+              class="stop-search-input"
+              id="from-stop-search"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="from-stop-options"
+              autocomplete="off"
+              placeholder="Search stops…"
+              data-i18n-placeholder="searchStops"
+            >
+            <div class="stop-search-actions">
+              <button class="stop-search-clear" type="button" aria-label="Clear search" data-i18n-aria-label="clearSearch" disabled>
+                <span aria-hidden="true">×</span>
+              </button>
+              <button class="voice-search-button" type="button" aria-label="Search by voice" data-i18n-aria-label="voiceSearch" aria-pressed="false" hidden>
+                <span aria-hidden="true">🎤</span>
+              </button>
+            </div>
+            <div class="stop-search-options" id="from-stop-options" role="listbox" hidden></div>
+          </div>
+          <select id="from-stop" name="from-stop" aria-hidden="true" tabindex="-1" hidden>
             <option value="" data-i18n="selectStop">Choose a stop</option>
           </select>
         </div>
@@ -42,8 +65,31 @@
           <span aria-hidden="true">⇄</span>
         </button>
         <div class="stop-field">
-          <label for="to-stop" data-i18n="toLabel">To Stop (എത്തിച്ചേരുന്ന സ്ഥലം)</label>
-          <select id="to-stop" name="to-stop">
+          <label for="to-stop-search" data-i18n="toLabel">To Stop (എത്തിച്ചേരുന്ന സ്ഥലം)</label>
+          <div class="stop-search-wrapper">
+            <input
+              class="stop-search-input"
+              id="to-stop-search"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="to-stop-options"
+              autocomplete="off"
+              placeholder="Search stops…"
+              data-i18n-placeholder="searchStops"
+            >
+            <div class="stop-search-actions">
+              <button class="stop-search-clear" type="button" aria-label="Clear search" data-i18n-aria-label="clearSearch" disabled>
+                <span aria-hidden="true">×</span>
+              </button>
+              <button class="voice-search-button" type="button" aria-label="Search by voice" data-i18n-aria-label="voiceSearch" aria-pressed="false" hidden>
+                <span aria-hidden="true">🎤</span>
+              </button>
+            </div>
+            <div class="stop-search-options" id="to-stop-options" role="listbox" hidden></div>
+          </div>
+          <select id="to-stop" name="to-stop" aria-hidden="true" tabindex="-1" hidden>
             <option value="" data-i18n="selectStop">Choose a stop</option>
           </select>
         </div>

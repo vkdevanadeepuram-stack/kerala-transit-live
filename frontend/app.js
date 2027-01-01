@@ -80,7 +80,13 @@ const translations = {
     statusOnRoute: "On Route",
     statusDeparted: "Departed",
     statusScheduled: "Scheduled",
-    stopsCacheFailed: "Stops loaded, but could not be saved for offline use."
+    stopsCacheFailed: "Stops loaded, but could not be saved for offline use.",
+    searchStops: "Search stops…",
+    clearSearch: "Clear stop search",
+    voiceSearch: "Search by voice",
+    voicePermissionDenied: "Microphone permission was denied. Allow access in your browser settings.",
+    voiceNoSpeech: "No speech was detected. Please try again.",
+    voiceError: "Voice search could not start. Please try again."
   },
   ml: {
     appName: "കേരള ട്രാൻസിറ്റ് ലൈവ്",
@@ -127,7 +133,13 @@ const translations = {
     statusOnRoute: "യാത്രയിൽ",
     statusDeparted: "കടന്നുപോയി",
     statusScheduled: "ഷെഡ്യൂൾ",
-    stopsCacheFailed: "സ്റ്റോപ്പുകൾ ലോഡ് ചെയ്തു, പക്ഷേ ഓഫ്‌ലൈനായി സംരക്ഷിക്കാനായില്ല."
+    stopsCacheFailed: "സ്റ്റോപ്പുകൾ ലോഡ് ചെയ്തു, പക്ഷേ ഓഫ്‌ലൈനായി സംരക്ഷിക്കാനായില്ല.",
+    searchStops: "സ്റ്റോപ്പുകൾ തിരയുക…",
+    clearSearch: "സ്റ്റോപ്പ് തിരയൽ മായ്ക്കുക",
+    voiceSearch: "ശബ്ദം ഉപയോഗിച്ച് തിരയുക",
+    voicePermissionDenied: "മൈക്രോഫോൺ അനുമതി ലഭിച്ചില്ല. ബ്രൗസർ ക്രമീകരണങ്ങളിൽ അനുമതി നൽകുക.",
+    voiceNoSpeech: "ശബ്ദം കേൾക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    voiceError: "ശബ്ദ തിരയൽ ആരംഭിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
   }
 };
 
@@ -142,6 +154,28 @@ let currentLanguage = "en";
 let availableStops = [];
 let arrivalRequestNumber = 0;
 let toastTimeout;
+const stopSearchFields = [
+  {
+    select: fromStopSelect,
+    input: document.querySelector("#from-stop-search"),
+    clearButton: document.querySelector("#from-stop-search").parentElement.querySelector(".stop-search-clear"),
+    voiceButton: document.querySelector("#from-stop-search").parentElement.querySelector(".voice-search-button"),
+    options: document.querySelector("#from-stop-options"),
+    wrapper: document.querySelector("#from-stop-search").parentElement,
+    matches: [],
+    activeIndex: -1
+  },
+  {
+    select: toStopSelect,
+    input: document.querySelector("#to-stop-search"),
+    clearButton: document.querySelector("#to-stop-search").parentElement.querySelector(".stop-search-clear"),
+    voiceButton: document.querySelector("#to-stop-search").parentElement.querySelector(".voice-search-button"),
+    options: document.querySelector("#to-stop-options"),
+    wrapper: document.querySelector("#to-stop-search").parentElement,
+    matches: [],
+    activeIndex: -1
+  }
+];
 
 function text(key, values = {}) {
   const template = translations[currentLanguage][key] || translations.en[key] || key;
@@ -170,6 +204,138 @@ function getStopName(stop) {
   const englishName = stop.name_en || stop.name_ml || `Stop ${stop.stop_id}`;
   const malayalamName = stop.name_ml || stop.name_en || `Stop ${stop.stop_id}`;
   return currentLanguage === "ml" ? malayalamName : englishName;
+}
+
+function normalizeStopQuery(value) {
+  return String(value || "")
+    .normalize("NFC")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase();
+}
+
+function findStopMatches(query) {
+  const normalizedQuery = normalizeStopQuery(query);
+  if (!normalizedQuery) {
+    return availableStops.slice(0, 8);
+  }
+
+  return availableStops
+    .map((stop) => {
+      const names = [stop.name_en, stop.name_ml, stop.stop_code]
+        .filter(Boolean)
+        .map(normalizeStopQuery);
+      const exact = names.some((name) => name === normalizedQuery);
+      const startsWith = names.some((name) => name.startsWith(normalizedQuery));
+      const contains = names.some((name) => name.includes(normalizedQuery));
+      return {
+        stop,
+        rank: exact ? 0 : startsWith ? 1 : contains ? 2 : Number.POSITIVE_INFINITY
+      };
+    })
+    .filter((match) => Number.isFinite(match.rank))
+    .sort(
+      (left, right) =>
+        left.rank - right.rank ||
+        String(left.stop.name_en || left.stop.name_ml).localeCompare(
+          String(right.stop.name_en || right.stop.name_ml)
+        )
+    )
+    .slice(0, 8)
+    .map((match) => match.stop);
+}
+
+function updateSearchClearButton(field) {
+  field.clearButton.disabled = field.input.value.length === 0;
+}
+
+function closeStopSearch(field) {
+  field.options.hidden = true;
+  field.input.setAttribute("aria-expanded", "false");
+  field.input.removeAttribute("aria-activedescendant");
+  field.activeIndex = -1;
+}
+
+function renderStopSearch(field) {
+  field.matches = findStopMatches(field.input.value);
+  field.activeIndex = -1;
+  field.options.replaceChildren();
+
+  for (const stop of field.matches) {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.id = `${field.input.id}-option-${stop.stop_id}`;
+    option.className = "stop-search-option";
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", "false");
+    const primaryName = getStopName(stop);
+    const secondaryName =
+      currentLanguage === "ml" ? stop.name_en : stop.name_ml;
+    const metadata = [secondaryName, stop.district]
+      .filter((value) => value && value !== primaryName)
+      .join(" · ");
+    option.setAttribute(
+      "aria-label",
+      [primaryName, metadata].filter(Boolean).join(", ")
+    );
+    option.append(makeElement("span", "", primaryName));
+    if (metadata) {
+      option.append(makeElement("span", "stop-search-option-secondary", metadata));
+    }
+
+    option.addEventListener("pointerdown", (event) => event.preventDefault());
+    option.addEventListener("click", () => selectStop(field, stop));
+    field.options.append(option);
+  }
+
+  const hasOptions = field.matches.length > 0;
+  field.options.hidden = !hasOptions;
+  field.input.setAttribute("aria-expanded", String(hasOptions));
+  updateSearchClearButton(field);
+}
+
+function selectStop(field, stop) {
+  field.select.value = String(stop.stop_id);
+  field.input.value = getStopName(stop);
+  closeStopSearch(field);
+  updateSearchClearButton(field);
+  field.select.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function syncStopSearchInputs() {
+  for (const field of stopSearchFields) {
+    const selectedStop = availableStops.find(
+      (stop) => String(stop.stop_id) === field.select.value
+    );
+    if (selectedStop) {
+      field.input.value = getStopName(selectedStop);
+    } else if (field.select.value) {
+      field.select.value = "";
+    }
+    updateSearchClearButton(field);
+    if (!field.options.hidden) {
+      renderStopSearch(field);
+    }
+  }
+}
+
+function setActiveSearchOption(field, index) {
+  if (!field.matches.length) {
+    return;
+  }
+  field.activeIndex = (index + field.matches.length) % field.matches.length;
+  const activeStop = field.matches[field.activeIndex];
+  const activeId = `${field.input.id}-option-${activeStop.stop_id}`;
+  field.options.querySelectorAll('[role="option"]').forEach((option, optionIndex) => {
+    option.setAttribute("aria-selected", String(optionIndex === field.activeIndex));
+  });
+  field.input.setAttribute("aria-activedescendant", activeId);
+  const activeOption = Array.from(field.options.children).find(
+    (option) => option.id === activeId
+  );
+  if (activeOption) {
+    activeOption.scrollIntoView({ block: "nearest" });
+  }
 }
 
 function normalizeStops(payload) {
@@ -208,6 +374,7 @@ function renderStopOptions() {
   const toValue = toStopSelect.value;
   populateStopSelect(fromStopSelect, fromValue);
   populateStopSelect(toStopSelect, toValue);
+  syncStopSearchInputs();
 }
 
 function setStops(payload) {
@@ -539,6 +706,188 @@ async function submitCheckIn(arrival, button) {
   }
 }
 
+let activeVoiceSession = null;
+let pendingVoiceField = null;
+
+function beginVoiceSearch(field) {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) {
+    return;
+  }
+
+  const recognition = new Recognition();
+  const session = {
+    recognition,
+    field,
+    button: field.voiceButton,
+    receivedResult: false,
+    handledError: false,
+    stopRequested: false
+  };
+  activeVoiceSession = session;
+  session.button.classList.add("listening");
+  session.button.setAttribute("aria-pressed", "true");
+
+  recognition.lang = currentLanguage === "ml" ? "ml-IN" : "en-IN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onresult = (event) => {
+    session.receivedResult = true;
+    const result = event.results && event.results[0];
+    const alternative = result && result[0];
+    const transcript = String((alternative && alternative.transcript) || "")
+      .replace(/[\s.,!?;:।॥。！？،؛]+$/u, "")
+      .trim();
+    if (!transcript) {
+      session.handledError = true;
+      showToast(text("voiceNoSpeech"));
+      return;
+    }
+
+    field.input.value = transcript;
+    field.input.dispatchEvent(new Event("input", { bubbles: true }));
+    const exactMatches = availableStops.filter((stop) =>
+      [stop.name_en, stop.name_ml, stop.stop_code]
+        .filter(Boolean)
+        .some((name) => normalizeStopQuery(name) === normalizeStopQuery(transcript))
+    );
+    const matches = findStopMatches(transcript);
+    if (exactMatches.length === 1) {
+      selectStop(field, exactMatches[0]);
+    } else if (matches.length === 1) {
+      selectStop(field, matches[0]);
+    }
+  };
+
+  recognition.onerror = (event) => {
+    session.handledError = true;
+    if (session.stopRequested) {
+      return;
+    }
+    if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+      showToast(text("voicePermissionDenied"), true);
+    } else if (event.error === "no-speech") {
+      showToast(text("voiceNoSpeech"));
+    } else if (event.error !== "aborted") {
+      showToast(text("voiceError"), true);
+    }
+  };
+
+  recognition.onend = () => {
+    session.button.classList.remove("listening");
+    session.button.setAttribute("aria-pressed", "false");
+    if (activeVoiceSession === session) {
+      activeVoiceSession = null;
+    }
+
+    const nextField = pendingVoiceField;
+    pendingVoiceField = null;
+    if (nextField) {
+      beginVoiceSearch(nextField);
+    } else if (!session.receivedResult && !session.handledError && !session.stopRequested) {
+      showToast(text("voiceNoSpeech"));
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    session.handledError = true;
+    session.button.classList.remove("listening");
+    session.button.setAttribute("aria-pressed", "false");
+    if (activeVoiceSession === session) {
+      activeVoiceSession = null;
+    }
+    console.error("Could not start voice search:", error);
+    showToast(text("voiceError"), true);
+  }
+}
+
+function handleVoiceSearch(field) {
+  if (activeVoiceSession) {
+    if (activeVoiceSession.field === field) {
+      activeVoiceSession.stopRequested = true;
+      activeVoiceSession.recognition.stop();
+    } else {
+      pendingVoiceField = field;
+      activeVoiceSession.stopRequested = true;
+      activeVoiceSession.recognition.stop();
+    }
+    return;
+  }
+  beginVoiceSearch(field);
+}
+
+function setupStopSearch() {
+  const recognitionSupported = Boolean(
+    window.SpeechRecognition || window.webkitSpeechRecognition
+  );
+
+  for (const field of stopSearchFields) {
+    field.voiceButton.hidden = !recognitionSupported;
+    field.input.addEventListener("input", () => {
+      const selectedStop = availableStops.find(
+        (stop) => String(stop.stop_id) === field.select.value
+      );
+      if (
+        selectedStop &&
+        normalizeStopQuery(field.input.value) !== normalizeStopQuery(getStopName(selectedStop))
+      ) {
+        field.select.value = "";
+        field.select.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      renderStopSearch(field);
+    });
+    field.input.addEventListener("focus", () => renderStopSearch(field));
+    field.input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" && field.matches.length) {
+        event.preventDefault();
+        setActiveSearchOption(field, field.activeIndex + 1);
+      } else if (event.key === "ArrowUp" && field.matches.length) {
+        event.preventDefault();
+        setActiveSearchOption(
+          field,
+          field.activeIndex < 0 ? field.matches.length - 1 : field.activeIndex - 1
+        );
+      } else if (event.key === "Enter") {
+        const stop =
+          field.activeIndex >= 0
+            ? field.matches[field.activeIndex]
+            : field.matches.length === 1
+              ? field.matches[0]
+              : null;
+        if (stop) {
+          event.preventDefault();
+          selectStop(field, stop);
+        }
+      } else if (event.key === "Escape") {
+        closeStopSearch(field);
+      }
+    });
+    field.clearButton.addEventListener("click", () => {
+      const hadSelection = Boolean(field.select.value);
+      field.select.value = "";
+      field.input.value = "";
+      closeStopSearch(field);
+      updateSearchClearButton(field);
+      if (hadSelection) {
+        field.select.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      field.input.focus();
+    });
+    field.voiceButton.addEventListener("click", () => handleVoiceSearch(field));
+  }
+
+  document.addEventListener("click", (event) => {
+    for (const field of stopSearchFields) {
+      if (!field.wrapper.contains(event.target)) {
+        closeStopSearch(field);
+      }
+    }
+  });
+}
+
 function setLanguage(language) {
   currentLanguage = language;
   document.documentElement.lang = language;
@@ -552,6 +901,12 @@ function setLanguage(language) {
     const key = element.dataset.i18nAriaLabel;
     if (translations[language][key]) {
       element.setAttribute("aria-label", text(key));
+    }
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    const key = element.dataset.i18nPlaceholder;
+    if (translations[language][key]) {
+      element.setAttribute("placeholder", text(key));
     }
   });
   languageToggle.setAttribute("aria-label", text("switchLanguage"));
@@ -570,6 +925,7 @@ document.querySelector("#swap-stops").addEventListener("click", () => {
   const fromValue = fromStopSelect.value;
   fromStopSelect.value = toStopSelect.value;
   toStopSelect.value = fromValue;
+  renderStopOptions();
   loadArrivals();
 });
 
@@ -611,4 +967,5 @@ async function initialize() {
   }
 }
 
+setupStopSearch();
 initialize();
