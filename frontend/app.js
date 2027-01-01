@@ -2,6 +2,38 @@ const API_BASE_URL = "https://kerala-transit-live.onrender.com"; // Replace this
 
 const STOPS_STORAGE_KEY = "kerala_transit_stops";
 const ARRIVALS_STORAGE_PREFIX = "kerala_transit_arrivals_";
+const DEVICE_ID_STORAGE_KEY = "kerala_transit_device_id";
+
+function createDeviceId() {
+  if (crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"));
+  return `${hex.slice(0, 4).join("")}-${hex.slice(4, 6).join("")}-${hex
+    .slice(6, 8)
+    .join("")}-${hex.slice(8, 10).join("")}-${hex.slice(10).join("")}`;
+}
+
+function getDeviceId() {
+  try {
+    const storedDeviceId = localStorage.getItem(DEVICE_ID_STORAGE_KEY);
+    if (storedDeviceId) {
+      return storedDeviceId;
+    }
+    const deviceId = createDeviceId();
+    localStorage.setItem(DEVICE_ID_STORAGE_KEY, deviceId);
+    return deviceId;
+  } catch (error) {
+    console.warn("Could not persist transit device ID:", error);
+    return createDeviceId();
+  }
+}
+
+const DEVICE_ID = getDeviceId();
 const translations = {
   en: {
     appName: "Kerala Transit Live",
@@ -471,7 +503,8 @@ async function submitCheckIn(arrival, button) {
         trip_id: Number(arrival.trip_id),
         stop_id: stopId,
         user_lat: position.coords.latitude,
-        user_lon: position.coords.longitude
+        user_lon: position.coords.longitude,
+        device_id: DEVICE_ID
       })
     });
     let result;

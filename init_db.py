@@ -1,4 +1,5 @@
 from datetime import datetime, timezone, timedelta
+import sqlite3
 
 from db_client import DEFAULT_DB_PATH, get_connection
 
@@ -70,6 +71,7 @@ def create_schema(cursor):
         delay_mins INTEGER DEFAULT 0,
         source_type TEXT DEFAULT 'crowd_gps', -- crowd_gps, automated_feed, operator
         confirmations INTEGER DEFAULT 1,
+        reporter_ids_json TEXT DEFAULT '[]',
         UNIQUE(trip_id, service_date)
     );
 
@@ -78,6 +80,14 @@ def create_schema(cursor):
     CREATE INDEX IF NOT EXISTS idx_route_stops_route ON transit_route_stops(route_id, stop_sequence);
     CREATE INDEX IF NOT EXISTS idx_live_date ON transit_live_status(service_date, trip_id);
     """)
+    try:
+        cursor.execute(
+            "ALTER TABLE transit_live_status "
+            "ADD COLUMN reporter_ids_json TEXT DEFAULT '[]'"
+        )
+    except Exception as error:
+        if "duplicate column name" not in str(error).lower():
+            raise
 
 def seed_sample_data(cursor):
     # 1. Insert sample stops along NH-66 (Alappuzha -> Cherthala -> Vyttila)

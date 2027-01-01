@@ -178,14 +178,51 @@ def read_rows(path, expected_headers):
 
 
 def stage_rows(path, headers, rows):
-    temporary_path = path + ".tmp"
-    with open(temporary_path, "w", encoding="utf-8", newline="") as csv_file:
-        writer = csv.DictWriter(
-            csv_file, fieldnames=headers, lineterminator="\n"
-        )
-        writer.writeheader()
-        writer.writerows(rows)
+    suffix = 0
+    while True:
+        temporary_path = f"{path}.{os.getpid()}.{suffix}.tmp"
+        try:
+            file_descriptor = os.open(
+                temporary_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY
+            )
+            break
+        except FileExistsError:
+            suffix += 1
+    try:
+        with os.fdopen(
+            file_descriptor, "w", encoding="utf-8", newline=""
+        ) as csv_file:
+            writer = csv.DictWriter(
+                csv_file, fieldnames=headers, lineterminator="\n"
+            )
+            writer.writeheader()
+            writer.writerows(rows)
+    except Exception:
+        if os.path.exists(temporary_path):
+            os.remove(temporary_path)
+        raise
     return temporary_path
+
+
+def restore_replaced_files(replaced_files, original_contents):
+    for destination_path in reversed(replaced_files):
+        suffix = 0
+        while True:
+            restore_path = f"{destination_path}.{os.getpid()}.{suffix}.restore"
+            try:
+                file_descriptor = os.open(
+                    restore_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY
+                )
+                break
+            except FileExistsError:
+                suffix += 1
+        try:
+            with os.fdopen(file_descriptor, "wb") as backup_file:
+                backup_file.write(original_contents[destination_path])
+            os.replace(restore_path, destination_path)
+        finally:
+            if os.path.exists(restore_path):
+                os.remove(restore_path)
 
 
 def seed_rail_data(data_dir=DATA_DIR):
@@ -196,6 +233,10 @@ def seed_rail_data(data_dir=DATA_DIR):
     stops = read_rows(stops_path, STOPS_HEADERS)
     routes = read_rows(routes_path, ROUTES_HEADERS)
     trips = read_rows(trips_path, TRIPS_HEADERS)
+    original_contents = {}
+    for path in (stops_path, routes_path, trips_path):
+        with open(path, "rb") as csv_file:
+            original_contents[path] = csv_file.read()
 
     station_codes = {station[0] for station in STATIONS}
     stops = [row for row in stops if row["stop_code"] not in station_codes]
@@ -261,14 +302,27 @@ def seed_rail_data(data_dir=DATA_DIR):
             }
         )
 
-    staged_files = [
-        (stage_rows(stops_path, STOPS_HEADERS, stops), stops_path),
-        (stage_rows(routes_path, ROUTES_HEADERS, routes), routes_path),
-        (stage_rows(trips_path, TRIPS_HEADERS, trips), trips_path),
-    ]
+    staged_files = []
+    replaced_files = []
     try:
+        for path, headers, rows in (
+            (stops_path, STOPS_HEADERS, stops),
+            (routes_path, ROUTES_HEADERS, routes),
+            (trips_path, TRIPS_HEADERS, trips),
+        ):
+            staged_files.append((stage_rows(path, headers, rows), path))
         for temporary_path, destination_path in staged_files:
             os.replace(temporary_path, destination_path)
+            replaced_files.append(destination_path)
+    except Exception:
+        if replaced_files:
+            try:
+                restore_replaced_files(replaced_files, original_contents)
+            except OSError as restore_error:
+                raise RuntimeError(
+                    "Could not restore all CSV files after a failed seed write"
+                ) from restore_error
+        raise
     finally:
         for temporary_path, _ in staged_files:
             if os.path.exists(temporary_path):

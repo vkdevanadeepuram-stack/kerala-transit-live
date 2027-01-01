@@ -1,3 +1,4 @@
+import json
 import math
 import sqlite3
 from datetime import datetime, timedelta, timezone
@@ -35,9 +36,31 @@ def submit_crowd_checkin(
     stop_id: int,
     user_lat: float,
     user_lon: float,
+    device_id: str = "anonymous",
     db_path: str = DEFAULT_DB_PATH,
+    source_type: str = "crowd_gps",
 ) -> dict:
     """Validate and record a crowd GPS check-in for a trip stop."""
+    if (
+        not isinstance(trip_id, int)
+        or isinstance(trip_id, bool)
+        or trip_id <= 0
+        or not isinstance(stop_id, int)
+        or isinstance(stop_id, bool)
+        or stop_id <= 0
+        or not isinstance(user_lat, (int, float))
+        or not isinstance(user_lon, (int, float))
+        or not math.isfinite(user_lat)
+        or not math.isfinite(user_lon)
+        or not -90.0 <= user_lat <= 90.0
+        or not -180.0 <= user_lon <= 180.0
+        or not isinstance(device_id, str)
+        or not 1 <= len(device_id) <= 64
+        or not isinstance(source_type, str)
+        or source_type not in {"crowd_gps", "verified_driver"}
+    ):
+        return {"success": False, "error": "Invalid check-in data"}
+
     now_ist = datetime.now(IST)
     service_date = now_ist.strftime("%Y-%m-%d")
 
@@ -47,9 +70,13 @@ def submit_crowd_checkin(
         cursor = connection.cursor()
         cursor.execute(
             """
-            SELECT t.route_id, t.departure_time, rs.mins_from_origin,
+            SELECT t.route_id, t.departure_time, t.days_active, t.status,
+                   r.mode, rs.stop_sequence AS target_stop_sequence,
+                   rs.distance_km AS target_distance_km,
+                   rs.mins_from_origin,
                    s.lat, s.lon
             FROM transit_trips AS t
+            JOIN transit_routes AS r ON r.route_id = t.route_id
             JOIN transit_route_stops AS rs
               ON rs.route_id = t.route_id AND rs.stop_id = ?
             JOIN transit_stops AS s ON s.stop_id = rs.stop_id
@@ -60,6 +87,16 @@ def submit_crowd_checkin(
         trip_stop = cursor.fetchone()
         if trip_stop is None:
             return {"success": False, "error": "Invalid trip or stop for this route"}
+        if (
+            trip_stop["status"] != "scheduled"
+            or trip_stop["days_active"] is None
+            or len(trip_stop["days_active"]) <= now_ist.weekday()
+            or trip_stop["days_active"][now_ist.weekday()] != "1"
+        ):
+            return {
+                "success": False,
+                "error": "Trip is not operating today or is cancelled/diverted",
+            }
 
         distance = calculate_distance_meters(
             user_lat, user_lon, trip_stop["lat"], trip_stop["lon"]
@@ -82,42 +119,114 @@ def submit_crowd_checkin(
 
         cursor.execute(
             """
-            SELECT last_stop_id, crossed_at, confirmations
-            FROM transit_live_status
-            WHERE trip_id = ? AND service_date = ?
+            SELECT live.last_stop_id, live.crossed_at, live.confirmations,
+                   live.reporter_ids_json,
+                   prev_rs.stop_sequence AS prev_stop_sequence,
+                   prev_rs.distance_km AS prev_distance_km
+            FROM transit_live_status AS live
+            LEFT JOIN transit_route_stops AS prev_rs
+              ON prev_rs.route_id = ? AND prev_rs.stop_id = live.last_stop_id
+            WHERE live.trip_id = ? AND live.service_date = ?
             """,
-            (trip_id, service_date),
+            (trip_stop["route_id"], trip_id, service_date),
         )
         live_status = cursor.fetchone()
-
-        if (
-            live_status is not None
-            and live_status["last_stop_id"] == stop_id
-            and abs(
-                (
-                    now_ist
-                    - datetime.fromisoformat(live_status["crossed_at"])
-                ).total_seconds()
+        reporter_ids = []
+        recent_same_stop = False
+        if live_status is not None:
+            previous_crossed_at = datetime.fromisoformat(live_status["crossed_at"])
+            if previous_crossed_at.tzinfo is None:
+                previous_crossed_at = previous_crossed_at.replace(tzinfo=IST)
+            if (
+                live_status["prev_stop_sequence"] is not None
+                and live_status["prev_stop_sequence"]
+                < trip_stop["target_stop_sequence"]
+                and now_ist - previous_crossed_at <= timedelta(minutes=90)
+            ):
+                elapsed_hours = (
+                    now_ist - previous_crossed_at
+                ).total_seconds() / 3600.0
+                if (
+                    trip_stop["target_distance_km"] is None
+                    or live_status["prev_distance_km"] is None
+                ):
+                    return {
+                        "success": False,
+                        "error": "Unrealistic travel speed between stops",
+                    }
+                distance_delta_km = (
+                    trip_stop["target_distance_km"]
+                    - live_status["prev_distance_km"]
+                )
+                speed_limit_kmh = (
+                    140.0 if trip_stop["mode"] == "rail" else 115.0
+                )
+                if (
+                    elapsed_hours <= 0
+                    or distance_delta_km / elapsed_hours > speed_limit_kmh
+                ):
+                    return {
+                        "success": False,
+                        "error": "Unrealistic travel speed between stops",
+                    }
+            recent_same_stop = (
+                live_status["last_stop_id"] == stop_id
+                and abs((now_ist - previous_crossed_at).total_seconds()) <= 10 * 60
             )
-            <= 10 * 60
-        ):
+            try:
+                reporter_ids = json.loads(live_status["reporter_ids_json"] or "[]")
+            except json.JSONDecodeError as error:
+                raise ValueError("Invalid reporter_ids_json in live status") from error
+            if not isinstance(reporter_ids, list) or not all(
+                isinstance(reporter_id, str) for reporter_id in reporter_ids
+            ):
+                raise ValueError("Invalid reporter_ids_json in live status")
+
+        if recent_same_stop and device_id in reporter_ids:
+            return {
+                "success": False,
+                "error": "Already confirmed by this device",
+            }
+
+        connection.execute("BEGIN")
+        if recent_same_stop:
+            reporter_ids.append(device_id)
             cursor.execute(
                 """
                 UPDATE transit_live_status
-                SET confirmations = confirmations + 1
+                SET confirmations = confirmations + 1,
+                    reporter_ids_json = ?,
+                    source_type = CASE
+                        WHEN ? = 'verified_driver' THEN ?
+                        ELSE source_type
+                    END
                 WHERE trip_id = ? AND service_date = ?
                 """,
-                (trip_id, service_date),
+                (
+                    json.dumps(reporter_ids),
+                    source_type,
+                    source_type,
+                    trip_id,
+                    service_date,
+                ),
             )
         else:
             cursor.execute(
                 """
                 INSERT OR REPLACE INTO transit_live_status
                     (trip_id, service_date, last_stop_id, crossed_at,
-                     delay_mins, source_type, confirmations)
-                VALUES (?, ?, ?, ?, ?, 'crowd_gps', 1)
+                     delay_mins, source_type, confirmations, reporter_ids_json)
+                VALUES (?, ?, ?, ?, ?, ?, 1, ?)
                 """,
-                (trip_id, service_date, stop_id, crossed_at, delay_mins),
+                (
+                    trip_id,
+                    service_date,
+                    stop_id,
+                    crossed_at,
+                    delay_mins,
+                    source_type,
+                    json.dumps([device_id]),
+                ),
             )
 
         connection.commit()
@@ -201,15 +310,23 @@ def get_upcoming_arrivals(
                 ) + timedelta(minutes=route["from_mins_from_origin"])
                 scheduled_arrival = scheduled_arrival_dt.strftime("%H:%M")
 
-                has_live_data = trip["last_stop_id"] is not None
+                crossed_at_dt = None
+                if trip["last_stop_id"] is not None and trip["crossed_at"]:
+                    crossed_at_dt = datetime.fromisoformat(trip["crossed_at"])
+                    if crossed_at_dt.tzinfo is None:
+                        crossed_at_dt = crossed_at_dt.replace(tzinfo=IST)
+                has_live_data = (
+                    crossed_at_dt is not None
+                    and timedelta(0)
+                    <= now_ist - crossed_at_dt
+                    <= timedelta(minutes=90)
+                )
                 if (
                     has_live_data
                     and trip["last_stop_sequence"] is not None
                     and trip["last_stop_sequence"] <= route["from_stop_sequence"]
                 ):
-                    live_eta_dt = datetime.fromisoformat(
-                        trip["crossed_at"]
-                    ) + timedelta(
+                    live_eta_dt = crossed_at_dt + timedelta(
                         minutes=(
                             route["from_mins_from_origin"]
                             - trip["last_mins_from_origin"]
@@ -235,7 +352,12 @@ def get_upcoming_arrivals(
                     is_live = False
                     delay_mins = 0
                     confirmations = 0
-                    status = "Scheduled"
+                    status = (
+                        "Departed"
+                        if now_ist
+                        > scheduled_arrival_dt + timedelta(minutes=30)
+                        else "Scheduled"
+                    )
 
                 arrivals.append(
                     {
@@ -268,6 +390,10 @@ if __name__ == "__main__":
     )
     print(
         submit_crowd_checkin(
-            trip_id=1, stop_id=2, user_lat=9.6845, user_lon=76.3364
+            trip_id=1,
+            stop_id=2,
+            user_lat=9.6845,
+            user_lon=76.3364,
+            device_id=f"smoke-test-{datetime.now(IST).timestamp()}",
         )
     )

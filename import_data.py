@@ -48,40 +48,49 @@ def import_stops(cursor, rows):
                 row["stop_type"],
             ),
         )
-    return dict(
-        cursor.execute("SELECT stop_code, stop_id FROM transit_stops").fetchall()
-    )
+    return {row["stop_code"] for row in rows}
 
 
-def import_routes(cursor, rows, stop_map):
+def import_routes(cursor, rows, known_stop_codes):
     imported = 0
-    route_ids = {}
     for row in rows:
         route_number = row["route_number"]
-        stop_codes = row["stop_sequence_list"].split("|")
+        route_stop_codes = row["stop_sequence_list"].split("|")
         distances = row["distances_km_list"].split("|")
         minutes = row["mins_from_origin_list"].split("|")
 
-        if not stop_codes or not (
-            len(stop_codes) == len(distances) == len(minutes)
+        if not route_stop_codes or not (
+            len(route_stop_codes) == len(distances) == len(minutes)
         ):
             raise ValueError(
                 f"Route {route_number} must have equal non-empty stop, "
                 "distance, and travel-time lists"
             )
 
-        missing_stops = [code for code in stop_codes if code not in stop_map]
+        missing_stops = [
+            code for code in route_stop_codes if code not in known_stop_codes
+        ]
         if missing_stops:
             raise ValueError(
                 f"Route {route_number} references unknown stop codes: "
                 f"{', '.join(missing_stops)}"
             )
 
+        route_values = (
+            route_number,
+            row["name_en"],
+            row["name_ml"] or None,
+            row["mode"],
+            route_stop_codes[0],
+            route_stop_codes[-1],
+        )
         cursor.execute(
             """
             INSERT INTO transit_routes
                 (route_number, name_en, name_ml, mode, origin_stop_id, dest_stop_id)
-            VALUES (?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?,
+                    (SELECT stop_id FROM transit_stops WHERE stop_code = ?),
+                    (SELECT stop_id FROM transit_stops WHERE stop_code = ?))
             ON CONFLICT(route_number) DO UPDATE SET
                 name_en = excluded.name_en,
                 name_ml = excluded.name_ml,
@@ -89,88 +98,80 @@ def import_routes(cursor, rows, stop_map):
                 origin_stop_id = excluded.origin_stop_id,
                 dest_stop_id = excluded.dest_stop_id
             """,
-            (
-                route_number,
-                row["name_en"],
-                row["name_ml"] or None,
-                row["mode"],
-                stop_map[stop_codes[0]],
-                stop_map[stop_codes[-1]],
-            ),
+            route_values,
         )
-        route_id = cursor.execute(
-            "SELECT route_id FROM transit_routes WHERE route_number = ?",
-            (route_number,),
-        ).fetchone()[0]
-        route_ids[route_number] = route_id
 
         cursor.execute(
-            "DELETE FROM transit_route_stops WHERE route_id = ?", (route_id,)
+            """
+            DELETE FROM transit_route_stops
+            WHERE route_id = (
+                SELECT route_id FROM transit_routes WHERE route_number = ?
+            )
+            """,
+            (route_number,),
         )
         cursor.executemany(
             """
             INSERT INTO transit_route_stops
                 (route_id, stop_id, stop_sequence, distance_km, mins_from_origin)
-            VALUES (?, ?, ?, ?, ?)
+            SELECT
+                (SELECT route_id FROM transit_routes WHERE route_number = ?),
+                (SELECT stop_id FROM transit_stops WHERE stop_code = ?),
+                ?, ?, ?
             """,
             [
                 (
-                    route_id,
-                    stop_map[stop_code],
+                    route_number,
+                    stop_code,
                     sequence,
                     float(distance),
                     int(minute),
                 )
                 for sequence, (stop_code, distance, minute) in enumerate(
-                    zip(stop_codes, distances, minutes), start=1
+                    zip(route_stop_codes, distances, minutes), start=1
                 )
             ],
         )
         imported += 1
-    return imported, route_ids
+    return imported
 
 
-def import_trips(cursor, rows, route_ids):
+def import_trips(cursor, rows, known_route_numbers, existing_trip_keys):
     imported = 0
     for row in rows:
         route_number = row["route_number"]
-        route_id = route_ids.get(route_number)
-        if route_id is None:
-            route = cursor.execute(
-                "SELECT route_id FROM transit_routes WHERE route_number = ?",
-                (route_number,),
-            ).fetchone()
-            if route is None:
-                raise ValueError(
-                    f"Trip references unknown route number: {route_number}"
-                )
-            route_id = route[0]
+        if route_number not in known_route_numbers:
+            raise ValueError(f"Trip references unknown route number: {route_number}")
         vehicle_reg = row["vehicle_reg"] or None
-        if vehicle_reg is None:
-            cursor.execute(
-                """
-                SELECT 1
-                FROM transit_trips
-                WHERE route_id = ? AND departure_time = ? AND vehicle_reg IS NULL
-                """,
-                (route_id, row["departure_time"]),
-            )
-            if cursor.fetchone() is not None:
-                continue
+        trip_key = (route_number, row["departure_time"], vehicle_reg)
+        if trip_key in existing_trip_keys:
+            continue
+        existing_trip_keys.add(trip_key)
         cursor.execute(
             """
             INSERT OR IGNORE INTO transit_trips
                 (route_id, departure_time, days_active, vehicle_reg)
-            VALUES (?, ?, ?, ?)
+            SELECT route_id, ?, ?, ?
+            FROM transit_routes
+            WHERE route_number = ?
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM transit_trips
+                  WHERE route_id = transit_routes.route_id
+                    AND departure_time = ?
+                    AND vehicle_reg IS ?
+              )
             """,
             (
-                route_id,
                 row["departure_time"],
                 row["days_active"] or "1111111",
                 vehicle_reg,
+                route_number,
+                row["departure_time"],
+                vehicle_reg,
             ),
         )
-        imported += cursor.rowcount
+        imported += 1
     return imported
 
 
@@ -208,6 +209,35 @@ def import_data(db_path=DB_PATH, data_dir=DATA_DIR):
     connection = get_connection(db_path)
     try:
         connection.execute("PRAGMA foreign_keys = ON")
+        existing_stop_codes = {
+            row[0]
+            for row in connection.execute(
+                "SELECT stop_code FROM transit_stops"
+            ).fetchall()
+        }
+        existing_route_numbers = {
+            row[0]
+            for row in connection.execute(
+                "SELECT route_number FROM transit_routes"
+            ).fetchall()
+        }
+        existing_trip_keys = {
+            (row[0], row[1], row[2])
+            for row in connection.execute(
+                """
+                SELECT r.route_number, t.departure_time, t.vehicle_reg
+                FROM transit_trips AS t
+                JOIN transit_routes AS r ON r.route_id = t.route_id
+                """
+            ).fetchall()
+        }
+        known_stop_codes = existing_stop_codes | {
+            row["stop_code"] for row in stops_rows
+        }
+        known_route_numbers = existing_route_numbers | {
+            row["route_number"] for row in routes_rows
+        }
+        connection.execute("BEGIN")
         connection.execute(
             """
             DELETE FROM transit_live_status
@@ -250,10 +280,15 @@ def import_data(db_path=DB_PATH, data_dir=DATA_DIR):
             OBSOLETE_RAIL_ROUTE_NUMBERS,
         )
         cursor = connection.cursor()
-        stop_map = import_stops(cursor, stops_rows)
-        routes_imported, route_ids = import_routes(cursor, routes_rows, stop_map)
-        trips_imported = import_trips(cursor, trips_rows, route_ids)
+        import_stops(cursor, stops_rows)
+        routes_imported = import_routes(cursor, routes_rows, known_stop_codes)
+        trips_imported = import_trips(
+            cursor, trips_rows, known_route_numbers, existing_trip_keys
+        )
         connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
     finally:
         connection.close()
 
