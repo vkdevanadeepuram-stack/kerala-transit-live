@@ -243,16 +243,30 @@ def submit_crowd_checkin(
 
 
 def get_upcoming_arrivals(
-    from_stop_id: int, to_stop_id: int, db_path: str = DEFAULT_DB_PATH
+    from_stop_id: int,
+    to_stop_id: int,
+    mode_filter: str = "all",
+    include_past: bool = False,
+    db_path: str = DEFAULT_DB_PATH,
 ) -> list[dict]:
-    """Return scheduled and live arrival estimates between two route stops."""
+    """Return arrival estimates, optionally filtered by mode and past trips."""
     if from_stop_id == to_stop_id:
         return []
+    if mode_filter not in {"all", "bus", "train"}:
+        raise ValueError("mode_filter must be 'all', 'bus', or 'train'")
 
     now_ist = datetime.now(IST)
     service_date = now_ist.strftime("%Y-%m-%d")
     weekday = now_ist.weekday()
     arrivals = []
+    mode_clause = ""
+    route_params = [from_stop_id, to_stop_id]
+    if mode_filter == "bus":
+        mode_clause = " AND r.mode IN (?, ?)"
+        route_params.extend(("ksrtc", "private_bus"))
+    elif mode_filter == "train":
+        mode_clause = " AND r.mode = ?"
+        route_params.append("rail")
 
     connection = get_connection(db_path)
     try:
@@ -271,8 +285,8 @@ def get_upcoming_arrivals(
               ON to_rs.route_id = r.route_id AND to_rs.stop_id = ?
             WHERE r.is_active = 1
               AND from_rs.stop_sequence < to_rs.stop_sequence
-            """,
-            (from_stop_id, to_stop_id),
+            """ + mode_clause,
+            route_params,
         )
         routes = cursor.fetchall()
 
@@ -365,39 +379,49 @@ def get_upcoming_arrivals(
                         if is_live and status == "On Route"
                         else scheduled_arrival_dt
                     )
-                    if effective_arrival_dt < now_ist - timedelta(minutes=15):
-                        continue
                 elif status == "Departed":
-                    departed_at_dt = (
-                        crossed_at_dt if has_live_data else scheduled_arrival_dt
-                    )
-                    if not (
-                        now_ist - timedelta(minutes=10)
-                        <= departed_at_dt
-                        <= now_ist
-                    ):
-                        continue
                     effective_arrival_dt = scheduled_arrival_dt
                 else:
                     continue
 
+                is_past_today = (
+                    effective_arrival_dt < now_ist - timedelta(minutes=15)
+                )
+                if not include_past:
+                    if status == "Departed":
+                        departed_at_dt = (
+                            crossed_at_dt if has_live_data else scheduled_arrival_dt
+                        )
+                        if not (
+                            now_ist - timedelta(minutes=10)
+                            <= departed_at_dt
+                            <= now_ist
+                        ):
+                            continue
+                    elif is_past_today:
+                        continue
+
+                arrival = {
+                    "trip_id": trip["trip_id"],
+                    "route_number": route["route_number"],
+                    "route_name_en": route["name_en"],
+                    "route_name_ml": route["name_ml"],
+                    "mode": route["mode"],
+                    "vehicle_reg": trip["vehicle_reg"],
+                    "scheduled_arrival": scheduled_arrival,
+                    "live_eta": live_eta,
+                    "is_live": is_live,
+                    "delay_mins": delay_mins,
+                    "confirmations": confirmations,
+                    "status": status,
+                }
+                if include_past:
+                    arrival["is_past_today"] = is_past_today
+
                 arrivals.append(
                     (
                         effective_arrival_dt,
-                        {
-                            "trip_id": trip["trip_id"],
-                            "route_number": route["route_number"],
-                            "route_name_en": route["name_en"],
-                            "route_name_ml": route["name_ml"],
-                            "mode": route["mode"],
-                            "vehicle_reg": trip["vehicle_reg"],
-                            "scheduled_arrival": scheduled_arrival,
-                            "live_eta": live_eta,
-                            "is_live": is_live,
-                            "delay_mins": delay_mins,
-                            "confirmations": confirmations,
-                            "status": status,
-                        },
+                        arrival,
                     )
                 )
     finally:

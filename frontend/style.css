@@ -170,6 +170,36 @@ p {
   box-shadow: var(--shadow);
 }
 
+.mode-selector {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mode-pill {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid #dce8e4;
+  border-radius: 999px;
+  background: #fff;
+  color: #526763;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.mode-pill:hover,
+.mode-pill:focus-visible {
+  border-color: var(--teal);
+  outline: 3px solid rgba(15, 118, 110, 0.1);
+}
+
+.mode-pill.is-active {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+}
+
 .stop-field {
   min-width: 0;
 }
@@ -413,6 +443,84 @@ p {
   letter-spacing: -0.035em;
 }
 
+.auto-refresh-indicator {
+  display: inline-block;
+  margin-top: 5px;
+  color: #748680;
+  font-size: 0.7rem;
+}
+
+.timetable-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin: -3px 0 12px;
+}
+
+.timetable-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #526763;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.timetable-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.toggle-track {
+  position: relative;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #cbd7d2;
+  transition: background 150ms ease;
+}
+
+.toggle-track::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+  transition: transform 150ms ease;
+}
+
+.timetable-toggle input:checked + .toggle-track {
+  background: var(--teal);
+}
+
+.timetable-toggle input:checked + .toggle-track::after {
+  transform: translateX(18px);
+}
+
+.timetable-toggle input:focus-visible + .toggle-track {
+  outline: 3px solid rgba(15, 118, 110, 0.2);
+  outline-offset: 2px;
+}
+
+.catchability-message {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #e8e4d4;
+  border-radius: 11px;
+  background: #faf8f0;
+  color: #786c47;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
 .connection-indicator {
   display: inline-flex;
   align-items: center;
@@ -602,6 +710,27 @@ p {
   height: 6px;
   border-radius: 50%;
   background: #2a9b5e;
+}
+
+.catchability-badge {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.catchability-badge.is-catchable {
+  background: #e5f6e9;
+  color: #1f7440;
+}
+
+.catchability-badge.is-muted {
+  background: #f0f2f1;
+  color: #78827f;
 }
 
 .checkin-button {

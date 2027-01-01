@@ -1,10 +1,11 @@
-const CACHE_NAME = "kerala-transit-static-v5";
+const CACHE_NAME = "kerala-transit-static-v6";
 const STATIC_FILES = new Set([
   "",
   "index.html",
   "style.css",
   "app.js",
-  "manifest.json"
+  "manifest.json",
+  "saathi_transit_logo.png"
 ]);
 
 self.addEventListener("install", (event) => {
@@ -17,7 +18,8 @@ self.addEventListener("install", (event) => {
           "./index.html",
           "./style.css",
           "./app.js",
-          "./manifest.json"
+          "./manifest.json",
+          "./saathi_transit_logo.png"
         ])
       )
       .then(() => self.skipWaiting())

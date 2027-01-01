@@ -49,6 +49,17 @@ const translations = {
     selectStop: "Choose a stop",
     resultsEyebrow: "UP NEXT",
     resultsTitle: "Live arrivals",
+    modeSelector: "Transit mode",
+    fullDayTimetable: "Show Full Day Timetable (മുഴുവൻ സമയക്രമം)",
+    autoRefreshing: "Auto-updating every 60s",
+    catchableBuffer: "Catchable • {minutes} min buffer",
+    tooTight: "Too tight",
+    earlierToday: "Earlier today",
+    hiddenEarlierDepartures: "{count} earlier departures hidden (need {minutes} min to reach stop). Toggle Full Day Timetable to view all.",
+    walkTravel: "Walk {minutes} min",
+    rideTravel: "Auto/Ride {minutes} min",
+    reachabilityMeters: "{distance} m",
+    reachabilityKilometers: "{distance} km",
     ready: "Ready",
     chooseStops: "Choose your departure and destination to see arrivals.",
     loadingStops: "Loading stops…",
@@ -117,6 +128,17 @@ const translations = {
     selectStop: "സ്റ്റോപ്പ് തിരഞ്ഞെടുക്കുക",
     resultsEyebrow: "അടുത്തത്",
     resultsTitle: "തത്സമയ വരവുകൾ",
+    modeSelector: "യാത്രാ മാർഗം",
+    fullDayTimetable: "Show Full Day Timetable (മുഴുവൻ സമയക്രമം)",
+    autoRefreshing: "ഓരോ 60 സെക്കൻഡിലും പുതുക്കുന്നു",
+    catchableBuffer: "എത്തിച്ചേരാം • {minutes} മിനിറ്റ് സമയം",
+    tooTight: "സമയം മതിയാകില്ല",
+    earlierToday: "ഇന്ന് നേരത്തേ",
+    hiddenEarlierDepartures: "{count} നേരത്തെയുള്ള സർവീസുകൾ മറച്ചു (സ്റ്റോപ്പിലെത്താൻ {minutes} മിനിറ്റ് വേണം). കാണാൻ മുഴുവൻ സമയക്രമം ഓണാക്കുക.",
+    walkTravel: "നടന്ന് {minutes} മിനിറ്റ്",
+    rideTravel: "ഓട്ടോ/വാഹനത്തിൽ {minutes} മിനിറ്റ്",
+    reachabilityMeters: "{distance} മീ.",
+    reachabilityKilometers: "{distance} കി.മീ.",
     ready: "തയ്യാർ",
     chooseStops: "വരവുകൾ കാണാൻ പുറപ്പെടുന്ന സ്ഥലവും ലക്ഷ്യസ്ഥാനവും തിരഞ്ഞെടുക്കുക.",
     loadingStops: "സ്റ്റോപ്പുകൾ ലോഡ് ചെയ്യുന്നു…",
@@ -182,11 +204,20 @@ const connectionIndicator = document.querySelector("#connection-indicator");
 const toast = document.querySelector("#toast");
 const languageToggle = document.querySelector("#language-toggle");
 const shareButton = document.querySelector("#share-app");
+const fullDayToggle = document.querySelector("#full-day-toggle");
+const catchabilityMessage = document.querySelector("#catchability-message");
+const autoRefreshIndicator = document.querySelector("#auto-refresh-indicator");
+const modeSelector = document.querySelector("#mode-selector");
 let currentLanguage = "en";
+let activeMode = "all";
 let availableStops = [];
 let searchableStops = [];
 let arrivalRequestNumber = 0;
 let toastTimeout;
+let userTravelMins = null;
+let userNearestStopId = null;
+let includePastToday = false;
+let autoRefreshTimer = null;
 const stopSearchFields = [
   {
     select: fromStopSelect,
@@ -277,9 +308,35 @@ function formatNearbyDistance(distanceM) {
   });
 }
 
+function isStopAllowed(stop) {
+  if (activeMode === "bus") {
+    return stop.stop_type === "bus_stop";
+  }
+  if (activeMode === "train") {
+    return stop.stop_type === "rail_station";
+  }
+  return true;
+}
+
+function formatReachabilityBadge(entry) {
+  const distance = entry.roadKm < 1
+    ? text("reachabilityMeters", { distance: Math.round(entry.roadKm * 1000) })
+    : text("reachabilityKilometers", {
+        distance: entry.roadKm.toFixed(1)
+      });
+  const travel = text(
+    entry.travelMode === "walk" ? "walkTravel" : "rideTravel",
+    { minutes: entry.travelMins }
+  );
+  return `${distance} • ${travel}`;
+}
+
 function findNearestStops(userLat, userLon) {
   const nearest = [];
   for (const stop of availableStops) {
+    if (!isStopAllowed(stop)) {
+      continue;
+    }
     if (stop.lat === null || stop.lat === "" || stop.lon === null || stop.lon === "") {
       continue;
     }
@@ -296,13 +353,26 @@ function findNearestStops(userLat, userLon) {
       continue;
     }
 
-    const distanceM = calculateDistanceMeters(userLat, userLon, lat, lon);
+    const haversineKm = calculateDistanceMeters(userLat, userLon, lat, lon) / 1000;
+    const roadKm = haversineKm * 1.25;
+    const walking = roadKm <= 1.5;
+    const travelMins = Math.max(
+      walking ? 1 : 2,
+      Math.ceil((roadKm / (walking ? 4.5 : 25)) * 60)
+    );
+    const distanceM = roadKm * 1000;
     let index = 0;
     while (index < nearest.length && nearest[index].distanceM <= distanceM) {
       index += 1;
     }
     if (index < 5) {
-      nearest.splice(index, 0, { stop, distanceM });
+      nearest.splice(index, 0, {
+        stop,
+        distanceM,
+        roadKm,
+        travelMins,
+        travelMode: walking ? "walk" : "ride"
+      });
       if (nearest.length > 5) {
         nearest.pop();
       }
@@ -314,11 +384,17 @@ function findNearestStops(userLat, userLon) {
 function findStopMatches(query) {
   const normalizedQuery = normalizeStopQuery(query);
   if (!normalizedQuery) {
-    return availableStops.slice(0, 8);
+    return searchableStops
+      .filter((entry) => isStopAllowed(entry.stop))
+      .slice(0, 8)
+      .map((entry) => entry.stop);
   }
 
   const topMatches = [];
   for (const entry of searchableStops) {
+    if (!isStopAllowed(entry.stop)) {
+      continue;
+    }
     const exact = entry.names.some((name) => name === normalizedQuery);
     const startsWith = entry.names.some((name) => name.startsWith(normalizedQuery));
     const contains = entry.names.some((name) => name.includes(normalizedQuery));
@@ -362,10 +438,7 @@ function closeStopSearch(field) {
 }
 
 function renderStopSearch(field) {
-  const nearby = field.nearbyStops.map((entry) => ({
-    stop: entry.stop,
-    distanceM: entry.distanceM
-  }));
+  const nearby = field.nearbyStops.filter((entry) => isStopAllowed(entry.stop));
   const nearbyIds = new Set(nearby.map((entry) => String(entry.stop.stop_id)));
   const remainingMatches = findStopMatches(field.input.value)
     .filter((stop) => !nearbyIds.has(String(stop.stop_id)))
@@ -390,8 +463,11 @@ function renderStopSearch(field) {
     const metadata = [secondaryName, stop.district]
       .filter((value) => value && value !== primaryName)
       .join(" · ");
-    const distanceLabel =
-      distanceM === null ? "" : formatNearbyDistance(distanceM);
+    const distanceLabel = distanceM === null
+      ? ""
+      : entry.travelMins === undefined
+        ? formatNearbyDistance(distanceM)
+        : formatReachabilityBadge(entry);
     option.setAttribute(
       "aria-label",
       [primaryName, metadata, distanceLabel].filter(Boolean).join(", ")
@@ -551,8 +627,12 @@ async function fetchStops() {
   }
 }
 
-function saveArrivals(fromId, toId, arrivals) {
-  const key = `${ARRIVALS_STORAGE_PREFIX}${fromId}_${toId}`;
+function arrivalsStorageKey(fromId, toId, mode, includePast) {
+  return `${ARRIVALS_STORAGE_PREFIX}${fromId}_${toId}_${mode}_${includePast ? "full" : "current"}`;
+}
+
+function saveArrivals(fromId, toId, mode, includePast, arrivals) {
+  const key = arrivalsStorageKey(fromId, toId, mode, includePast);
   try {
     window.localStorage.setItem(key, JSON.stringify(arrivals));
   } catch (error) {
@@ -560,8 +640,8 @@ function saveArrivals(fromId, toId, arrivals) {
   }
 }
 
-function loadCachedArrivals(fromId, toId) {
-  const key = `${ARRIVALS_STORAGE_PREFIX}${fromId}_${toId}`;
+function loadCachedArrivals(fromId, toId, mode, includePast) {
+  const key = arrivalsStorageKey(fromId, toId, mode, includePast);
   try {
     const storedArrivals = window.localStorage.getItem(key);
     return storedArrivals === null ? null : JSON.parse(storedArrivals);
@@ -608,7 +688,7 @@ function makeElement(tagName, className, content) {
   return element;
 }
 
-function createArrivalCard(arrival) {
+function createArrivalCard(arrival, catchabilityLabel) {
   const card = makeElement("article", "arrival-card");
   const topLine = makeElement("div", "card-topline");
   const routeHeading = makeElement("div", "route-heading");
@@ -632,6 +712,15 @@ function createArrivalCard(arrival) {
     metadata.append(vehicle);
   }
   card.append(metadata);
+  if (catchabilityLabel) {
+    card.append(
+      makeElement(
+        "span",
+        `catchability-badge${catchabilityLabel.catchable ? " is-catchable" : " is-muted"}`,
+        catchabilityLabel.text
+      )
+    );
+  }
 
   const etaRow = makeElement("div", "eta-row");
   const etaCopy = makeElement("div", "eta-copy");
@@ -680,44 +769,132 @@ function createArrivalCard(arrival) {
   return card;
 }
 
+function minutesUntilArrival(arrival) {
+  const time = arrival.is_live
+    ? arrival.live_eta
+    : arrival.scheduled_arrival || arrival.live_eta;
+  const match = /^(\d{1,2}):(\d{2})$/.exec(String(time || ""));
+  if (!match) {
+    return null;
+  }
+
+  const now = new Date();
+  const arrivalTime = new Date(now);
+  arrivalTime.setHours(Number(match[1]), Number(match[2]), 0, 0);
+  let minutes = Math.floor((arrivalTime.getTime() - now.getTime()) / 60000);
+  if (
+    minutes < -15 &&
+    !arrival.is_past_today &&
+    arrival.status !== "Departed"
+  ) {
+    minutes += 24 * 60;
+  }
+  return minutes;
+}
+
 function renderArrivals(arrivals) {
   arrivalList.replaceChildren();
+  catchabilityMessage.hidden = true;
   if (!Array.isArray(arrivals) || arrivals.length === 0) {
     resultsMessage.textContent = text("noArrivals");
     resultsMessage.hidden = false;
     return;
   }
 
+  const hasReachability =
+    userTravelMins !== null &&
+    userNearestStopId === fromStopSelect.value;
+  const visibleArrivals = [];
+  let hiddenCount = 0;
+  for (const arrival of arrivals) {
+    const minutesUntil = minutesUntilArrival(arrival);
+    let catchability = null;
+    if (hasReachability && minutesUntil !== null) {
+      const buffer = minutesUntil - userTravelMins;
+      if (buffer >= 0) {
+        catchability = {
+          catchable: true,
+          text: text("catchableBuffer", { minutes: buffer })
+        };
+      } else if (includePastToday) {
+        catchability = {
+          catchable: false,
+          text:
+            arrival.is_past_today || minutesUntil < 0
+              ? text("earlierToday")
+              : text("tooTight")
+        };
+      } else {
+        hiddenCount += 1;
+        continue;
+      }
+    } else if (
+      includePastToday &&
+      (arrival.is_past_today || (minutesUntil !== null && minutesUntil < 0))
+    ) {
+      catchability = { catchable: false, text: text("earlierToday") };
+    }
+    visibleArrivals.push({ arrival, catchability });
+  }
+
+  if (hiddenCount > 0) {
+    catchabilityMessage.textContent = text("hiddenEarlierDepartures", {
+      count: hiddenCount,
+      minutes: userTravelMins
+    });
+    catchabilityMessage.hidden = false;
+  }
+
+  if (visibleArrivals.length === 0) {
+    resultsMessage.hidden = hiddenCount > 0;
+    if (hiddenCount === 0) {
+      resultsMessage.textContent = text("noArrivals");
+    }
+    return;
+  }
+
   resultsMessage.hidden = true;
   const fragment = document.createDocumentFragment();
-  for (const arrival of arrivals) {
-    fragment.append(createArrivalCard(arrival));
+  for (const entry of visibleArrivals) {
+    fragment.append(createArrivalCard(entry.arrival, entry.catchability));
   }
   arrivalList.append(fragment);
 }
 
-async function loadArrivals() {
+async function loadArrivals(options = {}) {
+  const preserveExisting = options.preserveExisting === true;
   const fromId = fromStopSelect.value;
   const toId = toStopSelect.value;
   const requestNumber = ++arrivalRequestNumber;
-  arrivalList.replaceChildren();
+  if (!preserveExisting) {
+    arrivalList.replaceChildren();
+    catchabilityMessage.hidden = true;
+  }
 
   if (!fromId || !toId) {
+    arrivalList.replaceChildren();
+    catchabilityMessage.hidden = true;
     resultsMessage.textContent = text("chooseStops");
     resultsMessage.hidden = false;
     setConnectionState(navigator.onLine);
     return;
   }
   if (fromId === toId) {
+    arrivalList.replaceChildren();
+    catchabilityMessage.hidden = true;
     resultsMessage.textContent = text("sameStop");
     resultsMessage.hidden = false;
     setConnectionState(navigator.onLine);
     return;
   }
 
-  resultsMessage.textContent = text("loadingArrivals");
-  resultsMessage.hidden = false;
-  const cachedArrivals = loadCachedArrivals(fromId, toId);
+  if (!preserveExisting || arrivalList.childElementCount === 0) {
+    resultsMessage.textContent = text("loadingArrivals");
+    resultsMessage.hidden = false;
+  }
+  const mode = activeMode;
+  const includePast = includePastToday;
+  const cachedArrivals = loadCachedArrivals(fromId, toId, mode, includePast);
   if (!navigator.onLine && cachedArrivals !== null) {
     renderArrivals(cachedArrivals);
     setConnectionState(false);
@@ -727,7 +904,9 @@ async function loadArrivals() {
   try {
     const params = new URLSearchParams({
       from_stop_id: fromId,
-      to_stop_id: toId
+      to_stop_id: toId,
+      mode,
+      include_past: String(includePast)
     });
     const response = await fetch(`${API_BASE_URL}/arrivals?${params.toString()}`);
     if (!response.ok) {
@@ -740,12 +919,17 @@ async function loadArrivals() {
     if (!Array.isArray(arrivals)) {
       throw new Error("The arrivals response must be a list.");
     }
-    saveArrivals(fromId, toId, arrivals);
+    saveArrivals(fromId, toId, mode, includePast, arrivals);
     renderArrivals(arrivals);
     setConnectionState(true);
   } catch (error) {
     console.error("Could not fetch arrivals:", error);
     if (requestNumber !== arrivalRequestNumber) {
+      return;
+    }
+    if (preserveExisting && arrivalList.childElementCount > 0) {
+      showToast(text("offline"));
+      setConnectionState(false);
       return;
     }
     if (cachedArrivals !== null) {
@@ -758,6 +942,89 @@ async function loadArrivals() {
     }
     setConnectionState(false);
   }
+}
+
+function hasValidJourney() {
+  return Boolean(
+    fromStopSelect.value &&
+      toStopSelect.value &&
+      fromStopSelect.value !== toStopSelect.value
+  );
+}
+
+function updateAutoRefreshTimer() {
+  if (autoRefreshTimer !== null) {
+    window.clearInterval(autoRefreshTimer);
+    autoRefreshTimer = null;
+  }
+
+  const shouldRefresh =
+    hasValidJourney() && document.visibilityState === "visible";
+  autoRefreshIndicator.hidden = !shouldRefresh;
+  if (shouldRefresh) {
+    autoRefreshTimer = window.setInterval(() => {
+      if (
+        document.visibilityState === "visible" &&
+        hasValidJourney()
+      ) {
+        loadArrivals({ preserveExisting: true });
+      }
+    }, 60000);
+  }
+}
+
+function handleStopSelectionChange(select) {
+  if (
+    select === fromStopSelect &&
+    userNearestStopId !== null &&
+    String(fromStopSelect.value) !== userNearestStopId
+  ) {
+    userTravelMins = null;
+    userNearestStopId = null;
+  }
+  updateAutoRefreshTimer();
+  loadArrivals();
+}
+
+function clearReachability() {
+  userTravelMins = null;
+  userNearestStopId = null;
+}
+
+function setTransitMode(mode) {
+  if (!["all", "bus", "train"].includes(mode) || mode === activeMode) {
+    return;
+  }
+
+  activeMode = mode;
+  modeSelector.querySelectorAll("[data-mode]").forEach((button) => {
+    const isActive = button.dataset.mode === activeMode;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+
+  for (const field of stopSearchFields) {
+    const selectedStop = availableStops.find(
+      (stop) => String(stop.stop_id) === field.select.value
+    );
+    if (selectedStop && !isStopAllowed(selectedStop)) {
+      field.select.value = "";
+      field.input.value = "";
+    }
+    field.nearbyStops = field.nearbyStops.filter((entry) =>
+      isStopAllowed(entry.stop)
+    );
+  }
+  if (
+    userNearestStopId !== null &&
+    String(fromStopSelect.value) !== userNearestStopId
+  ) {
+    clearReachability();
+  }
+
+  renderStopOptions();
+  updateAutoRefreshTimer();
+  loadArrivals();
 }
 
 function getCurrentPosition() {
@@ -863,14 +1130,14 @@ function requestNearbyStops(field) {
           return;
         }
 
-        const hadSelection = Boolean(field.select.value);
-        field.select.value = "";
-        field.input.value = "";
-        if (hadSelection) {
-          field.select.dispatchEvent(new Event("change", { bubbles: true }));
-        }
+        const closest = field.nearbyStops[0];
+        userNearestStopId = String(closest.stop.stop_id);
+        userTravelMins = closest.travelMins;
+        field.select.value = userNearestStopId;
+        field.input.value = getStopName(closest.stop);
         field.input.focus();
         renderStopSearch(field);
+        field.select.dispatchEvent(new Event("change", { bubbles: true }));
         showToast(text("nearbyStopsFound"));
       },
       (error) => {
@@ -1209,15 +1476,46 @@ document.querySelector("#swap-stops").addEventListener("click", () => {
   const fromValue = fromStopSelect.value;
   fromStopSelect.value = toStopSelect.value;
   toStopSelect.value = fromValue;
+  if (
+    userNearestStopId !== null &&
+    String(fromStopSelect.value) !== userNearestStopId
+  ) {
+    clearReachability();
+  }
   renderStopOptions();
+  updateAutoRefreshTimer();
   loadArrivals();
 });
 
 shareButton.addEventListener("click", shareApp);
-fromStopSelect.addEventListener("change", loadArrivals);
-toStopSelect.addEventListener("change", loadArrivals);
+fromStopSelect.addEventListener("change", () =>
+  handleStopSelectionChange(fromStopSelect)
+);
+toStopSelect.addEventListener("change", () =>
+  handleStopSelectionChange(toStopSelect)
+);
+modeSelector.addEventListener("click", (event) => {
+  const button =
+    event.target instanceof Element
+      ? event.target.closest("[data-mode]")
+      : null;
+  if (button) {
+    setTransitMode(button.dataset.mode);
+  }
+});
+fullDayToggle.addEventListener("change", () => {
+  includePastToday = fullDayToggle.checked;
+  loadArrivals();
+});
 languageToggle.addEventListener("click", () => {
   setLanguage(currentLanguage === "en" ? "ml" : "en");
+});
+
+document.addEventListener("visibilitychange", () => {
+  updateAutoRefreshTimer();
+  if (document.visibilityState === "visible" && hasValidJourney()) {
+    loadArrivals({ preserveExisting: true });
+  }
 });
 
 window.addEventListener("online", () => {
@@ -1253,4 +1551,5 @@ async function initialize() {
 }
 
 setupStopSearch();
+updateAutoRefreshTimer();
 initialize();

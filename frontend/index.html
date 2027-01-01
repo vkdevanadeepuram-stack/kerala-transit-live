@@ -6,6 +6,8 @@
     <meta name="theme-color" content="#0f766e">
     <meta name="description" content="Live transit arrivals and crowd-powered updates for Kerala commuters.">
     <title>Saathi Transit</title>
+    <link rel="icon" type="image/png" href="./saathi_transit_logo.png">
+    <link rel="apple-touch-icon" href="./saathi_transit_logo.png">
     <link rel="manifest" href="./manifest.json">
     <link rel="stylesheet" href="./style.css">
     <script src="./app.js" defer></script>
@@ -42,6 +44,11 @@
       </section>
 
       <section class="search-panel" aria-label="Journey search" data-i18n-aria-label="journeySearch">
+        <div class="mode-selector" id="mode-selector" role="group" aria-label="Transit mode" data-i18n-aria-label="modeSelector">
+          <button class="mode-pill is-active" type="button" data-mode="all" aria-pressed="true">All • എല്ലാം</button>
+          <button class="mode-pill" type="button" data-mode="bus" aria-pressed="false">Bus • ബസ്</button>
+          <button class="mode-pill" type="button" data-mode="train" aria-pressed="false">Train • ട്രെയിൻ</button>
+        </div>
         <div class="stop-field">
           <label for="from-stop-search" data-i18n="fromLabel">From Stop (പുറപ്പെടുന്ന സ്ഥലം)</label>
           <div class="stop-search-wrapper">
@@ -120,12 +127,23 @@
           <div>
             <p class="eyebrow" data-i18n="resultsEyebrow">UP NEXT</p>
             <h2 id="results-title" data-i18n="resultsTitle">Live arrivals</h2>
+            <span class="auto-refresh-indicator" id="auto-refresh-indicator" hidden data-i18n="autoRefreshing">
+              Auto-updating every 60s
+            </span>
           </div>
           <span class="connection-indicator" id="connection-indicator">
             <span class="connection-dot" aria-hidden="true"></span>
             <span data-i18n="ready">Ready</span>
           </span>
         </div>
+        <div class="timetable-controls">
+          <label class="timetable-toggle" for="full-day-toggle">
+            <input id="full-day-toggle" type="checkbox">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span data-i18n="fullDayTimetable">Show Full Day Timetable (മുഴുവൻ സമയക്രമം)</span>
+          </label>
+        </div>
+        <p class="catchability-message" id="catchability-message" hidden></p>
         <p class="results-message" id="results-message" data-i18n="chooseStops">
           Choose your departure and destination to see arrivals.
         </p>

@@ -131,14 +131,25 @@ def get_stops() -> list[dict]:
 def get_arrivals(
     from_stop_id: int = Query(...),
     to_stop_id: int = Query(...),
+    mode: str = Query(default="all"),
+    include_past: bool = Query(default=False),
 ) -> list[dict]:
     if from_stop_id == to_stop_id:
         raise HTTPException(
             status_code=400,
             detail="Origin and destination stops must be different",
         )
+    if mode not in {"all", "bus", "train"}:
+        raise HTTPException(
+            status_code=422,
+            detail="Mode must be one of: all, bus, train",
+        )
     return tracker_engine.get_upcoming_arrivals(
-        from_stop_id, to_stop_id, db_path=DB_PATH
+        from_stop_id,
+        to_stop_id,
+        mode_filter=mode,
+        include_past=include_past,
+        db_path=DB_PATH,
     )
 
 
