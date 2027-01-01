@@ -7,6 +7,7 @@ from db_client import DEFAULT_DB_PATH, get_connection
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = DEFAULT_DB_PATH
 DATA_DIR = os.path.join(BASE_DIR, "data")
+OBSOLETE_RAIL_ROUTE_NUMBERS = ("MEMU-66302", "RAIL-66302")
 
 
 def read_csv(path, expected_headers):
@@ -144,6 +145,18 @@ def import_trips(cursor, rows, route_ids):
                     f"Trip references unknown route number: {route_number}"
                 )
             route_id = route[0]
+        vehicle_reg = row["vehicle_reg"] or None
+        if vehicle_reg is None:
+            cursor.execute(
+                """
+                SELECT 1
+                FROM transit_trips
+                WHERE route_id = ? AND departure_time = ? AND vehicle_reg IS NULL
+                """,
+                (route_id, row["departure_time"]),
+            )
+            if cursor.fetchone() is not None:
+                continue
         cursor.execute(
             """
             INSERT OR IGNORE INTO transit_trips
@@ -154,7 +167,7 @@ def import_trips(cursor, rows, route_ids):
                 route_id,
                 row["departure_time"],
                 row["days_active"] or "1111111",
-                row["vehicle_reg"] or None,
+                vehicle_reg,
             ),
         )
         imported += cursor.rowcount
@@ -195,6 +208,47 @@ def import_data(db_path=DB_PATH, data_dir=DATA_DIR):
     connection = get_connection(db_path)
     try:
         connection.execute("PRAGMA foreign_keys = ON")
+        connection.execute(
+            """
+            DELETE FROM transit_live_status
+            WHERE trip_id IN (
+                SELECT trip_id
+                FROM transit_trips
+                WHERE route_id IN (
+                    SELECT route_id
+                    FROM transit_routes
+                    WHERE route_number IN (?, ?)
+                )
+            )
+            """,
+            OBSOLETE_RAIL_ROUTE_NUMBERS,
+        )
+        connection.execute(
+            """
+            DELETE FROM transit_trips
+            WHERE route_id IN (
+                SELECT route_id
+                FROM transit_routes
+                WHERE route_number IN (?, ?)
+            )
+            """,
+            OBSOLETE_RAIL_ROUTE_NUMBERS,
+        )
+        connection.execute(
+            """
+            DELETE FROM transit_route_stops
+            WHERE route_id IN (
+                SELECT route_id
+                FROM transit_routes
+                WHERE route_number IN (?, ?)
+            )
+            """,
+            OBSOLETE_RAIL_ROUTE_NUMBERS,
+        )
+        connection.execute(
+            "DELETE FROM transit_routes WHERE route_number IN (?, ?)",
+            OBSOLETE_RAIL_ROUTE_NUMBERS,
+        )
         cursor = connection.cursor()
         stop_map = import_stops(cursor, stops_rows)
         routes_imported, route_ids = import_routes(cursor, routes_rows, stop_map)

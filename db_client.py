@@ -1,8 +1,6 @@
 import os
 import sqlite3
 
-import libsql_client
-
 
 DEFAULT_DB_PATH = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "kerala_transit.db"
@@ -145,6 +143,8 @@ class _TursoCursor:
 
 class _TursoConnection:
     def __init__(self, url, auth_token):
+        import libsql_client
+
         self._client = libsql_client.create_client_sync(
             url=url, auth_token=auth_token
         )
