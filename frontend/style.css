@@ -138,7 +138,7 @@ p {
 .search-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
-  align-items: end;
+  align-items: start;
   gap: 12px;
   padding: 19px;
   border: 1px solid rgba(222, 233, 229, 0.85);
@@ -196,6 +196,36 @@ p {
 .stop-search-input:focus-visible {
   border-color: var(--teal);
   outline: 3px solid rgba(15, 118, 110, 0.12);
+}
+
+.near-me-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border: 1px solid #d7e9e2;
+  border-radius: 10px;
+  background: #f0f8f4;
+  color: var(--teal-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.near-me-button:hover:not(:disabled) {
+  border-color: #a7d5c4;
+  background: #e5f4ed;
+}
+
+.near-me-button:focus-visible {
+  outline: 3px solid rgba(15, 118, 110, 0.2);
+}
+
+.near-me-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
 }
 
 .stop-search-actions {
@@ -294,6 +324,18 @@ p {
   font-size: 0.72rem;
 }
 
+.stop-search-distance {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e5f4ed;
+  color: var(--teal-dark);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
 @keyframes voice-pulse {
   0% {
     box-shadow: 0 0 0 0 rgba(189, 52, 52, 0.42);
@@ -309,7 +351,8 @@ p {
   display: grid;
   width: 42px;
   height: 42px;
-  margin-bottom: 3px;
+  align-self: start;
+  margin-top: 27px;
   place-items: center;
   border: 1px solid #dfe9e5;
   border-radius: 13px;

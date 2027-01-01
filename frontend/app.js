@@ -83,9 +83,20 @@ const translations = {
     stopsCacheFailed: "Stops loaded, but could not be saved for offline use.",
     searchStops: "Search stops…",
     clearSearch: "Clear stop search",
+    nearMe: "Near Me",
+    locatingStops: "Finding nearby stops…",
+    nearbyStopsFound: "Showing the five closest stops.",
+    nearMePermissionDenied: "Location permission was denied. Allow GPS access to find nearby stops.",
+    nearMeUnavailable: "GPS is busy or unavailable. Check your location settings and try again.",
+    nearMeTimeout: "Location lookup timed out. Please try again.",
+    nearMeUnsupported: "Location is not available in this browser.",
+    nearMeNoStops: "No stops with valid location data are available nearby.",
+    distanceMeters: "{distance} m away",
+    distanceKilometers: "{distance} km away",
     voiceSearch: "Search by voice",
     voicePermissionDenied: "Microphone permission was denied. Allow access in your browser settings.",
     voiceNoSpeech: "No speech was detected. Please try again.",
+    voiceNetworkError: "Voice search needs a network connection. Check your connection and try again.",
     voiceError: "Voice search could not start. Please try again."
   },
   ml: {
@@ -136,9 +147,20 @@ const translations = {
     stopsCacheFailed: "സ്റ്റോപ്പുകൾ ലോഡ് ചെയ്തു, പക്ഷേ ഓഫ്‌ലൈനായി സംരക്ഷിക്കാനായില്ല.",
     searchStops: "സ്റ്റോപ്പുകൾ തിരയുക…",
     clearSearch: "സ്റ്റോപ്പ് തിരയൽ മായ്ക്കുക",
+    nearMe: "സമീപമുള്ളവ",
+    locatingStops: "സമീപമുള്ള സ്റ്റോപ്പുകൾ കണ്ടെത്തുന്നു…",
+    nearbyStopsFound: "ഏറ്റവും അടുത്തുള്ള അഞ്ച് സ്റ്റോപ്പുകൾ കാണിക്കുന്നു.",
+    nearMePermissionDenied: "ലൊക്കേഷൻ അനുമതി ലഭിച്ചില്ല. സമീപ സ്റ്റോപ്പുകൾക്കായി GPS അനുവദിക്കുക.",
+    nearMeUnavailable: "GPS തിരക്കിലാണ് അല്ലെങ്കിൽ ലഭ്യമല്ല. ലൊക്കേഷൻ ക്രമീകരണം പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+    nearMeTimeout: "ലൊക്കേഷൻ കണ്ടെത്താൻ സമയപരിധി കഴിഞ്ഞു. വീണ്ടും ശ്രമിക്കുക.",
+    nearMeUnsupported: "ഈ ബ്രൗസറിൽ ലൊക്കേഷൻ ലഭ്യമല്ല.",
+    nearMeNoStops: "സമീപ സ്റ്റോപ്പുകൾക്ക് സാധുവായ ലൊക്കേഷൻ വിവരങ്ങൾ ലഭ്യമല്ല.",
+    distanceMeters: "{distance} മീറ്റർ അകലെ",
+    distanceKilometers: "{distance} കി.മീ. അകലെ",
     voiceSearch: "ശബ്ദം ഉപയോഗിച്ച് തിരയുക",
     voicePermissionDenied: "മൈക്രോഫോൺ അനുമതി ലഭിച്ചില്ല. ബ്രൗസർ ക്രമീകരണങ്ങളിൽ അനുമതി നൽകുക.",
     voiceNoSpeech: "ശബ്ദം കേൾക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    voiceNetworkError: "ശബ്ദ തിരയലിന് ഇന്റർനെറ്റ് ബന്ധം ആവശ്യമാണ്. ബന്ധം പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
     voiceError: "ശബ്ദ തിരയൽ ആരംഭിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
   }
 };
@@ -152,6 +174,7 @@ const toast = document.querySelector("#toast");
 const languageToggle = document.querySelector("#language-toggle");
 let currentLanguage = "en";
 let availableStops = [];
+let searchableStops = [];
 let arrivalRequestNumber = 0;
 let toastTimeout;
 const stopSearchFields = [
@@ -162,6 +185,8 @@ const stopSearchFields = [
     voiceButton: document.querySelector("#from-stop-search").parentElement.querySelector(".voice-search-button"),
     options: document.querySelector("#from-stop-options"),
     wrapper: document.querySelector("#from-stop-search").parentElement,
+    nearButton: document.querySelector("#near-me"),
+    nearbyStops: [],
     matches: [],
     activeIndex: -1
   },
@@ -172,6 +197,7 @@ const stopSearchFields = [
     voiceButton: document.querySelector("#to-stop-search").parentElement.querySelector(".voice-search-button"),
     options: document.querySelector("#to-stop-options"),
     wrapper: document.querySelector("#to-stop-search").parentElement,
+    nearbyStops: [],
     matches: [],
     activeIndex: -1
   }
@@ -184,14 +210,14 @@ function text(key, values = {}) {
   );
 }
 
-function showToast(message, isError = false) {
+function showToast(message, isError = false, duration = 4200) {
   window.clearTimeout(toastTimeout);
   toast.textContent = message;
   toast.classList.toggle("is-error", isError);
   toast.hidden = false;
   toastTimeout = window.setTimeout(() => {
     toast.hidden = true;
-  }, 4200);
+  }, duration);
 }
 
 function setConnectionState(online) {
@@ -214,35 +240,104 @@ function normalizeStopQuery(value) {
     .toLocaleLowerCase();
 }
 
+function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
+  const toRadians = (degrees) => (degrees * Math.PI) / 180;
+  const lat1Radians = toRadians(lat1);
+  const lat2Radians = toRadians(lat2);
+  const latitudeDelta = toRadians(lat2 - lat1);
+  const longitudeDelta = toRadians(lon2 - lon1);
+  const haversine =
+    Math.sin(latitudeDelta / 2) ** 2 +
+    Math.cos(lat1Radians) *
+      Math.cos(lat2Radians) *
+      Math.sin(longitudeDelta / 2) ** 2;
+  const boundedHaversine = Math.min(1, Math.max(0, haversine));
+  return 6371000 * 2 * Math.atan2(
+    Math.sqrt(boundedHaversine),
+    Math.sqrt(1 - boundedHaversine)
+  );
+}
+
+function formatNearbyDistance(distanceM) {
+  if (distanceM < 1000) {
+    return text("distanceMeters", { distance: Math.round(distanceM) });
+  }
+  return text("distanceKilometers", {
+    distance: (distanceM / 1000).toFixed(1)
+  });
+}
+
+function findNearestStops(userLat, userLon) {
+  const nearest = [];
+  for (const stop of availableStops) {
+    if (stop.lat === null || stop.lat === "" || stop.lon === null || stop.lon === "") {
+      continue;
+    }
+    const lat = Number(stop.lat);
+    const lon = Number(stop.lon);
+    if (
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lon) ||
+      lat < -90 ||
+      lat > 90 ||
+      lon < -180 ||
+      lon > 180
+    ) {
+      continue;
+    }
+
+    const distanceM = calculateDistanceMeters(userLat, userLon, lat, lon);
+    let index = 0;
+    while (index < nearest.length && nearest[index].distanceM <= distanceM) {
+      index += 1;
+    }
+    if (index < 5) {
+      nearest.splice(index, 0, { stop, distanceM });
+      if (nearest.length > 5) {
+        nearest.pop();
+      }
+    }
+  }
+  return nearest;
+}
+
 function findStopMatches(query) {
   const normalizedQuery = normalizeStopQuery(query);
   if (!normalizedQuery) {
     return availableStops.slice(0, 8);
   }
 
-  return availableStops
-    .map((stop) => {
-      const names = [stop.name_en, stop.name_ml, stop.stop_code]
-        .filter(Boolean)
-        .map(normalizeStopQuery);
-      const exact = names.some((name) => name === normalizedQuery);
-      const startsWith = names.some((name) => name.startsWith(normalizedQuery));
-      const contains = names.some((name) => name.includes(normalizedQuery));
-      return {
-        stop,
-        rank: exact ? 0 : startsWith ? 1 : contains ? 2 : Number.POSITIVE_INFINITY
-      };
-    })
-    .filter((match) => Number.isFinite(match.rank))
-    .sort(
-      (left, right) =>
-        left.rank - right.rank ||
-        String(left.stop.name_en || left.stop.name_ml).localeCompare(
-          String(right.stop.name_en || right.stop.name_ml)
-        )
-    )
-    .slice(0, 8)
-    .map((match) => match.stop);
+  const topMatches = [];
+  for (const entry of searchableStops) {
+    const exact = entry.names.some((name) => name === normalizedQuery);
+    const startsWith = entry.names.some((name) => name.startsWith(normalizedQuery));
+    const contains = entry.names.some((name) => name.includes(normalizedQuery));
+    const rank = exact ? 0 : startsWith ? 1 : contains ? 2 : Number.POSITIVE_INFINITY;
+    if (!Number.isFinite(rank)) {
+      continue;
+    }
+
+    let index = 0;
+    while (
+      index < topMatches.length &&
+      (topMatches[index].rank < rank ||
+        (topMatches[index].rank === rank &&
+          topMatches[index].sortName.localeCompare(entry.sortName) <= 0))
+    ) {
+      index += 1;
+    }
+    if (index < 8) {
+      topMatches.splice(index, 0, {
+        stop: entry.stop,
+        sortName: entry.sortName,
+        rank
+      });
+      if (topMatches.length > 8) {
+        topMatches.pop();
+      }
+    }
+  }
+  return topMatches.map((match) => match.stop);
 }
 
 function updateSearchClearButton(field) {
@@ -257,11 +352,22 @@ function closeStopSearch(field) {
 }
 
 function renderStopSearch(field) {
-  field.matches = findStopMatches(field.input.value);
+  const nearby = field.nearbyStops.map((entry) => ({
+    stop: entry.stop,
+    distanceM: entry.distanceM
+  }));
+  const nearbyIds = new Set(nearby.map((entry) => String(entry.stop.stop_id)));
+  const remainingMatches = findStopMatches(field.input.value)
+    .filter((stop) => !nearbyIds.has(String(stop.stop_id)))
+    .slice(0, Math.max(0, 8 - nearby.length))
+    .map((stop) => ({ stop, distanceM: null }));
+  const options = [...nearby, ...remainingMatches];
+  field.matches = options.map((entry) => entry.stop);
   field.activeIndex = -1;
   field.options.replaceChildren();
 
-  for (const stop of field.matches) {
+  for (const entry of options) {
+    const { stop, distanceM } = entry;
     const option = document.createElement("button");
     option.type = "button";
     option.id = `${field.input.id}-option-${stop.stop_id}`;
@@ -274,13 +380,18 @@ function renderStopSearch(field) {
     const metadata = [secondaryName, stop.district]
       .filter((value) => value && value !== primaryName)
       .join(" · ");
+    const distanceLabel =
+      distanceM === null ? "" : formatNearbyDistance(distanceM);
     option.setAttribute(
       "aria-label",
-      [primaryName, metadata].filter(Boolean).join(", ")
+      [primaryName, metadata, distanceLabel].filter(Boolean).join(", ")
     );
     option.append(makeElement("span", "", primaryName));
     if (metadata) {
       option.append(makeElement("span", "stop-search-option-secondary", metadata));
+    }
+    if (distanceLabel) {
+      option.append(makeElement("span", "stop-search-distance", distanceLabel));
     }
 
     option.addEventListener("pointerdown", (event) => event.preventDefault());
@@ -297,6 +408,7 @@ function renderStopSearch(field) {
 function selectStop(field, stop) {
   field.select.value = String(stop.stop_id);
   field.input.value = getStopName(stop);
+  field.nearbyStops = [];
   closeStopSearch(field);
   updateSearchClearButton(field);
   field.select.dispatchEvent(new Event("change", { bubbles: true }));
@@ -379,6 +491,13 @@ function renderStopOptions() {
 
 function setStops(payload) {
   availableStops = normalizeStops(payload);
+  searchableStops = availableStops.map((stop) => ({
+    stop,
+    names: [stop.name_en, stop.name_ml, stop.stop_code]
+      .filter(Boolean)
+      .map(normalizeStopQuery),
+    sortName: normalizeStopQuery(stop.name_en || stop.name_ml)
+  }));
   renderStopOptions();
 }
 
@@ -706,6 +825,63 @@ async function submitCheckIn(arrival, button) {
   }
 }
 
+function requestNearbyStops(field) {
+  if (!navigator.geolocation) {
+    showToast(text("nearMeUnsupported"), true);
+    return;
+  }
+
+  field.nearButton.disabled = true;
+  field.nearButton.setAttribute("aria-busy", "true");
+  showToast(text("locatingStops"), false, 10000);
+
+  const finish = () => {
+    field.nearButton.disabled = false;
+    field.nearButton.removeAttribute("aria-busy");
+  };
+
+  try {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        finish();
+        field.nearbyStops = findNearestStops(
+          position.coords.latitude,
+          position.coords.longitude
+        );
+        if (!field.nearbyStops.length) {
+          showToast(text("nearMeNoStops"), true);
+          return;
+        }
+
+        const hadSelection = Boolean(field.select.value);
+        field.select.value = "";
+        field.input.value = "";
+        if (hadSelection) {
+          field.select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        field.input.focus();
+        renderStopSearch(field);
+        showToast(text("nearbyStopsFound"));
+      },
+      (error) => {
+        finish();
+        if (error.code === 1) {
+          showToast(text("nearMePermissionDenied"), true);
+        } else if (error.code === 3) {
+          showToast(text("nearMeTimeout"), true);
+        } else {
+          showToast(text("nearMeUnavailable"), true);
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  } catch (error) {
+    finish();
+    console.error("Could not get device location:", error);
+    showToast(text("nearMeUnavailable"), true);
+  }
+}
+
 let activeVoiceSession = null;
 let pendingVoiceField = null;
 
@@ -722,31 +898,44 @@ function beginVoiceSearch(field) {
     button: field.voiceButton,
     receivedResult: false,
     handledError: false,
-    stopRequested: false
+    stopRequested: false,
+    language: currentLanguage === "ml" ? "ml-IN" : "en-IN",
+    retryInEnglish: false,
+    retriedEnglish: false
   };
   activeVoiceSession = session;
   session.button.classList.add("listening");
   session.button.setAttribute("aria-pressed", "true");
 
-  recognition.lang = currentLanguage === "ml" ? "ml-IN" : "en-IN";
-  recognition.interimResults = false;
+  recognition.lang = session.language;
+  recognition.interimResults = true;
   recognition.maxAlternatives = 1;
 
   recognition.onresult = (event) => {
-    session.receivedResult = true;
-    const result = event.results && event.results[0];
-    const alternative = result && result[0];
-    const transcript = String((alternative && alternative.transcript) || "")
+    let transcript = "";
+    let hasFinalResult = false;
+    for (let index = 0; index < event.results.length; index += 1) {
+      const result = event.results[index];
+      const alternative = result && result[0];
+      if (alternative && alternative.transcript) {
+        transcript += `${alternative.transcript} `;
+        hasFinalResult = Boolean(result.isFinal);
+      }
+    }
+    transcript = transcript
       .replace(/[\s.,!?;:।॥。！？،؛]+$/u, "")
       .trim();
     if (!transcript) {
-      session.handledError = true;
-      showToast(text("voiceNoSpeech"));
       return;
     }
 
+    session.receivedResult = true;
     field.input.value = transcript;
     field.input.dispatchEvent(new Event("input", { bubbles: true }));
+    if (!hasFinalResult) {
+      return;
+    }
+
     const exactMatches = availableStops.filter((stop) =>
       [stop.name_en, stop.name_ml, stop.stop_code]
         .filter(Boolean)
@@ -765,28 +954,63 @@ function beginVoiceSearch(field) {
     if (session.stopRequested) {
       return;
     }
-    if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+    if (
+      session.language === "ml-IN" &&
+      !session.retriedEnglish &&
+      (event.error === "language-not-supported" ||
+        event.error === "service-not-allowed")
+    ) {
+      session.retryInEnglish = true;
+      return;
+    }
+    if (event.error === "not-allowed") {
       showToast(text("voicePermissionDenied"), true);
     } else if (event.error === "no-speech") {
       showToast(text("voiceNoSpeech"));
+    } else if (event.error === "network") {
+      showToast(text("voiceNetworkError"), true);
     } else if (event.error !== "aborted") {
       showToast(text("voiceError"), true);
     }
   };
 
   recognition.onend = () => {
-    session.button.classList.remove("listening");
-    session.button.setAttribute("aria-pressed", "false");
-    if (activeVoiceSession === session) {
-      activeVoiceSession = null;
+    if (activeVoiceSession !== session) {
+      return;
+    }
+
+    if (session.retryInEnglish && !session.stopRequested) {
+      session.retryInEnglish = false;
+      session.retriedEnglish = true;
+      session.language = "en-IN";
+      session.receivedResult = false;
+      session.handledError = false;
+      recognition.lang = session.language;
+      try {
+        recognition.start();
+      } catch (error) {
+        finishVoiceSession(session);
+        console.error("Could not retry voice search in English:", error);
+        showToast(text("voiceError"), true);
+      }
+      return;
     }
 
     const nextField = pendingVoiceField;
+    if (
+      !nextField &&
+      !session.receivedResult &&
+      !session.handledError &&
+      !session.stopRequested
+    ) {
+      showToast(text("voiceNoSpeech"));
+    }
+    session.button.classList.remove("listening");
+    session.button.setAttribute("aria-pressed", "false");
+    activeVoiceSession = null;
     pendingVoiceField = null;
     if (nextField) {
       beginVoiceSearch(nextField);
-    } else if (!session.receivedResult && !session.handledError && !session.stopRequested) {
-      showToast(text("voiceNoSpeech"));
     }
   };
 
@@ -794,25 +1018,39 @@ function beginVoiceSearch(field) {
     recognition.start();
   } catch (error) {
     session.handledError = true;
-    session.button.classList.remove("listening");
-    session.button.setAttribute("aria-pressed", "false");
-    if (activeVoiceSession === session) {
-      activeVoiceSession = null;
-    }
+    finishVoiceSession(session);
     console.error("Could not start voice search:", error);
     showToast(text("voiceError"), true);
   }
 }
 
+function finishVoiceSession(session) {
+  if (activeVoiceSession !== session) {
+    return;
+  }
+  session.button.classList.remove("listening");
+  session.button.setAttribute("aria-pressed", "false");
+  activeVoiceSession = null;
+  const nextField = pendingVoiceField;
+  pendingVoiceField = null;
+  if (nextField) {
+    beginVoiceSearch(nextField);
+  }
+}
+
 function handleVoiceSearch(field) {
+  field.input.focus();
+  renderStopSearch(field);
   if (activeVoiceSession) {
-    if (activeVoiceSession.field === field) {
-      activeVoiceSession.stopRequested = true;
-      activeVoiceSession.recognition.stop();
-    } else {
-      pendingVoiceField = field;
-      activeVoiceSession.stopRequested = true;
-      activeVoiceSession.recognition.stop();
+    pendingVoiceField = field;
+    const sessionToStop = activeVoiceSession;
+    sessionToStop.stopRequested = true;
+    const activeRecognition = sessionToStop.recognition;
+    try {
+      activeRecognition.stop();
+    } catch (error) {
+      console.warn("Could not stop the previous voice search:", error);
+      finishVoiceSession(sessionToStop);
     }
     return;
   }
@@ -827,6 +1065,7 @@ function setupStopSearch() {
   for (const field of stopSearchFields) {
     field.voiceButton.hidden = !recognitionSupported;
     field.input.addEventListener("input", () => {
+      field.nearbyStops = [];
       const selectedStop = availableStops.find(
         (stop) => String(stop.stop_id) === field.select.value
       );
@@ -869,6 +1108,7 @@ function setupStopSearch() {
       const hadSelection = Boolean(field.select.value);
       field.select.value = "";
       field.input.value = "";
+      field.nearbyStops = [];
       closeStopSearch(field);
       updateSearchClearButton(field);
       if (hadSelection) {
@@ -877,6 +1117,9 @@ function setupStopSearch() {
       field.input.focus();
     });
     field.voiceButton.addEventListener("click", () => handleVoiceSearch(field));
+    if (field.nearButton) {
+      field.nearButton.addEventListener("click", () => requestNearbyStops(field));
+    }
   }
 
   document.addEventListener("click", (event) => {

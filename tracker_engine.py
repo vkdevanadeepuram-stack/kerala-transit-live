@@ -359,26 +359,54 @@ def get_upcoming_arrivals(
                         else "Scheduled"
                     )
 
+                if status in {"On Route", "Scheduled"}:
+                    effective_arrival_dt = (
+                        live_eta_dt
+                        if is_live and status == "On Route"
+                        else scheduled_arrival_dt
+                    )
+                    if effective_arrival_dt < now_ist - timedelta(minutes=15):
+                        continue
+                elif status == "Departed":
+                    departed_at_dt = (
+                        crossed_at_dt if has_live_data else scheduled_arrival_dt
+                    )
+                    if not (
+                        now_ist - timedelta(minutes=10)
+                        <= departed_at_dt
+                        <= now_ist
+                    ):
+                        continue
+                    effective_arrival_dt = scheduled_arrival_dt
+                else:
+                    continue
+
                 arrivals.append(
-                    {
-                        "trip_id": trip["trip_id"],
-                        "route_number": route["route_number"],
-                        "route_name_en": route["name_en"],
-                        "route_name_ml": route["name_ml"],
-                        "mode": route["mode"],
-                        "vehicle_reg": trip["vehicle_reg"],
-                        "scheduled_arrival": scheduled_arrival,
-                        "live_eta": live_eta,
-                        "is_live": is_live,
-                        "delay_mins": delay_mins,
-                        "confirmations": confirmations,
-                        "status": status,
-                    }
+                    (
+                        effective_arrival_dt,
+                        {
+                            "trip_id": trip["trip_id"],
+                            "route_number": route["route_number"],
+                            "route_name_en": route["name_en"],
+                            "route_name_ml": route["name_ml"],
+                            "mode": route["mode"],
+                            "vehicle_reg": trip["vehicle_reg"],
+                            "scheduled_arrival": scheduled_arrival,
+                            "live_eta": live_eta,
+                            "is_live": is_live,
+                            "delay_mins": delay_mins,
+                            "confirmations": confirmations,
+                            "status": status,
+                        },
+                    )
                 )
     finally:
         connection.close()
 
-    return sorted(arrivals, key=lambda arrival: arrival["live_eta"])
+    return [
+        arrival
+        for _, arrival in sorted(arrivals, key=lambda item: item[0])
+    ]
 
 
 if __name__ == "__main__":
