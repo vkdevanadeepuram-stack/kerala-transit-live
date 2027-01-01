@@ -54,10 +54,12 @@ button {
   text-decoration: none;
 }
 
-.brand-emblem {
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
+.brand-logo-img {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
 }
 
 .brand-copy {
@@ -283,12 +285,12 @@ p {
 
 .stop-search-actions {
   position: absolute;
-  top: 50%;
+  top: 0;
   right: 4px;
   display: flex;
+  height: 49px;
   align-items: center;
   gap: 2px;
-  transform: translateY(-50%);
 }
 
 .stop-search-clear,
@@ -879,6 +881,10 @@ p {
     padding-right: 82px;
     padding-left: 9px;
     font-size: 0.82rem;
+  }
+
+  .stop-search-actions {
+    height: 46px;
   }
 
   .stop-search-clear,
