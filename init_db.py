@@ -6,6 +6,156 @@ from db_client import DEFAULT_DB_PATH, get_connection
 DB_NAME = DEFAULT_DB_PATH
 IST = timezone(timedelta(hours=5, minutes=30))
 
+
+def ensure_trip_uniqueness(connection):
+    cursor = connection.cursor()
+    table_row = cursor.execute(
+        "SELECT sql FROM sqlite_master "
+        "WHERE type = 'table' AND name = 'transit_trips'"
+    ).fetchone()
+    if table_row is None:
+        return
+
+    table_sql = "".join(
+        str(table_row[0] or "").lower().replace('"', "").split()
+    )
+    unique_indexes = set()
+    for index_row in cursor.execute(
+        "PRAGMA index_list('transit_trips')"
+    ).fetchall():
+        if not index_row[2]:
+            continue
+        index_name = str(index_row[1]).replace('"', '""')
+        index_columns = tuple(
+            row[2]
+            for row in cursor.execute(
+                f'PRAGMA index_info("{index_name}")'
+            ).fetchall()
+        )
+        unique_indexes.add(index_columns)
+
+    old_unique_key = ("route_id", "departure_time", "vehicle_reg")
+    new_unique_key = (
+        "route_id",
+        "departure_time",
+        "days_active",
+        "vehicle_reg",
+    )
+    has_old_unique_key = (
+        "unique(route_id,departure_time,vehicle_reg)" in table_sql
+        or old_unique_key in unique_indexes
+    )
+    has_new_unique_key = (
+        "unique(route_id,departure_time,days_active,vehicle_reg)" in table_sql
+        or new_unique_key in unique_indexes
+    )
+    if has_new_unique_key and not has_old_unique_key:
+        return
+
+    live_status_columns = {
+        row[1]
+        for row in cursor.execute(
+            "PRAGMA table_info('transit_live_status')"
+        ).fetchall()
+    }
+    try:
+        cursor.execute("BEGIN")
+        cursor.execute("DROP TABLE IF EXISTS transit_live_status_migration")
+        cursor.execute("DROP TABLE IF EXISTS transit_trips_migration")
+        cursor.execute(
+            """
+            CREATE TABLE transit_trips_migration (
+                trip_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                route_id INTEGER NOT NULL
+                    REFERENCES transit_routes(route_id) ON DELETE CASCADE,
+                departure_time TEXT NOT NULL,
+                days_active TEXT DEFAULT '1111111',
+                vehicle_reg TEXT,
+                status TEXT DEFAULT 'scheduled',
+                UNIQUE(route_id, departure_time, days_active, vehicle_reg)
+            )
+            """
+        )
+        cursor.execute(
+            """
+            INSERT INTO transit_trips_migration
+                (trip_id, route_id, departure_time, days_active,
+                 vehicle_reg, status)
+            SELECT trip_id, route_id, departure_time,
+                   COALESCE(days_active, '1111111'), vehicle_reg, status
+            FROM transit_trips
+            """
+        )
+        if live_status_columns:
+            cursor.execute(
+                """
+                CREATE TABLE transit_live_status_migration (
+                    status_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    trip_id INTEGER NOT NULL
+                        REFERENCES transit_trips_migration(trip_id)
+                        ON DELETE CASCADE,
+                    service_date TEXT NOT NULL,
+                    last_stop_id INTEGER NOT NULL
+                        REFERENCES transit_stops(stop_id),
+                    crossed_at TEXT NOT NULL,
+                    delay_mins INTEGER DEFAULT 0,
+                    source_type TEXT DEFAULT 'crowd_gps',
+                    confirmations INTEGER DEFAULT 1,
+                    reporter_ids_json TEXT DEFAULT '[]',
+                    UNIQUE(trip_id, service_date)
+                )
+                """
+            )
+            live_status_fields = (
+                "status_id",
+                "trip_id",
+                "service_date",
+                "last_stop_id",
+                "crossed_at",
+                "delay_mins",
+                "source_type",
+                "confirmations",
+                "reporter_ids_json",
+            )
+            missing_live_status_fields = set(live_status_fields[:-1]) - (
+                live_status_columns
+            )
+            if missing_live_status_fields:
+                raise RuntimeError(
+                    "Cannot migrate transit_live_status; missing columns: "
+                    + ", ".join(sorted(missing_live_status_fields))
+                )
+            live_status_select = ", ".join(
+                field
+                if field in live_status_columns
+                else "'[]'"
+                for field in live_status_fields
+            )
+            cursor.execute(
+                "INSERT INTO transit_live_status_migration "
+                f"({', '.join(live_status_fields)}) "
+                f"SELECT {live_status_select} FROM transit_live_status"
+            )
+            cursor.execute("DROP TABLE transit_live_status")
+        cursor.execute("DROP TABLE transit_trips")
+        cursor.execute(
+            "ALTER TABLE transit_trips_migration RENAME TO transit_trips"
+        )
+        if live_status_columns:
+            cursor.execute(
+                "ALTER TABLE transit_live_status_migration "
+                "RENAME TO transit_live_status"
+            )
+            cursor.execute(
+                "CREATE INDEX IF NOT EXISTS idx_live_date "
+                "ON transit_live_status(service_date, trip_id)"
+            )
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+
+
 def create_schema(cursor):
     cursor.executescript("""
     PRAGMA foreign_keys = ON;
@@ -57,7 +207,7 @@ def create_schema(cursor):
         days_active TEXT DEFAULT '1111111', -- Mon to Sun bitmask
         vehicle_reg TEXT, -- Optional e.g., 'KL-15-9876'
         status TEXT DEFAULT 'scheduled', -- scheduled, cancelled, diverted
-        UNIQUE(route_id, departure_time, vehicle_reg)
+        UNIQUE(route_id, departure_time, days_active, vehicle_reg)
     );
 
     -- 5. Live Status & Crowd Check-ins
@@ -94,6 +244,7 @@ def create_schema(cursor):
     except Exception as error:
         if "duplicate column name" not in str(error).lower():
             raise
+    ensure_trip_uniqueness(cursor.connection)
 
 def seed_sample_data(cursor):
     # 1. Insert sample stops along NH-66 (Alappuzha -> Cherthala -> Vyttila)

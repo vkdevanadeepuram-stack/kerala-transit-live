@@ -2,12 +2,13 @@ import csv
 import os
 
 from db_client import DEFAULT_DB_PATH, get_connection
+from init_db import ensure_trip_uniqueness
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = DEFAULT_DB_PATH
 DATA_DIR = os.path.join(BASE_DIR, "data")
-OBSOLETE_RAIL_ROUTE_NUMBERS = ("MEMU-66302", "RAIL-66302")
+OBSOLETE_RAIL_ROUTE_NUMBERS = ("MEMU-66302",)
 
 
 def read_csv(path, expected_headers):
@@ -143,10 +144,15 @@ def import_trips(cursor, rows, known_route_numbers, existing_trip_keys):
         if route_number not in known_route_numbers:
             raise ValueError(f"Trip references unknown route number: {route_number}")
         vehicle_reg = row["vehicle_reg"] or None
-        trip_key = (route_number, row["departure_time"], vehicle_reg)
+        days_active = row["days_active"] or "1111111"
+        trip_key = (
+            route_number,
+            row["departure_time"],
+            days_active,
+            vehicle_reg,
+        )
         if trip_key in existing_trip_keys:
             continue
-        existing_trip_keys.add(trip_key)
         cursor.execute(
             """
             INSERT OR IGNORE INTO transit_trips
@@ -159,19 +165,23 @@ def import_trips(cursor, rows, known_route_numbers, existing_trip_keys):
                   FROM transit_trips
                   WHERE route_id = transit_routes.route_id
                     AND departure_time = ?
+                    AND COALESCE(days_active, '1111111') = ?
                     AND vehicle_reg IS ?
               )
             """,
             (
                 row["departure_time"],
-                row["days_active"] or "1111111",
+                days_active,
                 vehicle_reg,
                 route_number,
                 row["departure_time"],
+                days_active,
                 vehicle_reg,
             ),
         )
-        imported += 1
+        if cursor.rowcount > 0:
+            imported += 1
+        existing_trip_keys.add(trip_key)
     return imported
 
 
@@ -208,6 +218,7 @@ def import_data(db_path=DB_PATH, data_dir=DATA_DIR):
 
     connection = get_connection(db_path)
     try:
+        ensure_trip_uniqueness(connection)
         connection.execute("PRAGMA foreign_keys = ON")
         existing_stop_codes = {
             row[0]
@@ -221,22 +232,29 @@ def import_data(db_path=DB_PATH, data_dir=DATA_DIR):
                 "SELECT route_number FROM transit_routes"
             ).fetchall()
         }
-        existing_trip_keys = {
-            (row[0], row[1], row[2])
-            for row in connection.execute(
-                """
-                SELECT r.route_number, t.departure_time, t.vehicle_reg
-                FROM transit_trips AS t
-                JOIN transit_routes AS r ON r.route_id = t.route_id
-                """
-            ).fetchall()
-        }
         known_stop_codes = existing_stop_codes | {
             row["stop_code"] for row in stops_rows
         }
         known_route_numbers = existing_route_numbers | {
             row["route_number"] for row in routes_rows
         }
+        obsolete_placeholders = ", ".join(
+            "?" for _ in OBSOLETE_RAIL_ROUTE_NUMBERS
+        )
+        existing_trip_keys = {
+            (row[0], row[1], row[2], row[3])
+            for row in connection.execute(
+                f"""
+                SELECT r.route_number, t.departure_time,
+                       COALESCE(t.days_active, '1111111'), t.vehicle_reg
+                FROM transit_trips AS t
+                JOIN transit_routes AS r ON r.route_id = t.route_id
+                WHERE r.route_number NOT IN ({obsolete_placeholders})
+                """,
+                OBSOLETE_RAIL_ROUTE_NUMBERS,
+            ).fetchall()
+        }
+        trip_keys_before_import = existing_trip_keys.copy()
         connection.execute("BEGIN")
         connection.execute(
             """
@@ -247,7 +265,7 @@ def import_data(db_path=DB_PATH, data_dir=DATA_DIR):
                 WHERE route_id IN (
                     SELECT route_id
                     FROM transit_routes
-                    WHERE route_number IN (?, ?)
+                    WHERE route_number IN (?)
                 )
             )
             """,
@@ -259,7 +277,7 @@ def import_data(db_path=DB_PATH, data_dir=DATA_DIR):
             WHERE route_id IN (
                 SELECT route_id
                 FROM transit_routes
-                WHERE route_number IN (?, ?)
+                WHERE route_number IN (?)
             )
             """,
             OBSOLETE_RAIL_ROUTE_NUMBERS,
@@ -270,13 +288,13 @@ def import_data(db_path=DB_PATH, data_dir=DATA_DIR):
             WHERE route_id IN (
                 SELECT route_id
                 FROM transit_routes
-                WHERE route_number IN (?, ?)
+                WHERE route_number IN (?)
             )
             """,
             OBSOLETE_RAIL_ROUTE_NUMBERS,
         )
         connection.execute(
-            "DELETE FROM transit_routes WHERE route_number IN (?, ?)",
+            "DELETE FROM transit_routes WHERE route_number IN (?)",
             OBSOLETE_RAIL_ROUTE_NUMBERS,
         )
         cursor = connection.cursor()
@@ -286,20 +304,36 @@ def import_data(db_path=DB_PATH, data_dir=DATA_DIR):
             cursor, trips_rows, known_route_numbers, existing_trip_keys
         )
         connection.commit()
+        imported_trip_keys = {
+            (row[0], row[1], row[2], row[3])
+            for row in connection.execute(
+                """
+                SELECT r.route_number, t.departure_time,
+                       COALESCE(t.days_active, '1111111'), t.vehicle_reg
+                FROM transit_trips AS t
+                JOIN transit_routes AS r ON r.route_id = t.route_id
+                """
+            ).fetchall()
+        }
+        trips_imported = len(imported_trip_keys - trip_keys_before_import)
+        total_trips = connection.execute(
+            "SELECT COUNT(*) FROM transit_trips"
+        ).fetchone()[0]
     except Exception:
         connection.rollback()
         raise
     finally:
         connection.close()
 
-    return len(stops_rows), routes_imported, trips_imported
+    return len(stops_rows), routes_imported, trips_imported, total_trips
 
 
 if __name__ == "__main__":
-    stops_count, routes_count, trips_count = import_data()
+    stops_count, routes_count, trips_count, total_trips = import_data()
     print(
         "Import complete: "
         f"{stops_count} stops upserted, "
         f"{routes_count} routes upserted, "
-        f"{trips_count} new trips inserted."
+        f"{trips_count} new trips inserted, "
+        f"{total_trips} total trips in database."
     )
