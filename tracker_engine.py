@@ -1,3 +1,4 @@
+import hashlib
 import json
 import math
 import sqlite3
@@ -8,6 +9,31 @@ from db_client import DEFAULT_DB_PATH, get_connection
 
 
 IST = timezone(timedelta(hours=5, minutes=30))
+MIN_CROWD_CONFIRMATIONS = 3
+
+
+def _has_corroborated_live_status(
+    source_type: str | None,
+    confirmations: int | None,
+    reporter_ids_json: str | None,
+) -> bool:
+    if source_type != "crowd_gps":
+        return True
+
+    reporter_ids = json.loads(reporter_ids_json or "[]")
+    if not isinstance(reporter_ids, list) or not all(
+        isinstance(reporter_id, str) for reporter_id in reporter_ids
+    ):
+        raise ValueError("Invalid reporter_ids_json in live status")
+    unique_ip_reporters = {
+        reporter_id[3:]
+        for reporter_id in reporter_ids
+        if reporter_id.startswith("ip:")
+    }
+    return (
+        (confirmations or 0) >= MIN_CROWD_CONFIRMATIONS
+        and len(unique_ip_reporters) >= MIN_CROWD_CONFIRMATIONS
+    )
 
 
 def calculate_distance_meters(
@@ -39,6 +65,7 @@ def submit_crowd_checkin(
     device_id: str = "anonymous",
     db_path: str = DEFAULT_DB_PATH,
     source_type: str = "crowd_gps",
+    reporter_ip_hash: str | None = None,
 ) -> dict:
     """Validate and record a crowd GPS check-in for a trip stop."""
     if (
@@ -58,8 +85,27 @@ def submit_crowd_checkin(
         or not 1 <= len(device_id) <= 64
         or not isinstance(source_type, str)
         or source_type not in {"crowd_gps", "verified_driver"}
+        or (
+            reporter_ip_hash is not None
+            and (
+                not isinstance(reporter_ip_hash, str)
+                or len(reporter_ip_hash) != 64
+                or any(
+                    character not in "0123456789abcdef"
+                    for character in reporter_ip_hash
+                )
+            )
+        )
     ):
         return {"success": False, "error": "Invalid check-in data"}
+
+    device_reporter_id = "device:" + hashlib.sha256(
+        device_id.encode("utf-8")
+    ).hexdigest()
+    effective_ip_hash = reporter_ip_hash or hashlib.sha256(
+        f"unattributed:{device_id}".encode("utf-8")
+    ).hexdigest()
+    ip_reporter_id = "ip:" + effective_ip_hash
 
     now_ist = datetime.now(IST)
     service_date = now_ist.strftime("%Y-%m-%d")
@@ -117,10 +163,11 @@ def submit_crowd_checkin(
         delay_mins = int((now_ist - scheduled_stop_dt).total_seconds() // 60)
         crossed_at = now_ist.isoformat(timespec="seconds")
 
+        connection.execute("BEGIN IMMEDIATE")
         cursor.execute(
             """
-            SELECT live.last_stop_id, live.crossed_at, live.confirmations,
-                   live.reporter_ids_json,
+            SELECT live.status_id, live.last_stop_id, live.crossed_at,
+                   live.confirmations, live.reporter_ids_json, live.source_type,
                    prev_rs.stop_sequence AS prev_stop_sequence,
                    prev_rs.distance_km AS prev_distance_km
             FROM transit_live_status AS live
@@ -142,6 +189,11 @@ def submit_crowd_checkin(
                 and live_status["prev_stop_sequence"]
                 < trip_stop["target_stop_sequence"]
                 and now_ist - previous_crossed_at <= timedelta(minutes=90)
+                and _has_corroborated_live_status(
+                    live_status["source_type"],
+                    live_status["confirmations"],
+                    live_status["reporter_ids_json"],
+                )
             ):
                 elapsed_hours = (
                     now_ist - previous_crossed_at
@@ -173,64 +225,145 @@ def submit_crowd_checkin(
                 live_status["last_stop_id"] == stop_id
                 and abs((now_ist - previous_crossed_at).total_seconds()) <= 10 * 60
             )
+            if (
+                source_type == "crowd_gps"
+                and live_status["source_type"] != "crowd_gps"
+            ):
+                return {
+                    "success": False,
+                    "error": "A trusted live status cannot be overwritten by a crowd report",
+                }
+            if (
+                source_type == "verified_driver"
+                and live_status["source_type"]
+                not in {"crowd_gps", "verified_driver"}
+            ):
+                return {
+                    "success": False,
+                    "error": "An existing trusted live status cannot be overwritten",
+                }
             try:
-                reporter_ids = json.loads(live_status["reporter_ids_json"] or "[]")
+                stored_reporter_ids = json.loads(
+                    live_status["reporter_ids_json"] or "[]"
+                )
             except json.JSONDecodeError as error:
                 raise ValueError("Invalid reporter_ids_json in live status") from error
-            if not isinstance(reporter_ids, list) or not all(
-                isinstance(reporter_id, str) for reporter_id in reporter_ids
+            if not isinstance(stored_reporter_ids, list) or not all(
+                isinstance(reporter_id, str)
+                for reporter_id in stored_reporter_ids
             ):
                 raise ValueError("Invalid reporter_ids_json in live status")
+            for reporter_id in stored_reporter_ids:
+                if reporter_id.startswith(("device:", "ip:")):
+                    reporter_ids.append(reporter_id)
+                else:
+                    reporter_ids.append(
+                        "device:"
+                        + hashlib.sha256(
+                            reporter_id.encode("utf-8")
+                        ).hexdigest()
+                    )
 
-        if recent_same_stop and device_id in reporter_ids:
+        if source_type == "crowd_gps" and recent_same_stop and (
+            device_reporter_id in reporter_ids
+            or ip_reporter_id in reporter_ids
+            or device_id in (stored_reporter_ids if live_status is not None else [])
+        ):
             return {
                 "success": False,
-                "error": "Already confirmed by this device",
+                "error": "Already confirmed by this device or network",
             }
 
-        connection.execute("BEGIN")
         if recent_same_stop:
-            reporter_ids.append(device_id)
+            reporter_ids.extend((device_reporter_id, ip_reporter_id))
             cursor.execute(
                 """
                 UPDATE transit_live_status
                 SET confirmations = confirmations + 1,
                     reporter_ids_json = ?,
-                    source_type = CASE
-                        WHEN ? = 'verified_driver' THEN ?
-                        ELSE source_type
-                    END
-                WHERE trip_id = ? AND service_date = ?
+                    source_type = ?
+                WHERE trip_id = ? AND service_date = ? AND status_id = ?
+                  AND last_stop_id = ? AND crossed_at = ? AND confirmations = ?
+                  AND reporter_ids_json IS ? AND source_type IS ?
                 """,
                 (
                     json.dumps(reporter_ids),
                     source_type,
-                    source_type,
                     trip_id,
                     service_date,
+                    live_status["status_id"],
+                    live_status["last_stop_id"],
+                    live_status["crossed_at"],
+                    live_status["confirmations"],
+                    live_status["reporter_ids_json"],
+                    live_status["source_type"],
                 ),
             )
+            connection.commit()
+            if cursor.rowcount != 1:
+                return {
+                    "success": False,
+                    "error": "Live status changed concurrently; please retry",
+                }
         else:
-            cursor.execute(
-                """
-                INSERT OR REPLACE INTO transit_live_status
-                    (trip_id, service_date, last_stop_id, crossed_at,
-                     delay_mins, source_type, confirmations, reporter_ids_json)
-                VALUES (?, ?, ?, ?, ?, ?, 1, ?)
-                """,
-                (
-                    trip_id,
-                    service_date,
-                    stop_id,
-                    crossed_at,
-                    delay_mins,
-                    source_type,
-                    json.dumps([device_id]),
-                ),
-            )
-
-        connection.commit()
+            reporter_ids = [device_reporter_id, ip_reporter_id]
+            if live_status is None:
+                cursor.execute(
+                    """
+                    INSERT INTO transit_live_status
+                        (trip_id, service_date, last_stop_id, crossed_at,
+                         delay_mins, source_type, confirmations,
+                         reporter_ids_json)
+                    VALUES (?, ?, ?, ?, ?, ?, 1, ?)
+                    ON CONFLICT(trip_id, service_date) DO NOTHING
+                    """,
+                    (
+                        trip_id,
+                        service_date,
+                        stop_id,
+                        crossed_at,
+                        delay_mins,
+                        source_type,
+                        json.dumps(reporter_ids),
+                    ),
+                )
+            else:
+                cursor.execute(
+                    """
+                    UPDATE transit_live_status
+                    SET last_stop_id = ?, crossed_at = ?, delay_mins = ?,
+                        source_type = ?, confirmations = 1,
+                        reporter_ids_json = ?
+                    WHERE trip_id = ? AND service_date = ? AND status_id = ?
+                      AND last_stop_id = ? AND crossed_at = ? AND confirmations = ?
+                      AND reporter_ids_json IS ? AND source_type IS ?
+                      AND source_type IN ('crowd_gps', 'verified_driver')
+                    """,
+                    (
+                        stop_id,
+                        crossed_at,
+                        delay_mins,
+                        source_type,
+                        json.dumps(reporter_ids),
+                        trip_id,
+                        service_date,
+                        live_status["status_id"],
+                        live_status["last_stop_id"],
+                        live_status["crossed_at"],
+                        live_status["confirmations"],
+                        live_status["reporter_ids_json"],
+                        live_status["source_type"],
+                    ),
+                )
+            connection.commit()
+            if cursor.rowcount != 1:
+                return {
+                    "success": False,
+                    "error": "Live status changed concurrently; please retry",
+                }
     finally:
+        if connection.in_transaction:
+            connection.rollback()
         connection.close()
 
     return {
@@ -244,13 +377,14 @@ def submit_crowd_checkin(
 
 def get_upcoming_arrivals(
     from_stop_id: int,
-    to_stop_id: int,
+    to_stop_id: int | None = None,
     mode_filter: str = "all",
     include_past: bool = False,
     db_path: str = DEFAULT_DB_PATH,
 ) -> list[dict]:
     """Return arrival estimates, optionally filtered by mode and past trips."""
-    if from_stop_id == to_stop_id:
+    full_timetable = to_stop_id is None
+    if to_stop_id is not None and from_stop_id == to_stop_id:
         return []
     if mode_filter not in {"all", "bus", "train"}:
         raise ValueError("mode_filter must be 'all', 'bus', or 'train'")
@@ -260,7 +394,18 @@ def get_upcoming_arrivals(
     weekday = now_ist.weekday()
     arrivals = []
     mode_clause = ""
-    route_params = [from_stop_id, to_stop_id]
+    route_params = [from_stop_id]
+    destination_join = ""
+    destination_condition = ""
+    if not full_timetable:
+        destination_join = """
+            JOIN transit_route_stops AS to_rs
+              ON to_rs.route_id = r.route_id AND to_rs.stop_id = ?
+        """
+        destination_condition = (
+            " AND from_rs.stop_sequence < to_rs.stop_sequence"
+        )
+        route_params.append(to_stop_id)
     if mode_filter == "bus":
         mode_clause = " AND r.mode IN (?, ?)"
         route_params.extend(("ksrtc", "private_bus"))
@@ -277,15 +422,28 @@ def get_upcoming_arrivals(
             SELECT r.route_id, r.route_number, r.name_en, r.name_ml, r.mode,
                    from_rs.stop_sequence AS from_stop_sequence,
                    from_rs.mins_from_origin AS from_mins_from_origin,
-                   to_rs.stop_sequence AS to_stop_sequence
+                   final_rs.stop_id AS final_stop_id,
+                   final_stop.name_en AS final_destination_en,
+                   final_stop.name_ml AS final_destination_ml
             FROM transit_routes AS r
             JOIN transit_route_stops AS from_rs
               ON from_rs.route_id = r.route_id AND from_rs.stop_id = ?
-            JOIN transit_route_stops AS to_rs
-              ON to_rs.route_id = r.route_id AND to_rs.stop_id = ?
+            """
+            + destination_join
+            + """
+            JOIN transit_route_stops AS final_rs
+              ON final_rs.route_id = r.route_id
+             AND final_rs.stop_sequence = (
+                 SELECT MAX(last_stop.stop_sequence)
+                 FROM transit_route_stops AS last_stop
+                 WHERE last_stop.route_id = r.route_id
+             )
+            JOIN transit_stops AS final_stop
+              ON final_stop.stop_id = final_rs.stop_id
             WHERE r.is_active = 1
-              AND from_rs.stop_sequence < to_rs.stop_sequence
-            """ + mode_clause,
+            """
+            + destination_condition
+            + mode_clause,
             route_params,
         )
         routes = cursor.fetchall()
@@ -295,7 +453,8 @@ def get_upcoming_arrivals(
                 """
                 SELECT t.trip_id, t.departure_time, t.days_active, t.vehicle_reg,
                        live.last_stop_id, live.crossed_at, live.delay_mins,
-                       live.confirmations,
+                       live.confirmations, live.source_type,
+                       live.reporter_ids_json,
                        last_rs.stop_sequence AS last_stop_sequence,
                        last_rs.mins_from_origin AS last_mins_from_origin
                 FROM transit_trips AS t
@@ -334,6 +493,11 @@ def get_upcoming_arrivals(
                     and timedelta(0)
                     <= now_ist - crossed_at_dt
                     <= timedelta(minutes=90)
+                    and _has_corroborated_live_status(
+                        trip["source_type"],
+                        trip["confirmations"],
+                        trip["reporter_ids_json"],
+                    )
                 )
                 if (
                     has_live_data
@@ -387,7 +551,7 @@ def get_upcoming_arrivals(
                 is_past_today = (
                     effective_arrival_dt < now_ist - timedelta(minutes=15)
                 )
-                if not include_past:
+                if not include_past and not full_timetable:
                     if status == "Departed":
                         departed_at_dt = (
                             crossed_at_dt if has_live_data else scheduled_arrival_dt
@@ -409,18 +573,25 @@ def get_upcoming_arrivals(
                     "mode": route["mode"],
                     "vehicle_reg": trip["vehicle_reg"],
                     "scheduled_arrival": scheduled_arrival,
+                    "scheduled_departure": scheduled_arrival,
+                    "final_destination_id": route["final_stop_id"],
+                    "final_destination_en": route["final_destination_en"],
+                    "final_destination_ml": route["final_destination_ml"],
+                    "full_day_timetable": full_timetable,
                     "live_eta": live_eta,
                     "is_live": is_live,
                     "delay_mins": delay_mins,
                     "confirmations": confirmations,
                     "status": status,
                 }
-                if include_past:
+                if include_past or full_timetable:
                     arrival["is_past_today"] = is_past_today
 
                 arrivals.append(
                     (
-                        effective_arrival_dt,
+                        scheduled_arrival_dt
+                        if full_timetable
+                        else effective_arrival_dt,
                         arrival,
                     )
                 )

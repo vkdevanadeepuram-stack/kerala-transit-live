@@ -3,8 +3,8 @@ const API_BASE_URL = "https://kerala-transit-live.onrender.com"; // Replace this
 const STOPS_STORAGE_KEY = "kerala_transit_stops";
 const ARRIVALS_STORAGE_PREFIX = "kerala_transit_arrivals_";
 const DEVICE_ID_STORAGE_KEY = "kerala_transit_device_id";
-const RAILWAY_STATION_SEARCH_RADIUS_KM = 100;
-const OTHER_STOP_SEARCH_RADIUS_KM = 10;
+const TRAIN_SEARCH_RADIUS_KM = 50;
+const BUS_SEARCH_RADIUS_KM = 10;
 
 function createDeviceId() {
   if (crypto.randomUUID) {
@@ -44,7 +44,7 @@ const translations = {
     tagline: "Every Bus. Every Train. Live & Local.",
     eyebrow: "SAATHI • EVERY JOURNEY, TOGETHER.",
     pageTitle: "Where are you headed?",
-    introCopy: "Find your next bus, train or ferry across Kerala.",
+    introCopy: "Find your next bus or train across Kerala.",
     fromLabel: "From Stop (പുറപ്പെടുന്ന സ്ഥലം)",
     toLabel: "To Stop (എത്തിച്ചേരുന്ന സ്ഥലം)",
     selectStop: "Choose a stop",
@@ -102,13 +102,14 @@ const translations = {
     clearSearch: "Clear stop search",
     nearMe: "Near Me",
     locatingStops: "Finding nearby stops…",
-    nearbyStopsFound: "Showing the five closest stops.",
+    nearbyStopsFound: "Showing nearby stops, nearest first.",
     nearMePermissionDenied: "Location permission was denied. Allow GPS access to find nearby stops.",
     nearMeUnavailable: "GPS is busy or unavailable. Check your location settings and try again.",
     nearMeTimeout: "Location lookup timed out. Please try again.",
     nearMeUnsupported: "Location is not available in this browser.",
     nearMeNoStops: "No stops with valid location data are available nearby.",
-    noRailwayStationWithin100Km: "No Railway Station within 100 KM",
+    timetableStopTime: "Arrival / departure at this stop",
+    timetableDestination: "Final destination: {destination}",
     distanceMeters: "{distance} m away",
     distanceKilometers: "{distance} km away",
     voiceSearch: "Search by voice",
@@ -124,7 +125,7 @@ const translations = {
     tagline: "എല്ലാ ബസ്സും ട്രെയിനും — തത്സമയ വിവരങ്ങൾ.",
     eyebrow: "സാഥി • എല്ലാ യാത്രകളിലും ഒപ്പം",
     pageTitle: "എങ്ങോട്ടാണ് യാത്ര?",
-    introCopy: "കേരളത്തിലുടനീളമുള്ള ബസ്, ട്രെയിൻ, ഫെറി വിവരങ്ങൾ കണ്ടെത്തൂ.",
+    introCopy: "കേരളത്തിലുടനീളമുള്ള ബസ്, ട്രെയിൻ വിവരങ്ങൾ കണ്ടെത്തൂ.",
     fromLabel: "From Stop (പുറപ്പെടുന്ന സ്ഥലം)",
     toLabel: "To Stop (എത്തിച്ചേരുന്ന സ്ഥലം)",
     selectStop: "സ്റ്റോപ്പ് തിരഞ്ഞെടുക്കുക",
@@ -182,13 +183,14 @@ const translations = {
     clearSearch: "സ്റ്റോപ്പ് തിരയൽ മായ്ക്കുക",
     nearMe: "സമീപമുള്ളവ",
     locatingStops: "സമീപമുള്ള സ്റ്റോപ്പുകൾ കണ്ടെത്തുന്നു…",
-    nearbyStopsFound: "ഏറ്റവും അടുത്തുള്ള അഞ്ച് സ്റ്റോപ്പുകൾ കാണിക്കുന്നു.",
+    nearbyStopsFound: "ഏറ്റവും അടുത്തുള്ള സ്റ്റോപ്പുകൾ ആദ്യം കാണിക്കുന്നു.",
     nearMePermissionDenied: "ലൊക്കേഷൻ അനുമതി ലഭിച്ചില്ല. സമീപ സ്റ്റോപ്പുകൾക്കായി GPS അനുവദിക്കുക.",
     nearMeUnavailable: "GPS തിരക്കിലാണ് അല്ലെങ്കിൽ ലഭ്യമല്ല. ലൊക്കേഷൻ ക്രമീകരണം പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
     nearMeTimeout: "ലൊക്കേഷൻ കണ്ടെത്താൻ സമയപരിധി കഴിഞ്ഞു. വീണ്ടും ശ്രമിക്കുക.",
     nearMeUnsupported: "ഈ ബ്രൗസറിൽ ലൊക്കേഷൻ ലഭ്യമല്ല.",
     nearMeNoStops: "സമീപ സ്റ്റോപ്പുകൾക്ക് സാധുവായ ലൊക്കേഷൻ വിവരങ്ങൾ ലഭ്യമല്ല.",
-    noRailwayStationWithin100Km: "100 കി.മീ. പരിധിയിൽ റെയിൽവേ സ്റ്റേഷൻ ഇല്ല",
+    timetableStopTime: "ഈ സ്റ്റേഷനിലെ വരവ് / പുറപ്പെടൽ",
+    timetableDestination: "അവസാന ലക്ഷ്യസ്ഥാനം: {destination}",
     distanceMeters: "{distance} മീറ്റർ അകലെ",
     distanceKilometers: "{distance} കി.മീ. അകലെ",
     voiceSearch: "ശബ്ദം ഉപയോഗിച്ച് തിരയുക",
@@ -212,7 +214,7 @@ const catchabilityMessage = document.querySelector("#catchability-message");
 const autoRefreshIndicator = document.querySelector("#auto-refresh-indicator");
 const modeSelector = document.querySelector("#mode-selector");
 let currentLanguage = "en";
-let activeMode = "all";
+let activeMode = "bus";
 let availableStops = [];
 let searchableStops = [];
 let arrivalRequestNumber = 0;
@@ -221,6 +223,7 @@ let userTravelMins = null;
 let userNearestStopId = null;
 let includePastToday = false;
 let autoRefreshTimer = null;
+let nearbyRequestNumber = 0;
 const stopSearchFields = [
   {
     select: fromStopSelect,
@@ -230,6 +233,7 @@ const stopSearchFields = [
     options: document.querySelector("#from-stop-options"),
     wrapper: document.querySelector("#from-stop-search").parentElement,
     nearButton: document.querySelector("#near-me"),
+    nearMeActive: false,
     nearbyStops: [],
     matches: [],
     activeIndex: -1
@@ -241,6 +245,7 @@ const stopSearchFields = [
     voiceButton: document.querySelector("#to-stop-search").parentElement.querySelector(".voice-search-button"),
     options: document.querySelector("#to-stop-options"),
     wrapper: document.querySelector("#to-stop-search").parentElement,
+    nearMeActive: false,
     nearbyStops: [],
     matches: [],
     activeIndex: -1
@@ -321,17 +326,11 @@ function isStopAllowed(stop) {
   if (activeMode === "train") {
     return stop.stop_type === "rail_station";
   }
-  return true;
+  return false;
 }
 
 function hasActiveRoutes(stop) {
   return stop.has_routes === true || stop.has_routes === 1;
-}
-
-function isGenericDirectionalStop(stop) {
-  return [stop.name_en, stop.name_ml].some((name) =>
-    /^\s*to\s+/i.test(String(name || ""))
-  );
 }
 
 function formatReachabilityBadge(entry) {
@@ -348,23 +347,11 @@ function formatReachabilityBadge(entry) {
 }
 
 function findNearestStops(userLat, userLon) {
-  const nearest = [];
-  const activeRouteStopsWithinRange = [];
-  const insertByDistance = (entries, entry) => {
-    let index = 0;
-    while (index < entries.length && entries[index].distanceM <= entry.distanceM) {
-      index += 1;
-    }
-    if (index < 5) {
-      entries.splice(index, 0, entry);
-      if (entries.length > 5) {
-        entries.pop();
-      }
-    }
-  };
-
+  const radiusKm =
+    activeMode === "train" ? TRAIN_SEARCH_RADIUS_KM : BUS_SEARCH_RADIUS_KM;
+  const nearby = [];
   for (const stop of availableStops) {
-    if (!isStopAllowed(stop) || isGenericDirectionalStop(stop)) {
+    if (!isStopAllowed(stop)) {
       continue;
     }
     if (stop.lat === null || stop.lat === "" || stop.lon === null || stop.lon === "") {
@@ -384,6 +371,9 @@ function findNearestStops(userLat, userLon) {
     }
 
     const haversineKm = calculateDistanceMeters(userLat, userLon, lat, lon) / 1000;
+    if (haversineKm > radiusKm) {
+      continue;
+    }
     const roadKm = haversineKm * 1.25;
     const walking = roadKm <= 1.5;
     const travelMins = Math.max(
@@ -399,29 +389,9 @@ function findNearestStops(userLat, userLon) {
       travelMins,
       travelMode: walking ? "walk" : "ride"
     };
-    insertByDistance(nearest, entry);
-    const activeRouteRadiusKm =
-      stop.stop_type === "rail_station"
-        ? RAILWAY_STATION_SEARCH_RADIUS_KM
-        : OTHER_STOP_SEARCH_RADIUS_KM;
-    if (hasActiveRoutes(stop) && haversineKm <= activeRouteRadiusKm) {
-      insertByDistance(activeRouteStopsWithinRange, entry);
-    }
+    nearby.push(entry);
   }
-
-  if (activeRouteStopsWithinRange.length === 0) {
-    return nearest;
-  }
-
-  const activeRouteStopIds = new Set(
-    activeRouteStopsWithinRange.map((entry) => String(entry.stop.stop_id))
-  );
-  return [
-    ...activeRouteStopsWithinRange,
-    ...nearest
-      .filter((entry) => !activeRouteStopIds.has(String(entry.stop.stop_id)))
-      .slice(0, 5 - activeRouteStopsWithinRange.length)
-  ];
+  return nearby.sort((left, right) => left.distanceM - right.distanceM);
 }
 
 function findStopMatches(query) {
@@ -430,8 +400,7 @@ function findStopMatches(query) {
     return searchableStops
       .filter(
         (entry) =>
-          isStopAllowed(entry.stop) &&
-          !isGenericDirectionalStop(entry.stop)
+          isStopAllowed(entry.stop)
       )
       .sort(
         (left, right) =>
@@ -445,7 +414,7 @@ function findStopMatches(query) {
 
   const topMatches = [];
   for (const entry of searchableStops) {
-    if (!isStopAllowed(entry.stop) || isGenericDirectionalStop(entry.stop)) {
+    if (!isStopAllowed(entry.stop)) {
       continue;
     }
     const exact = entry.names.some((name) => name === normalizedQuery);
@@ -471,12 +440,7 @@ function findStopMatches(query) {
       }
       index += 1;
     }
-    if (index < 8) {
-      topMatches.splice(index, 0, match);
-      if (topMatches.length > 8) {
-        topMatches.pop();
-      }
-    }
+    topMatches.splice(index, 0, match);
   }
   return topMatches.map((match) => match.stop);
 }
@@ -492,14 +456,31 @@ function closeStopSearch(field) {
   field.activeIndex = -1;
 }
 
+function openDropdown(field) {
+  renderStopSearch(field);
+}
+
 function renderStopSearch(field) {
-  const nearby = field.nearbyStops.filter((entry) => isStopAllowed(entry.stop));
-  const nearbyIds = new Set(nearby.map((entry) => String(entry.stop.stop_id)));
-  const remainingMatches = findStopMatches(field.input.value)
-    .filter((stop) => !nearbyIds.has(String(stop.stop_id)))
-    .slice(0, Math.max(0, 8 - nearby.length))
-    .map((stop) => ({ stop, distanceM: null }));
-  const options = [...nearby, ...remainingMatches];
+  const normalizedQuery = normalizeStopQuery(field.input.value);
+  const options = field.nearMeActive
+    ? field.nearbyStops
+        .filter((entry) => {
+          if (!isStopAllowed(entry.stop)) {
+            return false;
+          }
+          if (!normalizedQuery) {
+            return true;
+          }
+          return [entry.stop.name_en, entry.stop.name_ml, entry.stop.stop_code]
+            .filter(Boolean)
+            .some((name) =>
+              normalizeStopQuery(name).includes(normalizedQuery)
+            );
+        })
+    : findStopMatches(field.input.value).map((stop) => ({
+        stop,
+        distanceM: null
+      }));
   field.matches = options.map((entry) => entry.stop);
   field.activeIndex = -1;
   field.options.replaceChildren();
@@ -557,7 +538,17 @@ function renderStopSearch(field) {
 function selectStop(field, stop) {
   field.select.value = String(stop.stop_id);
   field.input.value = getStopName(stop);
-  field.nearbyStops = [];
+  if (field === fromStopSearchField) {
+    const nearbyEntry = field.nearbyStops.find(
+      (entry) => String(entry.stop.stop_id) === String(stop.stop_id)
+    );
+    if (nearbyEntry) {
+      userNearestStopId = String(stop.stop_id);
+      userTravelMins = nearbyEntry.travelMins;
+    } else {
+      clearReachability();
+    }
+  }
   closeStopSearch(field);
   field.input.blur();
   updateSearchClearButton(field);
@@ -775,6 +766,25 @@ function createArrivalCard(arrival, catchabilityLabel) {
     vehicle.setAttribute("aria-label", arrival.vehicle_reg);
     metadata.append(vehicle);
   }
+  if (arrival.full_day_timetable) {
+    const destination =
+      currentLanguage === "ml"
+        ? arrival.final_destination_ml ||
+          arrival.final_destination_en ||
+          ""
+        : arrival.final_destination_en ||
+          arrival.final_destination_ml ||
+          "";
+    if (destination) {
+      metadata.append(
+        makeElement(
+          "span",
+          "",
+          text("timetableDestination", { destination })
+        )
+      );
+    }
+  }
   card.append(metadata);
   if (catchabilityLabel) {
     card.append(
@@ -788,12 +798,30 @@ function createArrivalCard(arrival, catchabilityLabel) {
 
   const etaRow = makeElement("div", "eta-row");
   const etaCopy = makeElement("div", "eta-copy");
-  const etaLabel = arrival.is_live ? text("liveEta") : text("scheduledTime");
+  const etaLabel = arrival.full_day_timetable
+    ? text("timetableStopTime")
+    : arrival.is_live
+      ? text("liveEta")
+      : text("scheduledTime");
   etaCopy.append(
     makeElement("span", "eta-label", etaLabel),
-    makeElement("div", "eta-time", arrival.live_eta || arrival.scheduled_arrival || "—")
+    makeElement(
+      "div",
+      "eta-time",
+      arrival.full_day_timetable
+        ? arrival.scheduled_arrival || "—"
+        : arrival.live_eta || arrival.scheduled_arrival || "—"
+    )
   );
-  if (arrival.is_live && arrival.scheduled_arrival) {
+  if (arrival.full_day_timetable && arrival.scheduled_departure) {
+    etaCopy.append(
+      makeElement(
+        "div",
+        "eta-scheduled",
+        `${text("scheduledArrival")}: ${arrival.scheduled_arrival} / ${arrival.scheduled_departure}`
+      )
+    );
+  } else if (arrival.is_live && arrival.scheduled_arrival) {
     etaCopy.append(
       makeElement(
         "div",
@@ -935,7 +963,8 @@ async function loadArrivals(options = {}) {
     catchabilityMessage.hidden = true;
   }
 
-  if (!fromId || !toId) {
+  const fromOnlyTimetable = Boolean(fromId && !toId && includePastToday);
+  if (!fromId || (!toId && !fromOnlyTimetable)) {
     arrivalList.replaceChildren();
     catchabilityMessage.hidden = true;
     resultsMessage.textContent = text("chooseStops");
@@ -943,7 +972,7 @@ async function loadArrivals(options = {}) {
     setConnectionState(navigator.onLine);
     return;
   }
-  if (fromId === toId) {
+  if (toId && fromId === toId) {
     arrivalList.replaceChildren();
     catchabilityMessage.hidden = true;
     resultsMessage.textContent = text("sameStop");
@@ -958,7 +987,13 @@ async function loadArrivals(options = {}) {
   }
   const mode = activeMode;
   const includePast = includePastToday;
-  const cachedArrivals = loadCachedArrivals(fromId, toId, mode, includePast);
+  const requestIncludePast = includePast || fromOnlyTimetable;
+  const cachedArrivals = loadCachedArrivals(
+    fromId,
+    toId || "all",
+    mode,
+    requestIncludePast
+  );
   if (!navigator.onLine && cachedArrivals !== null) {
     renderArrivals(cachedArrivals);
     setConnectionState(false);
@@ -968,10 +1003,12 @@ async function loadArrivals(options = {}) {
   try {
     const params = new URLSearchParams({
       from_stop_id: fromId,
-      to_stop_id: toId,
       mode,
-      include_past: String(includePast)
+      include_past: String(requestIncludePast)
     });
+    if (toId) {
+      params.set("to_stop_id", toId);
+    }
     const response = await fetch(`${API_BASE_URL}/arrivals?${params.toString()}`);
     if (!response.ok) {
       throw new Error(`Arrivals request failed with HTTP ${response.status}.`);
@@ -983,7 +1020,7 @@ async function loadArrivals(options = {}) {
     if (!Array.isArray(arrivals)) {
       throw new Error("The arrivals response must be a list.");
     }
-    saveArrivals(fromId, toId, mode, includePast, arrivals);
+    saveArrivals(fromId, toId || "all", mode, requestIncludePast, arrivals);
     renderArrivals(arrivals);
     setConnectionState(true);
   } catch (error) {
@@ -1011,8 +1048,8 @@ async function loadArrivals(options = {}) {
 function hasValidJourney() {
   return Boolean(
     fromStopSelect.value &&
-      toStopSelect.value &&
-      fromStopSelect.value !== toStopSelect.value
+      ((!toStopSelect.value && includePastToday) ||
+        (toStopSelect.value && fromStopSelect.value !== toStopSelect.value))
   );
 }
 
@@ -1055,12 +1092,33 @@ function clearReachability() {
   userNearestStopId = null;
 }
 
+function clearNearMeFilter(field, reopen = false) {
+  field.nearMeActive = false;
+  field.nearbyStops = [];
+  if (field === fromStopSearchField) {
+    clearReachability();
+  }
+  if (field.nearButton) {
+    field.nearButton.setAttribute("aria-pressed", "false");
+    field.nearButton.classList.remove("is-active");
+  }
+  if (reopen) {
+    openDropdown(field);
+  }
+}
+
 function setTransitMode(mode) {
-  if (!["all", "bus", "train"].includes(mode) || mode === activeMode) {
+  if (!["bus", "train"].includes(mode) || mode === activeMode) {
     return;
   }
 
   activeMode = mode;
+  nearbyRequestNumber += 1;
+  if (fromStopSearchField.nearButton) {
+    fromStopSearchField.nearButton.disabled = false;
+    fromStopSearchField.nearButton.removeAttribute("aria-busy");
+  }
+  clearReachability();
   modeSelector.querySelectorAll("[data-mode]").forEach((button) => {
     const isActive = button.dataset.mode === activeMode;
     button.classList.toggle("is-active", isActive);
@@ -1068,6 +1126,7 @@ function setTransitMode(mode) {
   });
 
   for (const field of stopSearchFields) {
+    clearNearMeFilter(field);
     const selectedStop = availableStops.find(
       (stop) => String(stop.stop_id) === field.select.value
     );
@@ -1075,15 +1134,6 @@ function setTransitMode(mode) {
       field.select.value = "";
       field.input.value = "";
     }
-    field.nearbyStops = field.nearbyStops.filter((entry) =>
-      isStopAllowed(entry.stop)
-    );
-  }
-  if (
-    userNearestStopId !== null &&
-    String(fromStopSelect.value) !== userNearestStopId
-  ) {
-    clearReachability();
   }
 
   renderStopOptions();
@@ -1172,11 +1222,17 @@ function requestNearbyStops() {
     throw new Error("The From Stop search field is unavailable.");
   }
 
+  if (field.nearMeActive) {
+    clearNearMeFilter(field, true);
+    return;
+  }
+
   if (!navigator.geolocation) {
     showToast(text("nearMeUnsupported"), true);
     return;
   }
 
+  const requestNumber = ++nearbyRequestNumber;
   field.nearButton.disabled = true;
   field.nearButton.setAttribute("aria-busy", "true");
   showToast(text("locatingStops"), false, 10000);
@@ -1189,44 +1245,30 @@ function requestNearbyStops() {
   try {
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        if (requestNumber !== nearbyRequestNumber) {
+          return;
+        }
         finish();
         const nearbyStops = findNearestStops(
           position.coords.latitude,
           position.coords.longitude
         );
-        if (
-          activeMode === "train" &&
-          !nearbyStops.some(
-            (entry) =>
-              entry.stop.stop_type === "rail_station" &&
-              entry.haversineKm <= RAILWAY_STATION_SEARCH_RADIUS_KM
-          )
-        ) {
-          showToast(text("noRailwayStationWithin100Km"), true);
-          return;
-        }
-        if (!nearbyStops.length) {
-          showToast(text("nearMeNoStops"), true);
-          return;
-        }
-
+        field.nearMeActive = true;
         field.nearbyStops = nearbyStops;
-        const closest = field.nearbyStops[0];
-        userNearestStopId = String(closest.stop.stop_id);
-        userTravelMins = closest.travelMins;
-        field.select.value = userNearestStopId;
-        field.input.value = getStopName(closest.stop);
-        closeStopSearch(field);
-        field.select.dispatchEvent(new Event("change", { bubbles: true }));
-        if (!toStopSelect.value) {
-          const toField = stopSearchFields.find(
-            (searchField) => searchField.select === toStopSelect
-          );
-          toField?.input.focus();
+        field.nearButton.setAttribute("aria-pressed", "true");
+        field.nearButton.classList.add("is-active");
+        field.input.focus();
+        openDropdown(field);
+        if (nearbyStops.length) {
+          showToast(text("nearbyStopsFound"));
+        } else {
+          showToast(text("nearMeNoStops"), true);
         }
-        showToast(text("nearbyStopsFound"));
       },
       (error) => {
+        if (requestNumber !== nearbyRequestNumber) {
+          return;
+        }
         finish();
         if (error.code === 1) {
           showToast(text("nearMePermissionDenied"), true);
@@ -1239,6 +1281,9 @@ function requestNearbyStops() {
       { enableHighAccuracy: true, timeout: 10000 }
     );
   } catch (error) {
+    if (requestNumber !== nearbyRequestNumber) {
+      return;
+    }
     finish();
     console.error("Could not get device location:", error);
     showToast(text("nearMeUnavailable"), true);
@@ -1251,10 +1296,18 @@ let pendingVoiceField = null;
 function beginVoiceSearch(field) {
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition) {
+    showToast(text("voiceError"), true);
     return;
   }
 
-  const recognition = new Recognition();
+  let recognition;
+  try {
+    recognition = new Recognition();
+  } catch (error) {
+    console.error("Could not create speech recognition:", error);
+    showToast(text("voiceError"), true);
+    return;
+  }
   const session = {
     recognition,
     field,
@@ -1282,7 +1335,7 @@ function beginVoiceSearch(field) {
       const alternative = result && result[0];
       if (alternative && alternative.transcript) {
         transcript += `${alternative.transcript} `;
-        hasFinalResult = Boolean(result.isFinal);
+        hasFinalResult = hasFinalResult || Boolean(result.isFinal);
       }
     }
     transcript = transcript
@@ -1299,12 +1352,12 @@ function beginVoiceSearch(field) {
       return;
     }
 
-    const exactMatches = availableStops.filter((stop) =>
+    const exactMatches = field.matches.filter((stop) =>
       [stop.name_en, stop.name_ml, stop.stop_code]
         .filter(Boolean)
         .some((name) => normalizeStopQuery(name) === normalizeStopQuery(transcript))
     );
-    const matches = findStopMatches(transcript);
+    const matches = field.matches;
     if (exactMatches.length === 1) {
       selectStop(field, exactMatches[0]);
     } else if (matches.length === 1) {
@@ -1403,7 +1456,14 @@ function finishVoiceSession(session) {
 
 function handleVoiceSearch(field) {
   field.input.focus();
-  renderStopSearch(field);
+  const hadSelection = Boolean(field.select.value);
+  field.select.value = "";
+  field.input.value = "";
+  updateSearchClearButton(field);
+  if (hadSelection) {
+    field.select.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  openDropdown(field);
   if (activeVoiceSession) {
     pendingVoiceField = field;
     const sessionToStop = activeVoiceSession;
@@ -1428,7 +1488,6 @@ function setupStopSearch() {
   for (const field of stopSearchFields) {
     field.voiceButton.hidden = !recognitionSupported;
     field.input.addEventListener("input", () => {
-      field.nearbyStops = [];
       const selectedStop = availableStops.find(
         (stop) => String(stop.stop_id) === field.select.value
       );
@@ -1439,9 +1498,9 @@ function setupStopSearch() {
         field.select.value = "";
         field.select.dispatchEvent(new Event("change", { bubbles: true }));
       }
-      renderStopSearch(field);
+      openDropdown(field);
     });
-    field.input.addEventListener("focus", () => renderStopSearch(field));
+    field.input.addEventListener("focus", () => openDropdown(field));
     field.input.addEventListener("keydown", (event) => {
       if (event.key === "ArrowDown" && field.matches.length) {
         event.preventDefault();
@@ -1560,13 +1619,27 @@ function setLanguage(language) {
 }
 
 document.querySelector("#swap-stops").addEventListener("click", () => {
+  nearbyRequestNumber += 1;
+  fromStopSearchField.nearButton.disabled = false;
+  fromStopSearchField.nearButton.removeAttribute("aria-busy");
   const fromValue = fromStopSelect.value;
   fromStopSelect.value = toStopSelect.value;
   toStopSelect.value = fromValue;
-  if (
-    userNearestStopId !== null &&
-    String(fromStopSelect.value) !== userNearestStopId
-  ) {
+  if (fromStopSearchField.nearMeActive) {
+    const incomingFromIsNearby = fromStopSearchField.nearbyStops.some(
+      (entry) => String(entry.stop.stop_id) === fromStopSelect.value
+    );
+    if (!incomingFromIsNearby) {
+      clearNearMeFilter(fromStopSearchField);
+      clearReachability();
+    } else {
+      const nearbyEntry = fromStopSearchField.nearbyStops.find(
+        (entry) => String(entry.stop.stop_id) === fromStopSelect.value
+      );
+      userNearestStopId = fromStopSelect.value;
+      userTravelMins = nearbyEntry.travelMins;
+    }
+  } else {
     clearReachability();
   }
   renderStopOptions();

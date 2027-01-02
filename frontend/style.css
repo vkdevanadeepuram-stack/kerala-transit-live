@@ -274,6 +274,12 @@ p {
   background: #e5f4ed;
 }
 
+.near-me-button.is-active {
+  border-color: var(--teal);
+  background: #e5f4ed;
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
 .near-me-button:focus-visible {
   outline: 3px solid rgba(15, 118, 110, 0.2);
 }

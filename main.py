@@ -37,7 +37,14 @@ _TRUSTED_PROXY_NETWORKS = tuple(
 app = FastAPI(title="Kerala Hyper-Local Transit API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://saathi-transit.pages.dev",
+        "https://kerala-transit-live.pages.dev",
+        "https://transit.saathiworld.in",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+    ],
+    allow_origin_regex=r"https://.*\.(?:pages\.dev|saathiworld\.in)",
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -259,11 +266,11 @@ def get_stops() -> list[dict]:
 @app.get("/arrivals")
 def get_arrivals(
     from_stop_id: int = Query(...),
-    to_stop_id: int = Query(...),
+    to_stop_id: int | None = Query(default=None),
     mode: str = Query(default="all"),
     include_past: bool = Query(default=False),
 ) -> list[dict]:
-    if from_stop_id == to_stop_id:
+    if to_stop_id is not None and from_stop_id == to_stop_id:
         raise HTTPException(
             status_code=400,
             detail="Origin and destination stops must be different",
