@@ -57,6 +57,10 @@ def _fetch_loko_live_status(
     headers = {
         "Accept": "application/json",
         "Content-Type": "application/json",
+        "Origin": os.environ.get(
+            "LOKO_ORIGIN", "https://saathi-transit.pages.dev"
+        ).strip()
+        or "https://saathi-transit.pages.dev",
     }
     if api_key:
         headers["X-API-Key"] = api_key
