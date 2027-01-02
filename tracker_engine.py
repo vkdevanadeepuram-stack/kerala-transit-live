@@ -1,15 +1,224 @@
 import hashlib
+import http.client
 import json
+import logging
 import math
+import os
+import re
 import sqlite3
-from datetime import datetime, timedelta, timezone
-
+import threading
+import time
+import urllib.error
+import urllib.request
+from datetime import date, datetime, time as datetime_time, timedelta, timezone
 
 from db_client import DEFAULT_DB_PATH, get_connection
 
 
 IST = timezone(timedelta(hours=5, minutes=30))
 MIN_CROWD_CONFIRMATIONS = 3
+LOKO_CACHE_TTL_SECONDS = 180
+LOKO_REQUEST_INTERVAL_SECONDS = 0.25
+_LOKO_CACHE: dict[tuple[str, str], tuple[float, dict]] = {}
+_LOKO_CACHE_LOCK = threading.Lock()
+_LOKO_REQUEST_LOCK = threading.Lock()
+_LOKO_NEXT_REQUEST_AT = 0.0
+logger = logging.getLogger(__name__)
+
+
+def _extract_train_number(route_number: str) -> str | None:
+    match = re.search(r"RAIL-(\d{5})(?:-\d+)?$", route_number, re.IGNORECASE)
+    return match.group(1) if match else None
+
+
+def _fetch_loko_live_status(
+    train_number: str, start_date: date
+) -> dict | None:
+    """Fetch Loko status, optionally authenticating with LOKO_API_KEY."""
+    global _LOKO_NEXT_REQUEST_AT
+
+    api_key = os.environ.get("LOKO_API_KEY", "").strip()
+
+    cache_key = (train_number, start_date.isoformat())
+    now_monotonic = time.monotonic()
+    with _LOKO_CACHE_LOCK:
+        cached = _LOKO_CACHE.get(cache_key)
+        if cached is not None and now_monotonic - cached[0] < LOKO_CACHE_TTL_SECONDS:
+            return cached[1]
+        if cached is not None:
+            del _LOKO_CACHE[cache_key]
+
+    with _LOKO_REQUEST_LOCK:
+        wait_seconds = _LOKO_NEXT_REQUEST_AT - time.monotonic()
+        if wait_seconds > 0:
+            time.sleep(wait_seconds)
+        _LOKO_NEXT_REQUEST_AT = time.monotonic() + LOKO_REQUEST_INTERVAL_SECONDS
+
+    headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+    }
+    if api_key:
+        headers["X-API-Key"] = api_key
+
+    request = urllib.request.Request(
+        "https://lokox.devh.in/api/v1/train/live/status",
+        data=json.dumps(
+            {"train_number": train_number, "date": start_date.isoformat()}
+        ).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=5.0) as response:
+            status_code = getattr(response, "status", 200)
+            if not 200 <= status_code < 300:
+                logger.warning(
+                    "Loko returned HTTP %s for train %s on %s",
+                    status_code,
+                    train_number,
+                    start_date,
+                )
+                return None
+            payload = json.loads(response.read().decode("utf-8"))
+    except (
+        urllib.error.URLError,
+        http.client.HTTPException,
+        TimeoutError,
+        OSError,
+        UnicodeDecodeError,
+        json.JSONDecodeError,
+    ) as error:
+        logger.warning(
+            "Loko status unavailable for train %s on %s: %s",
+            train_number,
+            start_date,
+            error,
+        )
+        return None
+
+    if not isinstance(payload, dict) or not isinstance(
+        payload.get("running_status", payload.get("running status")), str
+    ):
+        logger.warning(
+            "Loko returned an invalid status payload for train %s on %s",
+            train_number,
+            start_date,
+        )
+        return None
+
+    with _LOKO_CACHE_LOCK:
+        if len(_LOKO_CACHE) >= 512:
+            expired_keys = [
+                key
+                for key, (cached_at, _) in _LOKO_CACHE.items()
+                if time.monotonic() - cached_at >= LOKO_CACHE_TTL_SECONDS
+            ]
+            for key in expired_keys:
+                del _LOKO_CACHE[key]
+            if len(_LOKO_CACHE) >= 512:
+                _LOKO_CACHE.pop(next(iter(_LOKO_CACHE)))
+        _LOKO_CACHE[cache_key] = (time.monotonic(), payload)
+    return payload
+
+
+def _rail_service_start_date(
+    now_ist: datetime,
+    departure_time: datetime_time,
+    route_duration_minutes: int,
+) -> date:
+    origin_today = datetime.combine(now_ist.date(), departure_time, tzinfo=IST)
+    days_to_check = max(1, (max(0, route_duration_minutes) + 1439) // 1440 + 1)
+    for days_back in range(days_to_check + 1):
+        candidate = origin_today - timedelta(days=days_back)
+        if (
+            candidate <= now_ist
+            and candidate
+            + timedelta(minutes=route_duration_minutes, hours=6)
+            >= now_ist
+        ):
+            return candidate.date()
+    return now_ist.date()
+
+
+def _should_fetch_loko_status(
+    now_ist: datetime,
+    origin_departure: datetime,
+    route_duration_minutes: int,
+) -> bool:
+    route_end = origin_departure + timedelta(minutes=route_duration_minutes)
+    return (
+        origin_departure <= now_ist + timedelta(minutes=60)
+        and route_end + timedelta(hours=3) >= now_ist
+    )
+
+
+def _station_code_key(value: str | None) -> str:
+    if not isinstance(value, str) or not value:
+        return ""
+    return re.sub(r"[^A-Z0-9]", "", re.sub(r"-RAIL$", "", value.upper()))
+
+
+def _loko_event_datetime(
+    station_status: dict,
+    event: str,
+    fallback_datetime: datetime,
+) -> datetime | None:
+    timestamp = station_status.get(f"actual_{event}_tm")
+    if isinstance(timestamp, str):
+        try:
+            timestamp = float(timestamp)
+        except ValueError:
+            timestamp = None
+    if isinstance(timestamp, (int, float)) and not isinstance(timestamp, bool):
+        try:
+            return datetime.fromtimestamp(timestamp, IST)
+        except (OverflowError, OSError, ValueError):
+            pass
+
+    time_value = station_status.get(f"actual_{event}_time")
+    if not isinstance(time_value, str):
+        return None
+    parsed_time = None
+    for time_format in ("%H:%M", "%H:%M:%S"):
+        try:
+            parsed_time = datetime.strptime(time_value, time_format).time()
+            break
+        except ValueError:
+            continue
+    if parsed_time is None:
+        return None
+
+    date_value = station_status.get(f"actual_{event}_date")
+    parsed_date = None
+    if isinstance(date_value, str):
+        for date_format in ("%d %b %Y", "%Y-%m-%d", "%d-%m-%Y"):
+            try:
+                parsed_date = datetime.strptime(date_value, date_format).date()
+                break
+            except ValueError:
+                continue
+    if parsed_date is not None:
+        return datetime.combine(parsed_date, parsed_time, tzinfo=IST)
+
+    event_datetime = datetime.combine(
+        fallback_datetime.date(), parsed_time, tzinfo=IST
+    )
+    difference = event_datetime - fallback_datetime
+    if difference < -timedelta(hours=12):
+        event_datetime += timedelta(days=1)
+    elif difference > timedelta(hours=12):
+        event_datetime -= timedelta(days=1)
+    return event_datetime
+
+
+def _integer_or_none(value: object) -> int | None:
+    if isinstance(value, bool):
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
 
 
 def _has_corroborated_live_status(
@@ -453,6 +662,7 @@ def get_upcoming_arrivals(
                 """
                 SELECT rs.stop_sequence, rs.mins_from_origin,
                        rs.stop_id,
+                       s.stop_code,
                        s.name_en AS stop_name_en, s.name_ml AS stop_name_ml
                 FROM transit_route_stops AS rs
                 JOIN transit_stops AS s ON s.stop_id = rs.stop_id
@@ -486,21 +696,90 @@ def get_upcoming_arrivals(
 
             for trip in cursor.fetchall():
                 days_active = trip["days_active"]
-                if days_active is None or len(days_active) <= weekday:
-                    continue
-                if days_active[weekday] != "1":
+                if days_active is None:
                     continue
 
                 departure_time = datetime.strptime(
                     trip["departure_time"], "%H:%M"
                 ).time()
-                origin_departure_dt = datetime.combine(
-                    now_ist.date(), departure_time, tzinfo=IST
+                route_duration_minutes = (
+                    int(route_stops[-1]["mins_from_origin"])
+                    if route_stops
+                    else 0
                 )
-                scheduled_arrival_dt = datetime.combine(
-                    now_ist.date(), departure_time, tzinfo=IST
-                ) + timedelta(minutes=route["from_mins_from_origin"])
+                start_date = (
+                    _rail_service_start_date(
+                        now_ist, departure_time, route_duration_minutes
+                    )
+                    if route["mode"] == "rail"
+                    else now_ist.date()
+                )
+                service_weekday = (
+                    start_date.weekday()
+                    if route["mode"] == "rail"
+                    else weekday
+                )
+                if (
+                    len(days_active) <= service_weekday
+                    or days_active[service_weekday] != "1"
+                ):
+                    continue
+
+                origin_departure_dt = datetime.combine(
+                    start_date, departure_time, tzinfo=IST
+                )
+                scheduled_arrival_dt = origin_departure_dt + timedelta(
+                    minutes=route["from_mins_from_origin"]
+                )
                 scheduled_arrival = scheduled_arrival_dt.strftime("%H:%M")
+
+                loko_payload = None
+                loko_status = ""
+                is_loko_live = False
+                loko_delay_minutes = None
+                loko_stations_by_code = {}
+                loko_stop_estimates = []
+                loko_stop_passed = []
+                loko_last_crossed_index = None
+                loko_last_crossed_time = None
+                if (
+                    route["mode"] == "rail"
+                    and _should_fetch_loko_status(
+                        now_ist,
+                        origin_departure_dt,
+                        route_duration_minutes,
+                    )
+                ):
+                    train_number = _extract_train_number(
+                        str(route["route_number"] or "")
+                    )
+                    if train_number:
+                        loko_payload = _fetch_loko_live_status(
+                            train_number, start_date
+                        )
+                        if loko_payload is not None:
+                            loko_status = str(
+                                loko_payload.get(
+                                    "running_status",
+                                    loko_payload.get("running status", ""),
+                                )
+                            ).strip().lower()
+                            is_loko_live = loko_status in {"running", "end"}
+                            loko_delay_minutes = _integer_or_none(
+                                loko_payload.get("delay")
+                            )
+                            schedule_entries = loko_payload.get("days_schedule")
+                            if isinstance(schedule_entries, list):
+                                for station_status in schedule_entries:
+                                    if not isinstance(station_status, dict):
+                                        continue
+                                    station_key = _station_code_key(
+                                        station_status.get("station_code")
+                                    )
+                                    if station_key:
+                                        loko_stations_by_code.setdefault(
+                                            station_key, station_status
+                                        )
 
                 crossed_at_dt = None
                 if trip["last_stop_id"] is not None and trip["crossed_at"]:
@@ -546,7 +825,6 @@ def get_upcoming_arrivals(
                     and live_stop_index is not None
                     and crossed_at_local is not None
                 )
-                estimated_stop_datetimes = []
                 live_delay_minutes = 0
                 if is_live_report:
                     live_stop = route_stops[live_stop_index]
@@ -560,11 +838,197 @@ def get_upcoming_arrivals(
                         // 60
                     )
 
+                if is_loko_live:
+                    for index, route_stop in enumerate(route_stops):
+                        scheduled_stop_dt = origin_departure_dt + timedelta(
+                            minutes=route_stop["mins_from_origin"]
+                        )
+                        station_status = loko_stations_by_code.get(
+                            _station_code_key(route_stop["stop_code"])
+                        )
+                        if station_status is None:
+                            estimated_stop_dt = scheduled_stop_dt
+                            if loko_delay_minutes is not None:
+                                estimated_stop_dt += timedelta(
+                                    minutes=loko_delay_minutes
+                                )
+                            passed = None
+                        else:
+                            event = "departure" if index == 0 else "arrival"
+                            estimated_stop_dt = _loko_event_datetime(
+                                station_status, event, scheduled_stop_dt
+                            )
+                            if estimated_stop_dt is None:
+                                estimated_stop_dt = scheduled_stop_dt
+                                if loko_delay_minutes is not None:
+                                    estimated_stop_dt += timedelta(
+                                        minutes=loko_delay_minutes
+                                    )
+                            departed = station_status.get("departed")
+                            if isinstance(departed, bool):
+                                passed = departed
+                            else:
+                                actual_arrival = _loko_event_datetime(
+                                    station_status,
+                                    "arrival",
+                                    scheduled_stop_dt,
+                                )
+                                passed = (
+                                    actual_arrival <= now_ist
+                                    if actual_arrival is not None
+                                    else None
+                                )
+                        loko_stop_estimates.append(estimated_stop_dt)
+                        loko_stop_passed.append(passed)
+
+                    current_station_key = _station_code_key(
+                        str(loko_payload.get("curStn") or "")
+                    )
+                    current_station_status = loko_stations_by_code.get(
+                        current_station_key
+                    )
+                    current_stop_index = next(
+                        (
+                            index
+                            for index, route_stop in enumerate(route_stops)
+                            if _station_code_key(route_stop["stop_code"])
+                            == current_station_key
+                        ),
+                        None,
+                    )
+                    current_departed = (
+                        loko_payload.get("departedCurStn") is True
+                    )
+                    if current_stop_index is not None:
+                        for index in range(current_stop_index):
+                            loko_stop_passed[index] = True
+                        loko_stop_passed[current_stop_index] = current_departed
+                    elif current_station_status is not None:
+                        current_sequence = _integer_or_none(
+                            current_station_status.get("sno")
+                        )
+                        if current_sequence is None:
+                            current_sequence = _integer_or_none(
+                                current_station_status.get("gtfs_sno")
+                            )
+                        if current_sequence is not None:
+                            local_sequences = []
+                            for route_stop in route_stops:
+                                local_status = loko_stations_by_code.get(
+                                    _station_code_key(route_stop["stop_code"]),
+                                    {},
+                                )
+                                local_sequence = _integer_or_none(
+                                    local_status.get("sno")
+                                )
+                                if local_sequence is None:
+                                    local_sequence = _integer_or_none(
+                                        local_status.get("gtfs_sno")
+                                    )
+                                local_sequences.append(local_sequence)
+                            for index, local_sequence in enumerate(
+                                local_sequences
+                            ):
+                                if local_sequence is not None:
+                                    loko_stop_passed[index] = (
+                                        local_sequence < current_sequence
+                                        or (
+                                            local_sequence == current_sequence
+                                            and current_departed
+                                        )
+                                    )
+
+                    if loko_status == "end":
+                        loko_stop_passed = [True] * len(route_stops)
+                    passed_loko_indices = [
+                        index
+                        for index, passed in enumerate(loko_stop_passed)
+                        if passed is True
+                    ]
+                    if passed_loko_indices:
+                        loko_last_crossed_index = passed_loko_indices[-1]
+                        last_status = loko_stations_by_code.get(
+                            _station_code_key(
+                                route_stops[loko_last_crossed_index]["stop_code"]
+                            )
+                        )
+                        if last_status is not None:
+                            loko_last_crossed_time_dt = _loko_event_datetime(
+                                last_status,
+                                "departure",
+                                loko_stop_estimates[loko_last_crossed_index],
+                            ) or _loko_event_datetime(
+                                last_status,
+                                "arrival",
+                                loko_stop_estimates[loko_last_crossed_index],
+                            )
+                        else:
+                            loko_last_crossed_time_dt = None
+                        if loko_last_crossed_time_dt is None:
+                            loko_last_crossed_time_dt = loko_stop_estimates[
+                                loko_last_crossed_index
+                            ]
+                        loko_last_crossed_time = (
+                            loko_last_crossed_time_dt.strftime("%H:%M")
+                        )
+
+                    if loko_delay_minutes is None:
+                        current_route_index = (
+                            current_stop_index
+                            if current_stop_index is not None
+                            else loko_last_crossed_index
+                        )
+                        if current_route_index is not None:
+                            current_route_status = loko_stations_by_code.get(
+                                _station_code_key(
+                                    route_stops[current_route_index]["stop_code"]
+                                ),
+                                {},
+                            )
+                            event_delay = _integer_or_none(
+                                current_route_status.get("delay_in_departure")
+                            )
+                            if event_delay is None:
+                                event_delay = _integer_or_none(
+                                    current_route_status.get("delay_in_arrival")
+                                )
+                            if event_delay is not None:
+                                loko_delay_minutes = event_delay
+                            else:
+                                scheduled_current = origin_departure_dt + timedelta(
+                                    minutes=route_stops[current_route_index][
+                                        "mins_from_origin"
+                                    ]
+                                )
+                                current_live_time = (
+                                    _loko_event_datetime(
+                                        current_route_status,
+                                        "arrival",
+                                        scheduled_current,
+                                    )
+                                    or _loko_event_datetime(
+                                        current_route_status,
+                                        "departure",
+                                        scheduled_current,
+                                    )
+                                )
+                                if current_live_time is not None:
+                                    loko_delay_minutes = int(
+                                        (
+                                            current_live_time
+                                            - scheduled_current
+                                        ).total_seconds()
+                                        // 60
+                                    )
+
+                estimated_stop_datetimes = []
                 for index, route_stop in enumerate(route_stops):
                     scheduled_stop_dt = origin_departure_dt + timedelta(
                         minutes=route_stop["mins_from_origin"]
                     )
-                    if is_live_report and index <= live_stop_index:
+                    if is_loko_live:
+                        estimated_stop_dt = loko_stop_estimates[index]
+                    elif is_live_report and index <= live_stop_index:
                         minutes_before_live_stop = (
                             route_stops[live_stop_index]["mins_from_origin"]
                             - route_stop["mins_from_origin"]
@@ -586,10 +1050,17 @@ def get_upcoming_arrivals(
 
                 trip_started_today = (
                     bool(estimated_stop_datetimes)
-                    and estimated_stop_datetimes[0].date() == now_ist.date()
                     and estimated_stop_datetimes[0] <= now_ist
                 )
-                if (
+                if is_loko_live and (
+                    loko_status == "end"
+                    or bool(loko_stop_passed)
+                    and loko_stop_passed[-1] is True
+                ):
+                    trip_state = "completed"
+                elif is_loko_live:
+                    trip_state = "en_route"
+                elif (
                     route_stops
                     and estimated_stop_datetimes[-1] <= now_ist
                     and trip_started_today
@@ -600,35 +1071,58 @@ def get_upcoming_arrivals(
                 else:
                     trip_state = "scheduled"
 
-                is_live = is_live_report
-                delay_mins = live_delay_minutes if is_live_report else 0
+                is_live = is_live_report or is_loko_live
+                delay_mins = (
+                    loko_delay_minutes
+                    if is_loko_live
+                    else live_delay_minutes
+                    if is_live_report
+                    else None
+                )
                 confirmations = (
                     trip["confirmations"] if is_live_report else 0
                 )
                 status_source = (
-                    "verified_driver"
+                    "loko_feed"
+                    if is_loko_live
+                    else "verified_driver"
                     if is_live_report and trip["source_type"] == "verified_driver"
                     else "crowd_checkin"
                     if is_live_report
                     else "scheduled"
                 )
+                running_stop_index = (
+                    loko_last_crossed_index
+                    if is_loko_live
+                    else live_stop_index
+                )
                 last_crossed_stop_name = (
-                    trip["last_crossed_stop_name"] if is_live_report else None
+                    route_stops[loko_last_crossed_index]["stop_name_en"]
+                    if is_loko_live and loko_last_crossed_index is not None
+                    else trip["last_crossed_stop_name"]
+                    if is_live_report
+                    else None
                 )
                 last_crossed_stop_name_ml = (
-                    trip["last_crossed_stop_name_ml"] if is_live_report else None
+                    route_stops[loko_last_crossed_index]["stop_name_ml"]
+                    or route_stops[loko_last_crossed_index]["stop_name_en"]
+                    if is_loko_live and loko_last_crossed_index is not None
+                    else trip["last_crossed_stop_name_ml"]
+                    if is_live_report
+                    else None
                 )
                 last_crossed_time = (
-                    crossed_at_local.strftime("%H:%M")
+                    loko_last_crossed_time
+                    if is_loko_live and loko_last_crossed_index is not None
+                    else crossed_at_local.strftime("%H:%M")
                     if is_live_report
                     else None
                 )
                 stops_away = (
-                    route["from_stop_sequence"] - trip["last_stop_sequence"]
+                    from_stop_index - running_stop_index
                     if (
-                        is_live_report
-                        and trip["last_stop_sequence"]
-                        <= route["from_stop_sequence"]
+                        running_stop_index is not None
+                        and running_stop_index <= from_stop_index
                     )
                     else None
                 )
@@ -642,7 +1136,12 @@ def get_upcoming_arrivals(
                     scheduled_time = scheduled_stop_dt.strftime("%H:%M")
                     stop_name_en = route_stop["stop_name_en"]
                     stop_name_ml = route_stop["stop_name_ml"] or stop_name_en
-                    passed = estimated_stop_dt <= now_ist
+                    passed = (
+                        loko_stop_passed[index]
+                        if is_loko_live
+                        and loko_stop_passed[index] is not None
+                        else estimated_stop_dt <= now_ist
+                    )
                     mins_away = int(
                         (estimated_stop_dt - now_ist).total_seconds() // 60
                     )
@@ -718,14 +1217,18 @@ def get_upcoming_arrivals(
                         f"{final_stop['stop_name_ml'] or final_stop['stop_name_en']}-ൽ "
                         f"{final_arrival_time}-ന് എത്തിച്ചേർന്നു"
                     )
-                elif is_live_report:
-                    crossed_stop = route_stops[live_stop_index]
+                elif is_live_report or (
+                    is_loko_live and running_stop_index is not None
+                ):
+                    crossed_stop = route_stops[running_stop_index]
                     crossed_name_en = crossed_stop["stop_name_en"]
                     crossed_name_ml = (
                         crossed_stop["stop_name_ml"] or crossed_name_en
                     )
-                    action_en = "Started from" if live_stop_index == 0 else "Passed"
-                    if live_stop_index == 0:
+                    action_en = (
+                        "Started from" if running_stop_index == 0 else "Passed"
+                    )
+                    if running_stop_index == 0:
                         progress_headline = (
                             f"{action_en} {crossed_name_en} at {last_crossed_time}"
                         )
@@ -746,25 +1249,36 @@ def get_upcoming_arrivals(
                         for index, stop in enumerate(stop_timeline)
                         if stop["passed"]
                     ]
-                    last_passed_index = passed_indices[-1]
-                    last_passed_stop = stop_timeline[last_passed_index]
-                    if last_passed_index == 0:
-                        progress_headline = (
-                            f"Started from {last_passed_stop['stop_name_en']} "
-                            f"at {last_passed_stop['estimated_time']}"
-                        )
-                        progress_headline_ml = (
-                            f"{last_passed_stop['stop_name_ml']}-ൽ നിന്ന് "
-                            f"{last_passed_stop['estimated_time']}-ന് പുറപ്പെട്ടു"
-                        )
+                    if passed_indices:
+                        last_passed_index = passed_indices[-1]
+                        last_passed_stop = stop_timeline[last_passed_index]
+                        if last_passed_index == 0:
+                            progress_headline = (
+                                f"Started from {last_passed_stop['stop_name_en']} "
+                                f"at {last_passed_stop['estimated_time']}"
+                            )
+                            progress_headline_ml = (
+                                f"{last_passed_stop['stop_name_ml']}-ൽ നിന്ന് "
+                                f"{last_passed_stop['estimated_time']}-ന് പുറപ്പെട്ടു"
+                            )
+                        else:
+                            progress_headline = (
+                                f"Passed {last_passed_stop['stop_name_en']} at "
+                                f"{last_passed_stop['estimated_time']} (Scheduled)"
+                            )
+                            progress_headline_ml = (
+                                f"{last_passed_stop['stop_name_ml']} "
+                                f"{last_passed_stop['estimated_time']}-ന് കടന്നു (ഷെഡ്യൂൾ)"
+                            )
                     else:
+                        origin_stop = route_stops[0]
+                        origin_time = estimated_stop_datetimes[0].strftime("%H:%M")
                         progress_headline = (
-                            f"Passed {last_passed_stop['stop_name_en']} at "
-                            f"{last_passed_stop['estimated_time']} (Scheduled)"
+                            f"Starts from {origin_stop['stop_name_en']} at {origin_time}"
                         )
                         progress_headline_ml = (
-                            f"{last_passed_stop['stop_name_ml']} "
-                            f"{last_passed_stop['estimated_time']}-ന് കടന്നു (ഷെഡ്യൂൾ)"
+                            f"{origin_stop['stop_name_ml'] or origin_stop['stop_name_en']}-ൽ "
+                            f"നിന്ന് {origin_time}-ന് പുറപ്പെടും"
                         )
                 else:
                     origin_stop = route_stops[0]
@@ -780,13 +1294,14 @@ def get_upcoming_arrivals(
                 live_eta_dt = estimated_stop_datetimes[from_stop_index]
                 live_eta = (
                     live_eta_dt.strftime("%H:%M")
-                    if is_live_report
+                    if is_live
                     else scheduled_arrival
                 )
-                if is_live_report:
+                if is_live:
                     status = (
                         "On Route"
-                        if live_stop_index <= from_stop_index
+                        if running_stop_index is None
+                        or running_stop_index <= from_stop_index
                         else "Departed"
                     )
                 else:
@@ -798,28 +1313,14 @@ def get_upcoming_arrivals(
                     )
 
                 effective_arrival_dt = (
-                    live_eta_dt if is_live_report else scheduled_arrival_dt
+                    live_eta_dt if is_live else scheduled_arrival_dt
                 )
 
                 is_past_today = (
                     effective_arrival_dt < now_ist - timedelta(minutes=15)
                 )
                 if not include_past and not full_timetable:
-                    if trip_state == "completed":
-                        continue
-                    elif status == "Departed":
-                        departed_at_dt = (
-                            crossed_at_local
-                            if is_live_report
-                            else scheduled_arrival_dt
-                        )
-                        if not (
-                            now_ist - timedelta(minutes=10)
-                            <= departed_at_dt
-                            <= now_ist
-                        ):
-                            continue
-                    elif is_past_today:
+                    if trip_state == "completed" or effective_arrival_dt <= now_ist:
                         continue
 
                 arrival = {
@@ -845,7 +1346,7 @@ def get_upcoming_arrivals(
                     "last_crossed_stop_name_ml": last_crossed_stop_name_ml,
                     "last_crossed_time": last_crossed_time,
                     "stops_away": stops_away,
-                    "delay_minutes": int(delay_mins or 0),
+                    "delay_minutes": delay_mins,
                     "status_source": status_source,
                     "stop_timeline": stop_timeline,
                     "progress_headline": progress_headline,

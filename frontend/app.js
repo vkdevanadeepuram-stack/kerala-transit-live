@@ -82,6 +82,7 @@ const translations = {
     onTime: "On Time",
     lateBy: "Late by {minutes} min",
     earlyBy: "Early by {minutes} min",
+    delayUnavailable: "Live delay unavailable",
     runningStatusHeading: "Live Running Status",
     routeStopsTimes: "Route Stops & Times",
     timelinePassed: "✓ Passed {time}",
@@ -92,6 +93,7 @@ const translations = {
     liveLocationUnavailable: "Live check-in recorded • Location unavailable",
     liveVerified: "Live (Verified Driver)",
     liveCommuter: "Live (Commuter)",
+    liveLoko: "Live (Loko)",
     scheduledTimetableStatus: "Scheduled Timetable",
     lastCrossed: "Last crossed: {stop} at {time} ({distance})",
     stopsAwayOne: "1 stop away",
@@ -183,6 +185,7 @@ const translations = {
     onTime: "കൃത്യസമയം",
     lateBy: "{minutes} മിനിറ്റ് വൈകി",
     earlyBy: "{minutes} മിനിറ്റ് നേരത്തെ",
+    delayUnavailable: "തത്സമയ വൈകൽ ലഭ്യമല്ല",
     runningStatusHeading: "തത്സമയ ഓട്ടനില",
     routeStopsTimes: "റൂട്ട് സ്റ്റോപ്പുകളും സമയവും",
     timelinePassed: "✓ കടന്നു {time}",
@@ -193,6 +196,7 @@ const translations = {
     liveLocationUnavailable: "തത്സമയ ചെക്ക്-ഇൻ രേഖപ്പെടുത്തി • സ്ഥലം ലഭ്യമല്ല",
     liveVerified: "തത്സമയം (സ്ഥിരീകരിച്ച ഡ്രൈവർ)",
     liveCommuter: "തത്സമയം (യാത്രക്കാരൻ)",
+    liveLoko: "തത്സമയം (Loko)",
     scheduledTimetableStatus: "ഷെഡ്യൂൾ സമയക്രമം",
     lastCrossed: "അവസാനം കടന്നത്: {stop} • {time} ({distance})",
     stopsAwayOne: "1 സ്റ്റോപ്പ് അകലെ",
@@ -793,6 +797,16 @@ function checkInLabel(arrival) {
   return text(label);
 }
 
+function isTripCompleted(arrival) {
+  if (arrival.trip_state === "completed") {
+    return true;
+  }
+  const stops = Array.isArray(arrival.stop_timeline)
+    ? arrival.stop_timeline
+    : [];
+  return stops.length > 0 && stops[stops.length - 1].passed === true;
+}
+
 function createStopTimeline(arrival) {
   const details = makeElement("details", "stop-timeline");
   const summary = makeElement(
@@ -814,7 +828,8 @@ function createStopTimeline(arrival) {
     );
     list.append(emptyItem);
   } else {
-    for (const stop of stops) {
+    for (let index = 0; index < stops.length; index += 1) {
+      const stop = stops[index];
       const passed = stop.passed === true;
       const isNext = !passed && nextStopPending;
       if (isNext) {
@@ -826,10 +841,41 @@ function createStopTimeline(arrival) {
           ? stop.stop_name_ml || stop.stop_name_en
           : stop.stop_name_en || stop.stop_name_ml;
       const time = stop.estimated_time || stop.scheduled_time || "—";
-      const statusText =
+      let statusText =
         currentLanguage === "ml"
           ? stop.status_text_ml || stop.status_text
           : stop.status_text || stop.status_text_ml;
+      if (
+        index === 0 &&
+        passed &&
+        /^\s*(?:✓\s*)?Passed\b/i.test(String(statusText || ""))
+      ) {
+        statusText = "";
+      }
+      if (!statusText && index === 0) {
+        statusText =
+          currentLanguage === "ml"
+            ? `${stopName}-ൽ നിന്ന് ${time}-ന് ${passed ? "പുറപ്പെട്ടു" : "പുറപ്പെടും"}`
+            : `${passed ? "Started" : "Starts"} from ${stopName} at ${time}`;
+      } else if (!statusText && index === stops.length - 1) {
+        statusText =
+          currentLanguage === "ml"
+            ? passed
+              ? `${stopName}-ൽ ${time}-ന് എത്തിച്ചേർന്നു`
+              : `എത്തിച്ചേരുന്ന സമയം ${time}`
+            : passed
+              ? `Arrived at ${stopName} at ${time}`
+              : `ETA ${time}`;
+      } else if (!statusText) {
+        statusText =
+          currentLanguage === "ml"
+            ? passed
+              ? `${stopName} ${time}-ന് കടന്നു`
+              : `എത്തിച്ചേരുന്ന സമയം ${time}`
+            : passed
+              ? `Passed ${stopName} at ${time}`
+              : `ETA ${time}`;
+      }
       const item = makeElement("li", `stop-timeline-item is-${status}`);
       item.append(makeElement("span", "stop-timeline-marker"));
 
@@ -877,7 +923,12 @@ function createRunningStatusPanel(arrival) {
   panel.setAttribute("aria-label", text("runningStatusHeading"));
   panel.append(makeElement("h4", "running-status-heading", text("runningStatusHeading")));
 
-  const source = ["verified_driver", "crowd_checkin", "scheduled"].includes(
+  const source = [
+    "verified_driver",
+    "crowd_checkin",
+    "loko_feed",
+    "scheduled"
+  ].includes(
     arrival.status_source
   )
     ? arrival.status_source
@@ -887,6 +938,7 @@ function createRunningStatusPanel(arrival) {
   const sourceLabels = {
     verified_driver: "liveVerified",
     crowd_checkin: "liveCommuter",
+    loko_feed: "liveLoko",
     scheduled: "scheduledTimetableStatus"
   };
   const statusPill = makeElement(
@@ -904,7 +956,7 @@ function createRunningStatusPanel(arrival) {
     makeElement("span", "", text(sourceLabels[source]))
   );
   panel.append(statusPill);
-  const isCompleted = arrival.trip_state === "completed";
+  const isCompleted = isTripCompleted(arrival);
 
   const progressHeadline =
     currentLanguage === "ml"
@@ -948,15 +1000,24 @@ function createRunningStatusPanel(arrival) {
 
   const rawDelay = arrival.delay_minutes ?? arrival.delay_mins;
   const delay = Number(rawDelay);
-  const delayMinutes = Number.isFinite(delay) ? Math.trunc(delay) : 0;
-  let punctualityText = text("onTime");
-  let punctualityClass = "is-on-time";
-  if (delayMinutes > 0) {
-    punctualityText = text("lateBy", { minutes: delayMinutes });
-    punctualityClass = delayMinutes >= 15 ? "is-severely-late" : "is-late";
-  } else if (delayMinutes < 0) {
-    punctualityText = text("earlyBy", { minutes: Math.abs(delayMinutes) });
-    punctualityClass = "is-early";
+  const hasLiveDelay =
+    source !== "scheduled" &&
+    rawDelay !== null &&
+    rawDelay !== undefined &&
+    Number.isFinite(delay);
+  let punctualityText = text("delayUnavailable");
+  let punctualityClass = "is-unavailable";
+  if (hasLiveDelay) {
+    const delayMinutes = Math.trunc(delay);
+    punctualityText = text("onTime");
+    punctualityClass = "is-on-time";
+    if (delayMinutes > 0) {
+      punctualityText = text("lateBy", { minutes: delayMinutes });
+      punctualityClass = delayMinutes >= 15 ? "is-severely-late" : "is-late";
+    } else if (delayMinutes < 0) {
+      punctualityText = text("earlyBy", { minutes: Math.abs(delayMinutes) });
+      punctualityClass = "is-early";
+    }
   }
   panel.append(
     makeElement(
@@ -1038,7 +1099,7 @@ function createArrivalCard(arrival, catchabilityLabel) {
 
   const etaRow = makeElement("div", "eta-row");
   const etaCopy = makeElement("div", "eta-copy");
-  const isCompleted = arrival.trip_state === "completed";
+  const isCompleted = isTripCompleted(arrival);
   const etaLabel = arrival.full_day_timetable
     ? text("timetableStopTime")
     : arrival.is_live
@@ -1124,7 +1185,7 @@ function minutesUntilArrival(arrival) {
   return minutes;
 }
 
-function renderArrivals(arrivals) {
+function renderArrivals(arrivals, showPastTrips = false) {
   arrivalList.replaceChildren();
   catchabilityMessage.hidden = true;
   if (!Array.isArray(arrivals) || arrivals.length === 0) {
@@ -1148,7 +1209,7 @@ function renderArrivals(arrivals) {
           catchable: true,
           text: text("catchableBuffer", { minutes: buffer })
         };
-      } else if (includePastToday) {
+      } else if (showPastTrips) {
         catchability = {
           catchable: false,
           text:
@@ -1161,7 +1222,7 @@ function renderArrivals(arrivals) {
         continue;
       }
     } else if (
-      includePastToday &&
+      showPastTrips &&
       (arrival.is_past_today || (minutesUntil !== null && minutesUntil < 0))
     ) {
       catchability = { catchable: false, text: text("earlierToday") };
@@ -1226,8 +1287,7 @@ async function loadArrivals(options = {}) {
     resultsMessage.hidden = false;
   }
   const mode = activeMode;
-  const includePast = includePastToday;
-  const requestIncludePast = includePast || fromOnlyTimetable;
+  const requestIncludePast = fromOnlyTimetable;
   const cachedArrivals = loadCachedArrivals(
     fromId,
     toId || "all",
@@ -1235,7 +1295,7 @@ async function loadArrivals(options = {}) {
     requestIncludePast
   );
   if (!navigator.onLine && cachedArrivals !== null) {
-    renderArrivals(cachedArrivals);
+    renderArrivals(cachedArrivals, fromOnlyTimetable);
     setConnectionState(false);
     return;
   }
@@ -1261,7 +1321,7 @@ async function loadArrivals(options = {}) {
       throw new Error("The arrivals response must be a list.");
     }
     saveArrivals(fromId, toId || "all", mode, requestIncludePast, arrivals);
-    renderArrivals(arrivals);
+    renderArrivals(arrivals, fromOnlyTimetable);
     setConnectionState(true);
   } catch (error) {
     console.error("Could not fetch arrivals:", error);
@@ -1274,7 +1334,7 @@ async function loadArrivals(options = {}) {
       return;
     }
     if (cachedArrivals !== null) {
-      renderArrivals(cachedArrivals);
+      renderArrivals(cachedArrivals, fromOnlyTimetable);
       showToast(text("offline"));
     } else {
       resultsMessage.textContent = text("arrivalsUnavailable");
@@ -1395,7 +1455,7 @@ function getCurrentPosition() {
 }
 
 async function submitCheckIn(arrival, button) {
-  if (arrival.trip_state === "completed") {
+  if (isTripCompleted(arrival)) {
     return;
   }
   const stopId = Number(fromStopSelect.value);

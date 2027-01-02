@@ -819,6 +819,11 @@ p {
   color: #35668c;
 }
 
+.punctuality-badge.is-unavailable {
+  background: #f0f2f1;
+  color: #78827f;
+}
+
 .ntes-link {
   display: inline-flex;
   align-items: center;
