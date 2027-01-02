@@ -79,6 +79,7 @@ const translations = {
     delayed: "+{minutes} mins",
     liveConfirmed: "LIVE • Confirmed by {count}",
     checkIn: "I'm on this bus / Just saw it",
+    checkInTrain: "I'm on this train / Just saw it",
     checkingIn: "Sending check-in…",
     checkInSuccess: "Thanks! Your check-in was recorded.",
     outsideGeofence: "You appear to be outside the 300m stop area.",
@@ -160,6 +161,7 @@ const translations = {
     delayed: "+{minutes} മിനിറ്റ്",
     liveConfirmed: "LIVE • {count} പേരുടെ സ്ഥിരീകരണം",
     checkIn: "ഞാൻ ഈ ബസിലുണ്ട് / ഇപ്പോൾ കണ്ടു",
+    checkInTrain: "ഞാൻ ഈ ട്രെയിനിലുണ്ട് / ഇപ്പോൾ കണ്ടു",
     checkingIn: "ചെക്ക്-ഇൻ അയക്കുന്നു…",
     checkInSuccess: "നന്ദി! നിങ്ങളുടെ ചെക്ക്-ഇൻ രേഖപ്പെടുത്തി.",
     outsideGeofence: "സ്റ്റോപ്പിൽ നിന്ന് 300 മീറ്ററിനുള്ളിലല്ലെന്ന് തോന്നുന്നു.",
@@ -743,6 +745,13 @@ function makeElement(tagName, className, content) {
   return element;
 }
 
+function checkInLabel(arrival) {
+  const label = String(arrival.mode).toLowerCase() === "rail"
+    ? "checkInTrain"
+    : "checkIn";
+  return text(label);
+}
+
 function createArrivalCard(arrival, catchabilityLabel) {
   const card = makeElement("article", "arrival-card");
   const topLine = makeElement("div", "card-topline");
@@ -854,7 +863,7 @@ function createArrivalCard(arrival, catchabilityLabel) {
   }
   card.append(bottom);
 
-  const checkInButton = makeElement("button", "checkin-button", text("checkIn"));
+  const checkInButton = makeElement("button", "checkin-button", checkInLabel(arrival));
   checkInButton.type = "button";
   checkInButton.addEventListener("click", () => submitCheckIn(arrival, checkInButton));
   card.append(checkInButton);
@@ -1212,7 +1221,7 @@ async function submitCheckIn(arrival, button) {
     showToast(text("checkInFailed"), true);
   } finally {
     button.disabled = false;
-    button.textContent = text("checkIn");
+    button.textContent = checkInLabel(arrival);
   }
 }
 

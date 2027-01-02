@@ -1,5 +1,4 @@
 from datetime import datetime, timezone, timedelta
-import sqlite3
 
 from db_client import DEFAULT_DB_PATH, get_connection
 
@@ -79,6 +78,13 @@ def create_schema(cursor):
     CREATE INDEX IF NOT EXISTS idx_stops_district ON transit_stops(district);
     CREATE INDEX IF NOT EXISTS idx_route_stops_route ON transit_route_stops(route_id, stop_sequence);
     CREATE INDEX IF NOT EXISTS idx_live_date ON transit_live_status(service_date, trip_id);
+    CREATE TABLE IF NOT EXISTS checkin_rate_limits (
+        rate_key TEXT PRIMARY KEY,
+        checked_at REAL NOT NULL,
+        request_token TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_checkin_rate_limits_checked_at
+        ON checkin_rate_limits(checked_at);
     """)
     try:
         cursor.execute(
