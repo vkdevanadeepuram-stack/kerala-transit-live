@@ -50,6 +50,7 @@ const translations = {
     selectStop: "Choose a stop",
     resultsEyebrow: "UP NEXT",
     resultsTitle: "Live arrivals",
+    arrivalListLabel: "Arrivals with live running status",
     modeSelector: "Transit mode",
     fullDayTimetable: "Show Full Day Timetable (മുഴുവൻ സമയക്രമം)",
     autoRefreshing: "Auto-updating every 60s",
@@ -75,9 +76,22 @@ const translations = {
     liveEta: "Live ETA",
     scheduledTime: "Scheduled time",
     scheduledArrival: "Scheduled",
+    scheduleHeading: "Schedule & Catchability",
     onTime: "On Time",
-    delayed: "+{minutes} mins",
-    liveConfirmed: "LIVE • Confirmed by {count}",
+    lateBy: "Late by {minutes} min",
+    earlyBy: "Early by {minutes} min",
+    runningStatusHeading: "Live Running Status",
+    liveLocationUnavailable: "Live check-in recorded • Location unavailable",
+    liveVerified: "Live (Verified Driver)",
+    liveCommuter: "Live (Commuter)",
+    scheduledTimetableStatus: "Scheduled Timetable",
+    lastCrossed: "Last crossed: {stop} at {time} ({distance})",
+    stopsAwayOne: "1 stop away",
+    stopsAwayOther: "{count} stops away",
+    alreadyPassed: "already passed",
+    scheduledNoCheckin: "Scheduled departure • No live check-in yet",
+    catchabilityUnavailable: "Catchability unavailable",
+    ntesLiveStatus: "NTES Live Status ↗",
     checkIn: "I'm on this bus / Just saw it",
     checkInTrain: "I'm on this train / Just saw it",
     checkingIn: "Sending check-in…",
@@ -95,9 +109,6 @@ const translations = {
     modePrivate: "Private",
     modeRail: "Rail",
     modeFerry: "Ferry",
-    statusOnRoute: "On Route",
-    statusDeparted: "Departed",
-    statusScheduled: "Scheduled",
     stopsCacheFailed: "Stops loaded, but could not be saved for offline use.",
     searchStops: "Search stops…",
     clearSearch: "Clear stop search",
@@ -132,6 +143,7 @@ const translations = {
     selectStop: "സ്റ്റോപ്പ് തിരഞ്ഞെടുക്കുക",
     resultsEyebrow: "അടുത്തത്",
     resultsTitle: "തത്സമയ വരവുകൾ",
+    arrivalListLabel: "തത്സമയ ഓട്ടനിലയോടെയുള്ള വരവുകൾ",
     modeSelector: "യാത്രാ മാർഗം",
     fullDayTimetable: "Show Full Day Timetable (മുഴുവൻ സമയക്രമം)",
     autoRefreshing: "ഓരോ 60 സെക്കൻഡിലും പുതുക്കുന്നു",
@@ -157,9 +169,22 @@ const translations = {
     liveEta: "തത്സമയ എത്തിച്ചേരൽ",
     scheduledTime: "ഷെഡ്യൂൾ സമയം",
     scheduledArrival: "ഷെഡ്യൂൾ",
+    scheduleHeading: "സമയക്രമവും എത്തിച്ചേരൽ സാധ്യതയും",
     onTime: "കൃത്യസമയം",
-    delayed: "+{minutes} മിനിറ്റ്",
-    liveConfirmed: "LIVE • {count} പേരുടെ സ്ഥിരീകരണം",
+    lateBy: "{minutes} മിനിറ്റ് വൈകി",
+    earlyBy: "{minutes} മിനിറ്റ് നേരത്തെ",
+    runningStatusHeading: "തത്സമയ ഓട്ടനില",
+    liveLocationUnavailable: "തത്സമയ ചെക്ക്-ഇൻ രേഖപ്പെടുത്തി • സ്ഥലം ലഭ്യമല്ല",
+    liveVerified: "തത്സമയം (സ്ഥിരീകരിച്ച ഡ്രൈവർ)",
+    liveCommuter: "തത്സമയം (യാത്രക്കാരൻ)",
+    scheduledTimetableStatus: "ഷെഡ്യൂൾ സമയക്രമം",
+    lastCrossed: "അവസാനം കടന്നത്: {stop} • {time} ({distance})",
+    stopsAwayOne: "1 സ്റ്റോപ്പ് അകലെ",
+    stopsAwayOther: "{count} സ്റ്റോപ്പുകൾ അകലെ",
+    alreadyPassed: "ഇതിനകം കടന്നുപോയി",
+    scheduledNoCheckin: "ഷെഡ്യൂൾ പുറപ്പെടൽ • തത്സമയ ചെക്ക്-ഇൻ ഇതുവരെ ഇല്ല",
+    catchabilityUnavailable: "എത്തിച്ചേരാനുള്ള സമയം ലഭ്യമല്ല",
+    ntesLiveStatus: "NTES Live Status ↗",
     checkIn: "ഞാൻ ഈ ബസിലുണ്ട് / ഇപ്പോൾ കണ്ടു",
     checkInTrain: "ഞാൻ ഈ ട്രെയിനിലുണ്ട് / ഇപ്പോൾ കണ്ടു",
     checkingIn: "ചെക്ക്-ഇൻ അയക്കുന്നു…",
@@ -177,9 +202,6 @@ const translations = {
     modePrivate: "സ്വകാര്യ ബസ്",
     modeRail: "റെയിൽ",
     modeFerry: "ഫെറി",
-    statusOnRoute: "യാത്രയിൽ",
-    statusDeparted: "കടന്നുപോയി",
-    statusScheduled: "ഷെഡ്യൂൾ",
     stopsCacheFailed: "സ്റ്റോപ്പുകൾ ലോഡ് ചെയ്തു, പക്ഷേ ഓഫ്‌ലൈനായി സംരക്ഷിക്കാനായില്ല.",
     searchStops: "സ്റ്റോപ്പുകൾ തിരയുക…",
     clearSearch: "സ്റ്റോപ്പ് തിരയൽ മായ്ക്കുക",
@@ -725,15 +747,6 @@ function modeLabel(mode) {
   return mode || "Transit";
 }
 
-function statusLabel(status) {
-  const labels = {
-    "On Route": "statusOnRoute",
-    Departed: "statusDeparted",
-    Scheduled: "statusScheduled"
-  };
-  return labels[status] ? text(labels[status]) : status || text("statusScheduled");
-}
-
 function makeElement(tagName, className, content) {
   const element = document.createElement(tagName);
   if (className) {
@@ -752,8 +765,103 @@ function checkInLabel(arrival) {
   return text(label);
 }
 
+function createRunningStatusPanel(arrival) {
+  const panel = makeElement("section", "running-status-panel");
+  panel.setAttribute("aria-label", text("runningStatusHeading"));
+  panel.append(makeElement("h4", "running-status-heading", text("runningStatusHeading")));
+
+  const source = ["verified_driver", "crowd_checkin", "scheduled"].includes(
+    arrival.status_source
+  )
+    ? arrival.status_source
+    : arrival.is_live
+      ? "crowd_checkin"
+      : "scheduled";
+  const sourceLabels = {
+    verified_driver: "liveVerified",
+    crowd_checkin: "liveCommuter",
+    scheduled: "scheduledTimetableStatus"
+  };
+  const statusPill = makeElement(
+    "div",
+    `running-status-pill is-${source}`
+  );
+  const indicator = makeElement(
+    "span",
+    "running-status-indicator",
+    source === "scheduled" ? "◷" : "●"
+  );
+  indicator.setAttribute("aria-hidden", "true");
+  statusPill.append(
+    indicator,
+    makeElement("span", "", text(sourceLabels[source]))
+  );
+  panel.append(statusPill);
+
+  const location = makeElement("p", "running-location");
+  if (source === "scheduled") {
+    location.textContent = text("scheduledNoCheckin");
+  } else {
+    const stopName =
+      currentLanguage === "ml"
+        ? arrival.last_crossed_stop_name_ml ||
+          arrival.last_crossed_stop_name
+        : arrival.last_crossed_stop_name ||
+          arrival.last_crossed_stop_name_ml;
+    if (stopName && arrival.last_crossed_time) {
+      const stopsAway =
+        arrival.stops_away === null || arrival.stops_away === undefined
+          ? text("alreadyPassed")
+          : Number(arrival.stops_away) === 1
+            ? text("stopsAwayOne")
+            : text("stopsAwayOther", { count: arrival.stops_away });
+      location.textContent = text("lastCrossed", {
+        stop: stopName,
+        time: arrival.last_crossed_time,
+        distance: stopsAway
+      });
+    } else {
+      location.textContent = text("liveLocationUnavailable");
+    }
+  }
+  panel.append(location);
+
+  const rawDelay = arrival.delay_minutes ?? arrival.delay_mins;
+  const delay = Number(rawDelay);
+  const delayMinutes = Number.isFinite(delay) ? Math.trunc(delay) : 0;
+  let punctualityText = text("onTime");
+  let punctualityClass = "is-on-time";
+  if (delayMinutes > 0) {
+    punctualityText = text("lateBy", { minutes: delayMinutes });
+    punctualityClass = delayMinutes >= 15 ? "is-severely-late" : "is-late";
+  } else if (delayMinutes < 0) {
+    punctualityText = text("earlyBy", { minutes: Math.abs(delayMinutes) });
+    punctualityClass = "is-early";
+  }
+  panel.append(
+    makeElement(
+      "span",
+      `punctuality-badge ${punctualityClass}`,
+      punctualityText
+    )
+  );
+
+  if (String(arrival.mode).toLowerCase() === "rail") {
+    const ntesLink = makeElement("a", "ntes-link", text("ntesLiveStatus"));
+    ntesLink.href = "https://enquiry.indianrail.gov.in/mntes/";
+    ntesLink.target = "_blank";
+    ntesLink.rel = "noopener noreferrer";
+    panel.append(ntesLink);
+  }
+
+  return panel;
+}
+
 function createArrivalCard(arrival, catchabilityLabel) {
   const card = makeElement("article", "arrival-card");
+  const layout = makeElement("div", "arrival-card-layout");
+  const schedule = makeElement("section", "arrival-schedule");
+  schedule.setAttribute("aria-label", text("scheduleHeading"));
   const topLine = makeElement("div", "card-topline");
   const routeHeading = makeElement("div", "route-heading");
   routeHeading.append(
@@ -767,7 +875,7 @@ function createArrivalCard(arrival, catchabilityLabel) {
     )
   );
   topLine.append(routeHeading, makeElement("span", "mode-badge", modeLabel(arrival.mode)));
-  card.append(topLine);
+  schedule.append(topLine);
 
   const metadata = makeElement("div", "card-meta");
   if (arrival.vehicle_reg) {
@@ -794,16 +902,18 @@ function createArrivalCard(arrival, catchabilityLabel) {
       );
     }
   }
-  card.append(metadata);
-  if (catchabilityLabel) {
-    card.append(
-      makeElement(
-        "span",
-        `catchability-badge${catchabilityLabel.catchable ? " is-catchable" : " is-muted"}`,
-        catchabilityLabel.text
-      )
-    );
-  }
+  schedule.append(metadata);
+  const catchability = catchabilityLabel || {
+    catchable: false,
+    text: text("catchabilityUnavailable")
+  };
+  schedule.append(
+    makeElement(
+      "span",
+      `catchability-badge${catchability.catchable ? " is-catchable" : " is-muted"}`,
+      catchability.text
+    )
+  );
 
   const etaRow = makeElement("div", "eta-row");
   const etaCopy = makeElement("div", "eta-copy");
@@ -840,33 +950,16 @@ function createArrivalCard(arrival, catchabilityLabel) {
     );
   }
 
-  const delay = Number(arrival.delay_mins) || 0;
-  const delayBadge = makeElement(
-    "span",
-    `delay-badge${delay > 0 ? " is-delayed" : ""}`,
-    delay > 0 ? text("delayed", { minutes: delay }) : text("onTime")
-  );
-  etaRow.append(etaCopy, delayBadge);
-  card.append(etaRow);
-
-  const bottom = makeElement("div", "card-bottom");
-  bottom.append(makeElement("span", "trip-status", statusLabel(arrival.status)));
-  if (arrival.is_live) {
-    const liveBadge = makeElement("span", "live-badge");
-    liveBadge.append(
-      makeElement("span", "live-pulse"),
-      document.createTextNode(
-        text("liveConfirmed", { count: Number(arrival.confirmations) || 0 })
-      )
-    );
-    bottom.append(liveBadge);
-  }
-  card.append(bottom);
+  etaRow.append(etaCopy);
+  schedule.append(etaRow);
 
   const checkInButton = makeElement("button", "checkin-button", checkInLabel(arrival));
   checkInButton.type = "button";
   checkInButton.addEventListener("click", () => submitCheckIn(arrival, checkInButton));
-  card.append(checkInButton);
+  schedule.append(checkInButton);
+
+  layout.append(schedule, createRunningStatusPanel(arrival));
+  card.append(layout);
   return card;
 }
 

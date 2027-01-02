@@ -584,11 +584,134 @@ p {
   box-shadow: 0 9px 25px rgba(27, 67, 60, 0.045);
 }
 
+.arrival-card-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.arrival-schedule {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.running-status-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px;
+  border: 1px solid #e2ebe7;
+  border-radius: 14px;
+  background: #f8fbf9;
+}
+
+.running-status-heading {
+  margin: 0 0 11px;
+  color: #35534c;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.running-status-pill {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.running-status-pill.is-verified_driver {
+  background: #e4f5e9;
+  color: #216a3c;
+}
+
+.running-status-pill.is-crowd_checkin {
+  background: #e6f3f3;
+  color: #23696a;
+}
+
+.running-status-pill.is-scheduled {
+  background: #eef2f0;
+  color: #667671;
+}
+
+.running-status-indicator {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.running-location {
+  margin: 12px 0;
+  color: #4c625c;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.punctuality-badge {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  padding: 7px 9px;
+  border-radius: 9px;
+  font-size: 0.73rem;
+  font-weight: 800;
+}
+
+.punctuality-badge.is-on-time {
+  background: #e5f6e9;
+  color: #1f7440;
+}
+
+.punctuality-badge.is-late {
+  background: #fff2dc;
+  color: #9a5b12;
+}
+
+.punctuality-badge.is-severely-late {
+  background: #fde8e5;
+  color: #a33527;
+}
+
+.punctuality-badge.is-early {
+  background: #e9f2fb;
+  color: #35668c;
+}
+
+.ntes-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 7px 0 2px;
+  color: #49796b;
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.ntes-link:hover {
+  color: var(--teal-dark);
+  text-decoration: underline;
+}
+
+.ntes-link:focus-visible {
+  border-radius: 3px;
+  outline: 3px solid rgba(15, 118, 110, 0.22);
+  outline-offset: 2px;
+}
+
 .card-topline,
 .route-heading,
 .card-meta,
-.eta-row,
-.card-bottom {
+.eta-row {
   display: flex;
   align-items: center;
 }
@@ -679,53 +802,6 @@ p {
   font-size: 0.71rem;
 }
 
-.delay-badge {
-  padding: 7px 9px;
-  border-radius: 9px;
-  background: #f0f6f3;
-  color: #39775f;
-  font-size: 0.72rem;
-  font-weight: 750;
-  white-space: nowrap;
-}
-
-.delay-badge.is-delayed {
-  background: #fff4e8;
-  color: #a65d22;
-}
-
-.card-bottom {
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 13px;
-}
-
-.trip-status {
-  color: #526762;
-  font-size: 0.75rem;
-  font-weight: 750;
-}
-
-.live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 8px;
-  border-radius: 999px;
-  background: #e8f7ee;
-  color: #247648;
-  font-size: 0.66rem;
-  font-weight: 800;
-}
-
-.live-pulse {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #2a9b5e;
-}
-
 .catchability-badge {
   display: inline-flex;
   align-items: center;
@@ -735,6 +811,10 @@ p {
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 800;
+}
+
+.arrival-schedule > .catchability-badge {
+  margin-top: 12px;
 }
 
 .catchability-badge.is-catchable {
@@ -840,10 +920,18 @@ p {
   }
 
   .checkin-button {
-    width: auto;
-    min-width: 215px;
     padding: 0 16px;
-    margin-top: 0;
+  }
+}
+
+@media (max-width: 619px) {
+  .arrival-card-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .running-status-panel {
+    padding: 13px;
   }
 }
 

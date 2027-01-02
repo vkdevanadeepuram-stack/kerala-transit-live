@@ -456,13 +456,17 @@ def get_upcoming_arrivals(
                        live.confirmations, live.source_type,
                        live.reporter_ids_json,
                        last_rs.stop_sequence AS last_stop_sequence,
-                       last_rs.mins_from_origin AS last_mins_from_origin
+                       last_rs.mins_from_origin AS last_mins_from_origin,
+                       last_stop.name_en AS last_crossed_stop_name,
+                       last_stop.name_ml AS last_crossed_stop_name_ml
                 FROM transit_trips AS t
                 LEFT JOIN transit_live_status AS live
                   ON live.trip_id = t.trip_id AND live.service_date = ?
                 LEFT JOIN transit_route_stops AS last_rs
                   ON last_rs.route_id = t.route_id
                  AND last_rs.stop_id = live.last_stop_id
+                LEFT JOIN transit_stops AS last_stop
+                  ON last_stop.stop_id = live.last_stop_id
                 WHERE t.route_id = ? AND t.status = 'scheduled'
                 """,
                 (service_date, route["route_id"]),
@@ -537,6 +541,35 @@ def get_upcoming_arrivals(
                         else "Scheduled"
                     )
 
+                status_source = (
+                    "verified_driver"
+                    if has_live_data and trip["source_type"] == "verified_driver"
+                    else "crowd_checkin"
+                    if has_live_data
+                    else "scheduled"
+                )
+                last_crossed_stop_name = (
+                    trip["last_crossed_stop_name"] if has_live_data else None
+                )
+                last_crossed_stop_name_ml = (
+                    trip["last_crossed_stop_name_ml"] if has_live_data else None
+                )
+                last_crossed_time = (
+                    crossed_at_dt.astimezone(IST).strftime("%H:%M")
+                    if has_live_data and crossed_at_dt is not None
+                    else None
+                )
+                stops_away = (
+                    route["from_stop_sequence"] - trip["last_stop_sequence"]
+                    if (
+                        has_live_data
+                        and trip["last_stop_sequence"] is not None
+                        and trip["last_stop_sequence"]
+                        <= route["from_stop_sequence"]
+                    )
+                    else None
+                )
+
                 if status in {"On Route", "Scheduled"}:
                     effective_arrival_dt = (
                         live_eta_dt
@@ -581,6 +614,12 @@ def get_upcoming_arrivals(
                     "live_eta": live_eta,
                     "is_live": is_live,
                     "delay_mins": delay_mins,
+                    "last_crossed_stop_name": last_crossed_stop_name,
+                    "last_crossed_stop_name_ml": last_crossed_stop_name_ml,
+                    "last_crossed_time": last_crossed_time,
+                    "stops_away": stops_away,
+                    "delay_minutes": int(delay_mins or 0),
+                    "status_source": status_source,
                     "confirmations": confirmations,
                     "status": status,
                 }
