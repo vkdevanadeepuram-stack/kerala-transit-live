@@ -26,9 +26,6 @@ OSM-2728196032,Mulakuzha,,Alappuzha,,9.2916,76.64772,bus_stop
 OSM-2804216858,Nooranad Para,പാറ,Alappuzha,,9.17595,76.63592,bus_stop
 OSM-2904289089,Kayamkulam Private Bus Stand,,Alappuzha,,9.17373,76.50062,bus_stop
 OSM-2904558003,Charummoodu,ചാരുമ്മൂട്,Alappuzha,,9.17388,76.60855,bus_stop
-OSM-2904558026,Charummoodu,ചാരുമ്മൂട്,Alappuzha,,9.17457,76.60767,bus_stop
-OSM-2904558054,Charummoodu,ചാരുമ്മൂട്,Alappuzha,,9.17359,76.60781,bus_stop
-OSM-2904558223,Charummoodu,ചാരുമ്മൂട്,Alappuzha,,9.17295,76.60825,bus_stop
 OSM-2904588077,ITBP Junction,,Alappuzha,,9.17467,76.62957,bus_stop
 OSM-2918212885,Eravankara,,Alappuzha,,9.24957,76.57835,bus_stop
 OSM-2919849412,Pallathuruthy West,,Alappuzha,,9.46534,76.36028,bus_stop
@@ -58,7 +55,6 @@ OSM-3981233558,Paravoor,,Alappuzha,,9.45128,76.34173,bus_stop
 OSM-3981234346,Paravoor North Side Bus Stop,,Alappuzha,,9.45146,76.34147,bus_stop
 OSM-3984771261,Vellakinar west side Bus Stop,,Alappuzha,,9.49188,76.33349,bus_stop
 OSM-3997071888,Cheriyanad railway overbridge bus stop,,Alappuzha,,9.28185,76.5856,bus_stop
-OSM-4121698744,Pathirappally,പാതിരപ്പള്ളി,Alappuzha,,9.53705,76.32721,bus_stop
 OSM-4121704854,Homco Bus Stop,,Alappuzha,,9.53193,76.32728,bus_stop
 OSM-4264878789,Champakulam Bus Stand,,Alappuzha,,9.40647,76.41299,bus_stop
 OSM-4264878889,Champakulam-Poopally Bus Stand,,Alappuzha,,9.40875,76.40983,bus_stop
@@ -77,7 +73,6 @@ OSM-4792525426,Maruthoorvattom temple,,Alappuzha,,9.66344,76.3475,bus_stop
 OSM-4792525427,Chenganda Valavu,,Alappuzha,,9.70341,76.35637,bus_stop
 OSM-4792530321,Pottikavala,,Alappuzha,,9.65552,76.3515,bus_stop
 OSM-4792530322,11th Mile,പതിനൊന്നാം മൈൽ,Alappuzha,,9.65516,76.3372,bus_stop
-OSM-4792530323,KVM hospital,,Alappuzha,,9.66739,76.33902,bus_stop
 OSM-4792530421,Bakery junction,ബേക്കറി ജങ്ഷൻ,Alappuzha,,9.65457,76.34781,bus_stop
 OSM-4792530422,Aroor Bypass,അരൂർ ബൈപാസ്,Alappuzha,,9.87804,76.30382,bus_stop
 OSM-4792530521,Thaneermukkom junction,,Alappuzha,,9.67656,76.39312,bus_stop
@@ -109,7 +104,6 @@ OSM-4838607323,VaduthanaJunction,,Alappuzha,,9.22021,76.51748,bus_stop
 OSM-4838621222,Haripad Kavala,ഹരിപ്പാട് കവല,Alappuzha,,9.25909,76.46354,bus_stop
 OSM-4838626021,Chettikulangara,ചെട്ടികുളങ്ങര,Alappuzha,,9.22793,76.51662,bus_stop
 OSM-5308572481,T D Medical College Bus Stop,,Alappuzha,,9.41502,76.34899,bus_stop
-OSM-5308579373,Kanjikkuzhy,,Alappuzha,,9.60972,76.32967,bus_stop
 OSM-5308579647,Mayithara,,Alappuzha,,9.6485,76.3364,bus_stop
 OSM-5350769521,Ferry,,Alappuzha,,9.48181,76.38649,bus_stop
 OSM-5631961587,Anamukku Bus Stop,,Alappuzha,,9.59459,76.31214,bus_stop
@@ -153,7 +147,6 @@ OSM-7273771224,Panchayath Kavala,,Alappuzha,,9.68033,76.37229,bus_stop
 OSM-7273771225,Kokkothamangalam,കൊക്കോതമംഗലം,Alappuzha,,9.67995,76.37392,bus_stop
 OSM-7334434460,Kainady Junction Bus Stop,,Alappuzha,,9.49411,76.47057,bus_stop
 OSM-7376093217,Engineering College,,Alappuzha,,9.74365,76.36314,bus_stop
-OSM-7376093227,Ottapunna Bus Stop,,Alappuzha,,9.73913,76.36267,bus_stop
 OSM-7376093228,Ottappunna,,Alappuzha,,9.73889,76.36272,bus_stop
 OSM-7379117435,Vellimuttom,വെള്ളിമുറ്റം,Alappuzha,,9.74741,76.36337,bus_stop
 OSM-7379117470,Chenganda Bridge,ചെങ്ങണ്ട പാലം,Alappuzha,,9.70647,76.35714,bus_stop
@@ -187,8 +180,6 @@ OSM-7473941856,Vayalar Junction,,Alappuzha,,9.72406,76.318,bus_stop
 OSM-7475979626,Arattuvazhy,ആറാട്ടുവഴി,Alappuzha,,9.50505,76.32845,bus_stop
 OSM-7477985428,Thattarambalam,തട്ടാരമ്പലം,Alappuzha,,9.25143,76.52105,bus_stop
 OSM-7478011756,Sreekantapuram Hospital,,Alappuzha,,9.25074,76.52716,bus_stop
-OSM-7478049783,Thattarambalam,തട്ടാരമ്പലം,Alappuzha,,9.25126,76.52191,bus_stop
-OSM-7478049784,Thattarambalam,തട്ടാരമ്പലം,Alappuzha,,9.25054,76.52126,bus_stop
 OSM-7481747695,Vikasanam Junction,വികാസനം ജംഗ്ഷൻ,Alappuzha,,9.51693,76.31897,bus_stop
 OSM-7482071228,Ponga,,Alappuzha,,9.45332,76.38445,bus_stop
 OSM-7482077526,Jyothi Junction,,Alappuzha,,9.4508,76.38949,bus_stop
@@ -219,13 +210,11 @@ OSM-8345433447,Chengannur KSRTC Bus Stand,,Alappuzha,,9.31848,76.61303,bus_stop
 OSM-8347697537,Cheriyanad Padanilam,,Alappuzha,,9.27597,76.58704,bus_stop
 OSM-8348188450,YAT,,Alappuzha,,9.2791,76.58015,bus_stop
 OSM-8348297587,Anjilimoodu Junction,ആഞ്ഞിലിമൂട് കവല,Alappuzha,,9.30221,76.62679,bus_stop
-OSM-8348297588,Anjilimoodu Junction,ആഞ്ഞിലിമൂട് കവല,Alappuzha,,9.30298,76.62665,bus_stop
 OSM-8399104709,Sanjivani Hospital,,Alappuzha,,9.25965,76.59526,bus_stop
 OSM-8559078591,College stop,,Alappuzha,,9.26409,76.46195,bus_stop
 OSM-8559095441,College bus stop,,Alappuzha,,9.26408,76.46183,bus_stop
 OSM-8559477904,Kuthiyathodu,കുത്തിയതോട്,Alappuzha,,9.79605,76.31577,bus_stop
 OSM-8559546189,Alappuzha Private Bus Stand,,Alappuzha,,9.50012,76.33613,bus_stop
-OSM-8559584259,Danapady,,Alappuzha,,9.28326,76.44437,bus_stop
 OSM-8559774949,Punnapra,പുന്നപ്ര,Alappuzha,,9.43464,76.34514,bus_stop
 OSM-8561362588,Kayalpuram Pally,,Alappuzha,,9.46091,76.4311,bus_stop
 OSM-8561362589,Engineering College,,Alappuzha,,9.46018,76.43874,bus_stop
@@ -236,7 +225,6 @@ OSM-8563043875,Ambalapuzha Junction,,Alappuzha,,9.38345,76.35528,bus_stop
 OSM-8566591740,ponnamvelly,,Alappuzha,,9.73744,76.31849,bus_stop
 OSM-8566607954,Pattanakkad Panjayath Office,,Alappuzha,,9.73253,76.31883,bus_stop
 OSM-8690096364,"St. Francis Xavier's Church, Azheekal",,Alappuzha,,9.74121,76.28576,bus_stop
-OSM-8741165778,Andhakaranazhi,അന്ധകാരനഴി,Alappuzha,,9.7472,76.28571,bus_stop
 OSM-8777934786,Vaduthala Jetty,,Alappuzha,,9.85504,76.33705,bus_stop
 OSM-8827509543,Nalumukku,നാലുമുക്ക്,Alappuzha,,9.22627,76.59127,bus_stop
 OSM-8838764881,Kumarakodi Junction,കുമാരകോടി കവല,Alappuzha,,9.2995,76.38884,bus_stop
@@ -281,7 +269,6 @@ OSM-8972081308,PRC Junction,,Alappuzha,,9.70787,76.33683,bus_stop
 OSM-8972132133,Vayalar bridge,,Alappuzha,,9.69938,76.33776,bus_stop
 OSM-8972143808,Vattu Valavu,,Alappuzha,,9.70711,76.33878,bus_stop
 OSM-8972161468,Mandapam,,Alappuzha,,9.70365,76.33879,bus_stop
-OSM-9028025564,Kakkanad,കാക്കനാട്,Alappuzha,,9.19447,76.50967,bus_stop
 OSM-9044961807,Parippara Junction,,Alappuzha,,9.19007,76.50782,bus_stop
 OSM-9044979081,Nirayil Junction,നിറയിൽ കവല,Alappuzha,,9.18753,76.50675,bus_stop
 OSM-9093047357,Thuravoor,,Alappuzha,,9.76713,76.31796,bus_stop
@@ -293,8 +280,6 @@ OSM-9101697842,Paloothara,,Alappuzha,,9.1711,76.6006,bus_stop
 OSM-9101697843,Thuruthiyil,,Alappuzha,,9.1732,76.59025,bus_stop
 OSM-9115862219,Aroor Petrol Pump,അരൂർ പെട്രോൾ പമ്പ്,Alappuzha,,9.86071,76.3061,bus_stop
 OSM-9117892619,Thrichattukulam,തൃച്ചാറ്റുകുളം,Alappuzha,,9.83362,76.33392,bus_stop
-OSM-9351711971,Aroor Bypass,അരൂർ ബൈപാസ്,Alappuzha,,9.87858,76.30433,bus_stop
-OSM-9351711973,Aroor Temple,അരൂർ ക്ഷേത്രം,Alappuzha,,9.8668,76.30509,bus_stop
 OSM-9351711976,Thaikkavu,തൈക്കാവ്,Alappuzha,,9.85556,76.30698,bus_stop
 OSM-9351711978,Chandiroor Govt School,ചാന്ദിരൂർ ഗവൺമെന്റ് സ്കൂൾ,Alappuzha,,9.85141,76.30751,bus_stop
 OSM-9351711980,Chandiroor Junction,ചാന്ദിരൂർ ജംങ്ഷൻ,Alappuzha,,9.8443,76.3083,bus_stop
@@ -580,7 +565,6 @@ OSM-12003247332,Pathirappally,പാതിരപ്പള്ളി,Alappuzha,,9.
 OSM-12003247333,Poomkavu NH Junction,,Alappuzha,,9.52887,76.32755,bus_stop
 OSM-12003247336,Providence Hospital,,Alappuzha,,9.52606,76.32752,bus_stop
 OSM-12003247339,Kommady Junction,കൊമ്മാടി ജംഗ്ഷൻ,Alappuzha,,9.51628,76.32785,bus_stop
-OSM-12003247340,Kommady Junction,കൊമ്മാടി ജംഗ്ഷൻ,Alappuzha,,9.51775,76.32766,bus_stop
 OSM-12003499523,Indira Junction,,Alappuzha,,9.50998,76.3391,bus_stop
 OSM-12018332300,Moncompu,,Alappuzha,,9.43544,76.42097,bus_stop
 OSM-12018378069,Kainakary Junction,,Alappuzha,,9.46061,76.36975,bus_stop
@@ -628,8 +612,6 @@ OSM-12475279837,Karumadi,കരുമാടി,Alappuzha,,9.38194,76.38784,bus_s
 OSM-12475279861,Ambalappuzha Padinjarenada,,Alappuzha,,9.38324,76.36696,bus_stop
 OSM-12475279866,Valanjavazhi,,Alappuzha,,9.39859,76.35255,bus_stop
 OSM-12486747684,"School Junction, Thannermukkam",,Alappuzha,,9.66357,76.38283,bus_stop
-OSM-12495396177,Haripad,,Alappuzha,,9.27846,76.45965,bus_stop
-OSM-12495436872,Kayamkulam,,Alappuzha,,9.17205,76.49906,bus_stop
 OSM-12512266217,Erattakkulangara,ഇരട്ടക്കുളങ്ങര,Alappuzha,,9.38688,76.35344,bus_stop
 OSM-12512266219,Kakkazham,,Alappuzha,,9.39441,76.35346,bus_stop
 OSM-12512266223,Neerkunnam,നീർക്കുന്നം,Alappuzha,,9.40641,76.35086,bus_stop
@@ -657,7 +639,6 @@ OSM-12531866135,S N Junction,എസ്. എൻ. കവല,Alappuzha,,9.40073,76.
 OSM-12531899556,Mammoodu,മാമ്മൂട്,Alappuzha,,9.40291,76.36213,bus_stop
 OSM-12531958095,AKG Junction,,Alappuzha,,9.40481,76.37882,bus_stop
 OSM-12531959213,Kanjippadam,കഞ്ഞിപ്പാടം,Alappuzha,,9.40504,76.38135,bus_stop
-OSM-12531959214,Kanjipadam,കഞ്ഞിപ്പാടം,Alappuzha,,9.40496,76.38136,bus_stop
 OSM-12532027302,Govenda Junction,ഗൊവേന്ദ കവല,Alappuzha,,9.41522,76.416,bus_stop
 OSM-12532048655,Palli,,Alappuzha,,9.44017,76.44587,bus_stop
 OSM-12532297406,Lissy Convent Junction,,Alappuzha,,9.40499,76.40029,bus_stop
@@ -733,7 +714,6 @@ OSM-253165931,Panavila,,Thiruvananthapuram,,8.49799,76.9547,bus_stop
 OSM-331176028,Chempakathinmood,,Thiruvananthapuram,,8.75535,76.70739,bus_stop
 OSM-354065017,East Fort,കിഴക്കേകോട്ട,Thiruvananthapuram,,8.4834,76.94746,bus_stop
 OSM-360378970,Kattakada,കാട്ടാക്കട,Thiruvananthapuram,,8.50695,77.08096,bus_stop
-OSM-644600446,Vellayambalam,വെള്ളയമ്പലം,Thiruvananthapuram,,8.51077,76.96143,bus_stop
 OSM-744823628,Puliyarakonam,പുളിയറക്കോണം,Thiruvananthapuram,,8.53867,77.02174,bus_stop
 OSM-744823646,Myladi Junction,,Thiruvananthapuram,,8.53901,77.0243,bus_stop
 OSM-744851883,Munnammoodu,മൂന്നാംമൂട്,Thiruvananthapuram,695013,8.53593,77.00274,bus_stop
@@ -745,7 +725,6 @@ OSM-744851975,Kavinpuram,,Thiruvananthapuram,,8.5322,77.02621,bus_stop
 OSM-744851980,Kollamkonam,കൊല്ലംകോണം,Thiruvananthapuram,,8.5217,77.02992,bus_stop
 OSM-744868461,Mylammoodu,,Thiruvananthapuram,,8.5426,77.01246,bus_stop
 OSM-744877165,Thoppumukku Junction,തോപ്പുമുക്ക്,Thiruvananthapuram,695013,8.52564,76.99258,bus_stop
-OSM-744877170,Maruthankuzhi,,Thiruvananthapuram,,8.51313,76.97851,bus_stop
 OSM-1011448233,ITI,,Thiruvananthapuram,,8.49041,76.91704,bus_stop
 OSM-1011448257,KSEB,,Thiruvananthapuram,,8.48875,76.91898,bus_stop
 OSM-1114147971,Vettu Road Bus Stop,,Thiruvananthapuram,,8.58326,76.86255,bus_stop
@@ -757,9 +736,7 @@ OSM-1669921725,Kazhakuttam Market,,Thiruvananthapuram,,8.5666,76.87309,bus_stop
 OSM-1683000770,Thiruvallam temple bus stop,തിരുവല്ലം ക്ഷേത്രം ബസ് സ്റ്റോപ്പ്,Thiruvananthapuram,,8.44045,76.95569,bus_stop
 OSM-1704785116,Kovalam beach,കോവളം ബീച്ച്,Thiruvananthapuram,,8.39168,76.97498,bus_stop
 OSM-1715812086,Kunjalummoodu,കുഞ്ചാലുംമൂട്,Thiruvananthapuram,,8.48509,76.97143,bus_stop
-OSM-1726690542,Killippalam Junction,,Thiruvananthapuram,,8.48212,76.9572,bus_stop
 OSM-1726690625,Karamana,കരമന,Thiruvananthapuram,,8.48211,76.96664,bus_stop
-OSM-1771519843,Ayurveda College,ആയുർവേദ കോളേജ്,Thiruvananthapuram,,8.49127,76.94703,bus_stop
 OSM-1805290549,"Pallilivala,Vattappara",,Thiruvananthapuram,,8.58852,76.95006,bus_stop
 OSM-1856760050,Chemmarathumukku;Chembarathimukku Bus Stop,,Thiruvananthapuram,,8.75521,76.85859,bus_stop
 OSM-1857090045,Model School,,Thiruvananthapuram,,8.49393,76.95388,bus_stop
@@ -770,7 +747,6 @@ OSM-2446879384,Kuttiyani,,Thiruvananthapuram,,8.59376,76.93711,bus_stop
 OSM-2486118341,Karumom Jn Bus stop,,Thiruvananthapuram,,8.45237,76.96785,bus_stop
 OSM-2580368306,pettah,ആനയറ,Thiruvananthapuram,,8.50546,76.9163,bus_stop
 OSM-2580368308,Oolankuzhi,,Thiruvananthapuram,,8.50725,76.91411,bus_stop
-OSM-2580368310,Oolankuzhi,,Thiruvananthapuram,,8.50849,76.91335,bus_stop
 OSM-2601366618,Alamcode,ആലംകോട്,Thiruvananthapuram,,8.71961,76.81278,bus_stop
 OSM-2688024028,Maruthoorkadavu,മരുതൂർക്കടവ്,Thiruvananthapuram,,8.46206,76.97086,bus_stop
 OSM-2702153851,Vijayamohini Mills,വിജയമോഹിനി മിൽസ്,Thiruvananthapuram,,8.49802,76.98547,bus_stop
@@ -787,9 +763,7 @@ OSM-3864963999,Overbridge,ഓവർബ്രിഡ്ജ്,Thiruvananthapuram,,
 OSM-3906562538,Medical College,മെഡിക്കൽ കോളേജ്,Thiruvananthapuram,,8.52251,76.93006,bus_stop
 OSM-3931688819,Panthalacode,,Thiruvananthapuram,,8.60485,76.92677,bus_stop
 OSM-3956546173,Connemara Market,കന്നിമാറ മാർക്കറ്റ്,Thiruvananthapuram,,8.50292,76.95057,bus_stop
-OSM-3956546174,Bakery Junction,,Thiruvananthapuram,,8.50324,76.9526,bus_stop
 OSM-3956556899,PMG,,Thiruvananthapuram,,8.50844,76.94978,bus_stop
-OSM-3960881165,Museum,മ്യൂസിയം,Thiruvananthapuram,,8.50838,76.9541,bus_stop
 OSM-3960881419,Statue,സ്റ്റാച്യൂ,Thiruvananthapuram,,8.49722,76.94834,bus_stop
 OSM-3993143188,Engineering College,,Thiruvananthapuram,,8.54667,76.90541,bus_stop
 OSM-4118153374,Chavadimukku,ചാവടിമുക്ക്,Thiruvananthapuram,,8.55092,76.91089,bus_stop
@@ -799,7 +773,6 @@ OSM-4393015800,Nedumkuzhi,നെടുംകുഴി,Thiruvananthapuram,,8.5389
 OSM-4408186393,kakkanam,കാക്കണം,Thiruvananthapuram,,8.42615,77.12109,bus_stop
 OSM-4408187291,Amaravila,അമരവിള,Thiruvananthapuram,,8.38909,77.1051,bus_stop
 OSM-4410742590,Eanchakkal,ഈഞ്ചക്കൽ,Thiruvananthapuram,,8.47968,76.93443,bus_stop
-OSM-4410752289,Enchakkal,,Thiruvananthapuram,,8.47874,76.9375,bus_stop
 OSM-4434041235,Marayamuttom,,Thiruvananthapuram,,8.41661,77.10773,bus_stop
 OSM-4464652790,Chamavila,,Thiruvananthapuram,,8.43489,77.15928,bus_stop
 OSM-4469551497,Pozhiyoor,പൊഴിയൂർ,Thiruvananthapuram,,8.3009,77.09301,bus_stop
@@ -819,11 +792,9 @@ OSM-4652740285,KPSC,,Thiruvananthapuram,,8.51636,76.94341,bus_stop
 OSM-4652740286,Pattom Junction;Pattom,പട്ടം,Thiruvananthapuram,,8.51861,76.94238,bus_stop
 OSM-4652740287,LIC Junction,,Thiruvananthapuram,,8.5229,76.94082,bus_stop
 OSM-4652745310,Ulloor,ഉള്ളൂർ,Thiruvananthapuram,,8.53059,76.92877,bus_stop
-OSM-4652745311,Ulloor Bus Stop,,Thiruvananthapuram,,8.52925,76.92873,bus_stop
 OSM-4658650663,St marys school bus stop,,Thiruvananthapuram,,8.5264,76.93893,bus_stop
 OSM-4658650671,Pongumoodu,പോങ്ങുമ്മൂട്,Thiruvananthapuram,,8.54035,76.92443,bus_stop
 OSM-4658657201,Kallampally,കല്ലമ്പള്ളി,Thiruvananthapuram,,8.54812,76.92099,bus_stop
-OSM-4658671780,Eanchakkal,ഈഞ്ചക്കൽ,Thiruvananthapuram,,8.48008,76.93371,bus_stop
 OSM-4674436189,Bus to Varkala,,Thiruvananthapuram,,8.76234,76.78991,bus_stop
 OSM-4674436191,Cliff bus stop,,Thiruvananthapuram,,8.73832,76.70663,bus_stop
 OSM-4674436389,Bus to Beach,,Thiruvananthapuram,,8.7339,76.725,bus_stop
@@ -839,7 +810,6 @@ OSM-4718223850,Sreekariyam (South),,Thiruvananthapuram,,8.54859,76.91721,bus_sto
 OSM-4733438721,Elikkunnam Mugal,,Thiruvananthapuram,,8.82429,76.81118,bus_stop
 OSM-4953932022,Nilakkamukku,നിലക്കമുക്ക്,Thiruvananthapuram,,8.68779,76.7737,bus_stop
 OSM-4966586721,Kadampattukonam,കടമ്പാട്ടുകോണം,Thiruvananthapuram,,8.79734,76.76905,bus_stop
-OSM-5068687522,Kesavadasapuram,കേശവദാസപുരം,Thiruvananthapuram,,8.53027,76.93867,bus_stop
 OSM-5097234921,Neyyar Dam,നെയ്യാർ ഡാം ബസ് സ്റ്റാൻഡ്,Thiruvananthapuram,,8.53271,77.14473,bus_stop
 OSM-5168573218,Karakulam Bridge,,Thiruvananthapuram,,8.56401,76.98561,bus_stop
 OSM-5291902076,16th MIleStone Bus Stop,,Thiruvananthapuram,,8.64235,76.84371,bus_stop
@@ -864,7 +834,6 @@ OSM-5991297359,Thekkada,തേക്കട,Thiruvananthapuram,,8.63073,76.95686,
 OSM-5991297362,Venkavila,വെങ്കവിള,Thiruvananthapuram,,8.62064,76.98509,bus_stop
 OSM-5991297364,Krunjilakode,,Thiruvananthapuram,,8.59316,77.02088,bus_stop
 OSM-6144060285,Mananakku,,Thiruvananthapuram,,8.70047,76.7822,bus_stop
-OSM-6165397219,Karamana,കരമന,Thiruvananthapuram,,8.48178,76.96738,bus_stop
 OSM-6346888975,Kazhakuttam,,Thiruvananthapuram,,8.56801,76.87365,bus_stop
 OSM-6482347245,Kalungu Jn,,Thiruvananthapuram,,8.66956,77.08409,bus_stop
 OSM-6482347248,Indian Institute Of Science And Research Bus Stop,,Thiruvananthapuram,,8.67734,77.13354,bus_stop
@@ -880,8 +849,6 @@ OSM-6894794701,Aryanad Bus Stand,ആര്യനാട്,Thiruvananthapuram,,8.
 OSM-6897443473,28th mile,,Thiruvananthapuram,,8.78711,76.77752,bus_stop
 OSM-6897443474,Navaikulam,,Thiruvananthapuram,,8.77943,76.78348,bus_stop
 OSM-6915140574,"Temple Junction, Vilappilssala",,Thiruvananthapuram,,8.52568,77.04079,bus_stop
-OSM-6919916429,Vellayambalam,,Thiruvananthapuram,,8.51266,76.962,bus_stop
-OSM-6919949023,Kowdiar,,Thiruvananthapuram,,8.52276,76.96045,bus_stop
 OSM-6922708614,10th Stone Bus Stop,,Thiruvananthapuram,,8.59006,76.9956,bus_stop
 OSM-6923622841,Chettiyampara,ചെട്ടിയാംപാറ,Thiruvananthapuram,,8.62944,77.07511,bus_stop
 OSM-6956915313,Pattom LIC Junction,,Thiruvananthapuram,,8.52306,76.9405,bus_stop
@@ -895,15 +862,12 @@ OSM-7039996934,Kanjiramkulam,കാഞ്ഞിരംകുളം,Thiruvananthap
 OSM-7046454257,Manjadimoodu Bus stop,,Thiruvananthapuram,,8.6497,76.79293,bus_stop
 OSM-7046454263,Ganapathykovil Bus stop,,Thiruvananthapuram,,8.64573,76.79688,bus_stop
 OSM-7066125607,Neeramankara,നീറമൺകര,Thiruvananthapuram,,8.47694,76.97198,bus_stop
-OSM-7066125608,Neeramankara,നീറമൺകര,Thiruvananthapuram,,8.4765,76.97313,bus_stop
 OSM-7066125610,Karamana,,Thiruvananthapuram,,8.4815,76.95953,bus_stop
 OSM-7066156490,Killipalam Junction,കിള്ളിപ്പാലം ജങ്ക്ഷൻ,Thiruvananthapuram,,8.48225,76.95734,bus_stop
 OSM-7066199403,Statue North,,Thiruvananthapuram,,8.49921,76.94862,bus_stop
 OSM-7070955256,SCT College,എസ്സിടി കോളേജ്,Thiruvananthapuram,,8.47075,76.98034,bus_stop
 OSM-7075576971,Nabard,നബാർഡ്,Thiruvananthapuram,,8.48948,76.97283,bus_stop
 OSM-7075576972,LBS College,എൽബിഎസ് കോളേജ്,Thiruvananthapuram,,8.49135,76.97226,bus_stop
-OSM-7075620961,Sasthamangalam,,Thiruvananthapuram,,8.51171,76.96753,bus_stop
-OSM-7075620963,Vellayambalam,വെള്ളയമ്പലം,Thiruvananthapuram,,8.51088,76.96256,bus_stop
 OSM-7075620964,DPI Junction,,Thiruvananthapuram,,8.49606,76.96206,bus_stop
 OSM-7075620965,Jagathy,ജഗതി,Thiruvananthapuram,,8.49413,76.96564,bus_stop
 OSM-7075686804,Neyyattinkara Bus Station,,Thiruvananthapuram,,8.39741,77.08802,bus_stop
@@ -911,12 +875,10 @@ OSM-7076636483,East Fort South,,Thiruvananthapuram,,8.48222,76.94808,bus_stop
 OSM-7076636484,East Fort North,,Thiruvananthapuram,,8.48317,76.94748,bus_stop
 OSM-7077863003,VJT Hall,വി ജെ ടി ഹാൾ,Thiruvananthapuram,,8.50267,76.94929,bus_stop
 OSM-7077865047,Skp Junction,,Thiruvananthapuram,,8.47948,76.95256,bus_stop
-OSM-7077885421,Museum,മ്യൂസിയം,Thiruvananthapuram,,8.50922,76.95736,bus_stop
 OSM-7090063788,Vithura,വിതുര,Thiruvananthapuram,,8.67637,77.09511,bus_stop
 OSM-7119328952,Swaralaya Junction,,Thiruvananthapuram,,8.42508,77.1141,bus_stop
 OSM-7119328953,Manaluvila,,Thiruvananthapuram,,8.42698,77.11706,bus_stop
 OSM-7119386370,Aquadect,,Thiruvananthapuram,,8.42191,77.12664,bus_stop
-OSM-7121673691,paruthipara,,Thiruvananthapuram,,8.53521,76.94235,bus_stop
 OSM-7121966885,Burma Road,,Thiruvananthapuram,,8.51051,76.92877,bus_stop
 OSM-7124001379,"Thakaraparamb,Kuttiyani",,Thiruvananthapuram,,8.59527,76.93828,bus_stop
 OSM-7127551286,MGM School,,Thiruvananthapuram,,8.52676,76.88859,bus_stop
@@ -939,9 +901,7 @@ OSM-7130171805,Thachottukavu,തച്ചോട്ടുകാവ്,Thiruvanant
 OSM-7130173487,Sasthamangalam,ശാസ്തമംഗലം,Thiruvananthapuram,,8.51273,76.97081,bus_stop
 OSM-7130179574,Santhummoola,ശാന്തുംമൂല,Thiruvananthapuram,,8.48639,77.03548,bus_stop
 OSM-7130183831,Amaravila bus stop,അമരവിള ബസ് സ്റ്റോപ്പ്,Thiruvananthapuram,,8.38888,77.10079,bus_stop
-OSM-7130194303,Thirumala,,Thiruvananthapuram,,8.50298,76.99274,bus_stop
 OSM-7130198306,Pareeksha Bhavan,,Thiruvananthapuram,,8.49005,76.97287,bus_stop
-OSM-7130211535,Ulloor,ഉള്ളൂർ,Thiruvananthapuram,,8.52924,76.92825,bus_stop
 OSM-7130273852,Rims,,Thiruvananthapuram,,8.60124,76.99322,bus_stop
 OSM-7130309459,Valikkode Junction,വാളിക്കോട്,Thiruvananthapuram,,8.60071,76.99592,bus_stop
 OSM-7130314794,Koppam,,Thiruvananthapuram,,8.60049,76.99428,bus_stop
@@ -950,10 +910,6 @@ OSM-7130342698,Niyamasabha,,Thiruvananthapuram,,8.50627,76.95075,bus_stop
 OSM-7130347772,Kerala University,കേരള സർവ്വകലാശാല,Thiruvananthapuram,,8.50318,76.9482,bus_stop
 OSM-7130354657,Palayam,പാളയം,Thiruvananthapuram,,8.50464,76.95114,bus_stop
 OSM-7140758918,Toll Junction,ടോൾ ജംഗ്ഷൻ,Thiruvananthapuram,,8.52705,76.96051,bus_stop
-OSM-7140777042,Ambalamukku,,Thiruvananthapuram,,8.53253,76.96225,bus_stop
-OSM-7146029363,Pettah,,Thiruvananthapuram,,8.49683,76.93244,bus_stop
-OSM-7146029364,Pallimukku,,Thiruvananthapuram,,8.4972,76.93521,bus_stop
-OSM-7146029365,Pattoor,,Thiruvananthapuram,,8.49747,76.93714,bus_stop
 OSM-7146477074,Chappath,,Thiruvananthapuram,,8.42045,77.11189,bus_stop
 OSM-7146477075,School Junction (Aruvikkara),,Thiruvananthapuram,,8.42257,77.1243,bus_stop
 OSM-7146477076,Thathiyoor Temple,,Thiruvananthapuram,,8.42184,77.12999,bus_stop
@@ -980,13 +936,10 @@ OSM-7156206329,Nambiarkulam,നമ്പ്യാർകുളം,Thiruvananthapu
 OSM-7169333985,Model School Junction,,Thiruvananthapuram,,8.49399,76.95405,bus_stop
 OSM-7180511685,Kaimanam,കൈമനം,Thiruvananthapuram,,8.47276,76.97825,bus_stop
 OSM-7191483786,Kovalam Buses,,Thiruvananthapuram,,8.48117,76.94752,bus_stop
-OSM-7205942985,Airport Junction,വിമാനത്താവളം,Thiruvananthapuram,,8.4754,76.91833,bus_stop
 OSM-7205943285,Valiyathura,വലിയതുറ,Thiruvananthapuram,,8.46471,76.92628,bus_stop
-OSM-7207817885,East Fort,,Thiruvananthapuram,,8.48168,76.94755,bus_stop
 OSM-7222412885,Cheruvickal,,Thiruvananthapuram,,8.54299,76.91396,bus_stop
 OSM-7229611448,pagappara bus stop,,Thiruvananthapuram,,8.56143,76.89584,bus_stop
 OSM-7229611456,Girls High School,,Thiruvananthapuram,,8.53429,76.96371,bus_stop
-OSM-7229611463,Peroorkada,,Thiruvananthapuram,,8.53795,76.96723,bus_stop
 OSM-7229611466,Vazhaila,,Thiruvananthapuram,,8.54703,76.97389,bus_stop
 OSM-7229611468,YMA,,Thiruvananthapuram,,8.55342,76.97608,bus_stop
 OSM-7229611484,Enikkara,,Thiruvananthapuram,,8.56086,76.97996,bus_stop
@@ -1002,7 +955,6 @@ OSM-7358009568,karakkamandappam,കാരക്കമണ്ഡപം,Thiruvanant
 OSM-7358038576,homeo college jn,,Thiruvananthapuram,,8.45941,76.99672,bus_stop
 OSM-7358108537,karakkamandapam terikkavila,karakkamandapam terikkavila,Thiruvananthapuram,,8.46738,76.98565,bus_stop
 OSM-7362009553,pallichal thodu,,Thiruvananthapuram,,8.44519,77.01543,bus_stop
-OSM-7363495371,Paroorkuzhi,,Thiruvananthapuram,,8.4385,77.02271,bus_stop
 OSM-7363496072,pravachambalam katakada bus stop,,Thiruvananthapuram,,8.44922,77.01209,bus_stop
 OSM-7363519297,Punnamoodu,,Thiruvananthapuram,,8.43151,77.02415,bus_stop
 OSM-7363525149,balaramapuram vizhinjam bus stop,,Thiruvananthapuram,,8.42737,77.04358,bus_stop
@@ -1014,7 +966,6 @@ OSM-7363574364,balarama puram bus stop,,Thiruvananthapuram,,8.42492,77.04642,bus
 OSM-7363585215,Balaramapuram bus stop to Trivandrum,,Thiruvananthapuram,,8.42564,77.04496,bus_stop
 OSM-7363619475,vazhimukku bus stop,,Thiruvananthapuram,,8.41948,77.05265,bus_stop
 OSM-7363635493,blm nelimood bus stop,,Thiruvananthapuram,,8.41905,77.05279,bus_stop
-OSM-7365925428,Palayam,പാളയം,Thiruvananthapuram,,8.50231,76.95017,bus_stop
 OSM-7365925452,LMS,,Thiruvananthapuram,,8.50727,76.95211,bus_stop
 OSM-7366881539,arikadamukku busstop,,Thiruvananthapuram,,8.44978,77.01525,bus_stop
 OSM-7378930173,Ayanimoodu,,Thiruvananthapuram,,8.43475,77.02654,bus_stop
@@ -1025,14 +976,12 @@ OSM-7391570794,Kallod Bus Stop,,Thiruvananthapuram,,8.5589,77.09676,bus_stop
 OSM-7392068119,Bus Stop Nellimoodu,നെല്ലിമൂട് ബസ് സ്റ്റോപ്പ്,Thiruvananthapuram,,8.37927,77.04651,bus_stop
 OSM-7453169741,Peroorkada,,Thiruvananthapuram,,8.53803,76.96638,bus_stop
 OSM-7453797530,kulathara kulathara junction,കുളത്തറ കുളത്തറ ജങ്ഷൻ,Thiruvananthapuram,,8.46543,76.96701,bus_stop
-OSM-7454153723,Mannanthala,,Thiruvananthapuram,,8.56032,76.94351,bus_stop
 OSM-7459280920,Kerala State Transport Corporation Bus Stand,,Thiruvananthapuram,,8.60547,77.00358,bus_stop
 OSM-7459748642,Press Mukk,,Thiruvananthapuram,,8.76499,76.69133,bus_stop
 OSM-7459750587,Edava Panchayat,,Thiruvananthapuram,,8.76428,76.69631,bus_stop
 OSM-7459750588,Edava,,Thiruvananthapuram,,8.76373,76.69817,bus_stop
 OSM-7459750668,"Munnumoola, junction",,Thiruvananthapuram,,8.76323,76.69934,bus_stop
 OSM-7459750706,Janathamuk,,Thiruvananthapuram,,8.75332,76.70971,bus_stop
-OSM-7460235772,Punnamood,,Thiruvananthapuram,,8.74832,76.7159,bus_stop
 OSM-7461850121,Vazhamuttom,,Thiruvananthapuram,,8.41364,76.97101,bus_stop
 OSM-7462250969,Chirayinkeezhu,,Thiruvananthapuram,,8.66042,76.78539,bus_stop
 OSM-7462528377,Parappil Bus Stand,,Thiruvananthapuram,,8.7175,76.97906,bus_stop
@@ -1049,7 +998,6 @@ OSM-7469513107,St.Andrews Bus stop,,Thiruvananthapuram,,8.56566,76.84271,bus_sto
 OSM-7470133866,Kodinada Bus stop towards Balaramapuram,,Thiruvananthapuram,,8.42697,77.04083,bus_stop
 OSM-7471544083,Mudavoorpara,,Thiruvananthapuram,,8.42951,77.035,bus_stop
 OSM-7471937408,Vettucaud Bus Stop,വെട്ടുകാട് ബസ് സ്റ്റോപ്പ്,Thiruvananthapuram,,8.49499,76.90045,bus_stop
-OSM-7472916177,Vazhuthacaud,,Thiruvananthapuram,,8.50304,76.95968,bus_stop
 OSM-7474036420,To kallambalam,,Thiruvananthapuram,,8.76581,76.87431,bus_stop
 OSM-7474036421,to kilimanoor,,Thiruvananthapuram,,8.76589,76.87449,bus_stop
 OSM-7474036425,To alamcode and kallambalam,,Thiruvananthapuram,,8.76596,76.87489,bus_stop
@@ -1109,18 +1057,14 @@ OSM-7673673234,Nadayara,,Thiruvananthapuram,,8.75971,76.72529,bus_stop
 OSM-7674805108,Peyad,,Thiruvananthapuram,,8.51467,77.01991,bus_stop
 OSM-7702166014,Tharatta JN Bus Stop,,Thiruvananthapuram,,8.55605,76.9881,bus_stop
 OSM-7704015428,Nettayam,,Thiruvananthapuram,,8.54047,76.98974,bus_stop
-OSM-7704015440,Tharatta JN Bus Stop,,Thiruvananthapuram,,8.55677,76.98986,bus_stop
-OSM-7704015441,Tharatta JN Bus Stop,,Thiruvananthapuram,,8.55751,76.9912,bus_stop
 OSM-7733690286,Mangalathukonam,,Thiruvananthapuram,,8.40913,77.03556,bus_stop
 OSM-7733690287,Chavadinada Bus Stop,ചാവടിനട ബസ് സ്റ്റോപ്പ്,Thiruvananthapuram,,8.40377,77.02889,bus_stop
 OSM-7733690288,Kattachalkuzhi Bus Stop,കട്ടച്ചൽക്കുഴി ബസ് സ്റ്റോപ്പ്,Thiruvananthapuram,,8.40007,77.02908,bus_stop
 OSM-7746800037,Perettil Vazhiyambalam,,Thiruvananthapuram,,8.72688,76.76739,bus_stop
-OSM-7747033118,Amaravila,അമരവിള,Thiruvananthapuram,,8.38885,77.10847,bus_stop
 OSM-7752514142,Velliyazchakavu Bus Stop,,Thiruvananthapuram,,8.72675,76.76328,bus_stop
 OSM-7761113928,Gurukulam Junction,ഗുരുകുലം ജങ്ഷൻ,Thiruvananthapuram,,8.7431,76.73724,bus_stop
 OSM-7761127342,SN college Junction,,Thiruvananthapuram,,8.7445,76.73485,bus_stop
 OSM-7761127343,Vattaplamood,,Thiruvananthapuram,,8.74081,76.74255,bus_stop
-OSM-7786811715,Poojappura,പൂജപ്പുര,Thiruvananthapuram,,8.49214,76.97423,bus_stop
 OSM-7813553469,Aruvippuram Bus Stop,,Thiruvananthapuram,,8.42471,77.09501,bus_stop
 OSM-7821067311,valiyavilapuram,,Thiruvananthapuram,,8.47644,77.14031,bus_stop
 OSM-7821071902,valiyavazhi,,Thiruvananthapuram,,8.47966,77.15573,bus_stop
@@ -1141,7 +1085,6 @@ OSM-8320859841,bus stop muthiyavila,,Thiruvananthapuram,,8.50695,77.09705,bus_st
 OSM-8320873061,thottampara bus stop,,Thiruvananthapuram,,8.50592,77.09427,bus_stop
 OSM-8321139778,pananvila bus stop,,Thiruvananthapuram,,8.53667,76.94211,bus_stop
 OSM-8321424874,step jn bus stop,,Thiruvananthapuram,,8.54861,76.94288,bus_stop
-OSM-8321430954,pannanvilla bus stop,,Thiruvananthapuram,,8.53745,76.94161,bus_stop
 OSM-8321436630,kottamugal bus stop,,Thiruvananthapuram,,8.55236,76.94242,bus_stop
 OSM-8323933352,kaimanam bus stop,കൈമനം ബസ് സ്റ്റോപ്പ്,Thiruvananthapuram,,8.47523,76.97466,bus_stop
 OSM-8359763250,To Trivandrum,തിരുവനന്തപുരത്തേക്ക്,Thiruvananthapuram,,8.39609,77.05504,bus_stop
@@ -1152,7 +1095,6 @@ OSM-8366440671,Valikkode,,Thiruvananthapuram,,8.60103,76.99587,bus_stop
 OSM-8389264430,Poochamukk Bus Stop,,Thiruvananthapuram,,8.50657,77.19038,bus_stop
 OSM-8401290380,To Kilimanoor Junction,,Thiruvananthapuram,,8.76588,76.87467,bus_stop
 OSM-8405358630,Mele Thekkada,,Thiruvananthapuram,,8.62632,76.96363,bus_stop
-OSM-8410680231,Kollamkonam,,Thiruvananthapuram,,8.52125,77.02701,bus_stop
 OSM-8410806153,Arumaloor,,Thiruvananthapuram,,8.47699,77.07424,bus_stop
 OSM-8417215975,Mottalu Vathukkal,,Thiruvananthapuram,,8.76338,76.83147,bus_stop
 OSM-8423188202,KSRTC Attingal,,Thiruvananthapuram,,8.6942,76.81887,bus_stop
@@ -1199,7 +1141,6 @@ OSM-8899615874,Paraniyam,പരണീയം,Thiruvananthapuram,,8.33934,77.06351
 OSM-8916943387,Paraniyam VHSE,പരണിയം വി.എച്ച്.എസ്.ഇ,Thiruvananthapuram,,8.3396,77.06283,bus_stop
 OSM-9049635376,moothala palam,,Thiruvananthapuram,,8.83601,76.81737,bus_stop
 OSM-9117891617,Mamam,,Thiruvananthapuram,,8.67989,76.82482,bus_stop
-OSM-9190361817,Erappukuzhi,,Thiruvananthapuram,,8.5595,76.95943,bus_stop
 OSM-9376021481,Chavadinada Bus Stop,ചാവടിനട ബസ് സ്റ്റോപ്പ്,Thiruvananthapuram,,8.40305,77.03473,bus_stop
 OSM-9395914999,KOTTAMPALLI BUS STOP,,Thiruvananthapuram,,8.48523,77.09409,bus_stop
 OSM-9790917110,Csi,,Thiruvananthapuram,,8.63525,77.07181,bus_stop
@@ -1209,10 +1150,8 @@ OSM-11032418105,Nalumukku,നാലുമുക്ക്,Thiruvananthapuram,,8.4
 OSM-11033806905,Kattaikonam,,Thiruvananthapuram,,8.59936,76.89697,bus_stop
 OSM-11033807005,Narickal,,Thiruvananthapuram,,8.59889,76.89694,bus_stop
 OSM-11033864005,Karette,,Thiruvananthapuram,,8.73173,76.89867,bus_stop
-OSM-11037553805,Kallampaly,,Thiruvananthapuram,,8.54796,76.92123,bus_stop
 OSM-11038587705,Kannetuvila,,Thiruvananthapuram,,8.59909,76.89931,bus_stop
 OSM-11040180631,Thampanoor,തമ്പാനൂർ,Thiruvananthapuram,,8.48781,76.95188,bus_stop
-OSM-11040200242,Thampanoor,തമ്പാനൂർ,Thiruvananthapuram,,8.48797,76.95006,bus_stop
 OSM-11041676871,Kalabhavan,,Thiruvananthapuram,,8.49948,76.95782,bus_stop
 OSM-11041690057,Bharat Bhavan,,Thiruvananthapuram,,8.49498,76.9583,bus_stop
 OSM-11041692058,Kanakakkunnu,,Thiruvananthapuram,,8.50966,76.95825,bus_stop
@@ -1238,10 +1177,7 @@ OSM-11049194505,Shanghumugham,ശംഖുമുഖം,Thiruvananthapuram,,8.481
 OSM-11049194606,Veli,,Thiruvananthapuram,,8.51003,76.89013,bus_stop
 OSM-11054708507,Iruthalamoola,,Thiruvananthapuram,,8.64962,77.06466,bus_stop
 OSM-11054748105,Thachancode,തച്ചൻകോട്,Thiruvananthapuram,,8.63699,77.07033,bus_stop
-OSM-11056740005,Lulu mall,,Thiruvananthapuram,,8.51382,76.90019,bus_stop
-OSM-11058114305,Kannettuvila,,Thiruvananthapuram,,8.59899,76.8994,bus_stop
 OSM-11058157505,Aniyoor,,Thiruvananthapuram,,8.57128,76.90682,bus_stop
-OSM-11058157808,Ulloor,,Thiruvananthapuram,,8.52979,76.92989,bus_stop
 OSM-11058157905,Chekalamuku,,Thiruvananthapuram,,8.5536,76.91701,bus_stop
 OSM-11064301105,Thampanoor central,,Thiruvananthapuram,,8.48825,76.95204,bus_stop
 OSM-11064324205,Bakery Junction,,Thiruvananthapuram,,8.50061,76.95438,bus_stop
@@ -1260,7 +1196,6 @@ OSM-11138201098,Bangladesh Colony,ബംഗ്ലാദേശ് കോളനി
 OSM-11138201102,Francis Xavier's Church,ഫ്രാൻസിസ് സേവ്യേഴ്‌സ് പള്ളി,Thiruvananthapuram,,8.46787,76.9292,bus_stop
 OSM-11138201104,Thoppinakam,തോപ്പിനകം,Thiruvananthapuram,,8.46871,76.92775,bus_stop
 OSM-11138270931,OLG Nagar,ഒഎൽജി നഗർ,Thiruvananthapuram,,8.46643,76.92707,bus_stop
-OSM-11138270932,OLG Nagar,ഒഎൽജി നഗർ,Thiruvananthapuram,,8.46834,76.9276,bus_stop
 OSM-11138272195,Airport Junction,വിമാനത്താവളം,Thiruvananthapuram,,8.47482,76.91976,bus_stop
 OSM-11138313239,Kuzhivilakam,കുഴിവിളാകം,Thiruvananthapuram,,8.46785,76.92337,bus_stop
 OSM-11138313735,FCI Warehouse Valiyathura,എഫ്സിഐ വെയർഹൗസ് വലിയതുറ,Thiruvananthapuram,,8.4711,76.92292,bus_stop
@@ -1271,18 +1206,15 @@ OSM-11405012034,peroorkada,പേരൂർക്കട ബസ് സ്റ്റ
 OSM-11405505818,Kuravankonam Junction,,Thiruvananthapuram,,8.52344,76.9534,bus_stop
 OSM-11405505824,Peroorkada Junction,,Thiruvananthapuram,,8.53701,76.9659,bus_stop
 OSM-11410387180,Ambalamukku,അമ്പലംമുക്ക്,Thiruvananthapuram,,8.53095,76.96143,bus_stop
-OSM-11410387181,Peroorkada Junction,,Thiruvananthapuram,,8.53664,76.96682,bus_stop
 OSM-11410387182,TTC,,Thiruvananthapuram,,8.51955,76.96062,bus_stop
 OSM-11410387183,Kowdiar Bus Bay,,Thiruvananthapuram,,8.51703,76.96055,bus_stop
 OSM-11460900239,Aircargo Shankumukham,,Thiruvananthapuram,,8.47764,76.91335,bus_stop
-OSM-11460900240,Shangumugham,,Thiruvananthapuram,,8.48075,76.91288,bus_stop
 OSM-11460900241,Rajeev Nagar,,Thiruvananthapuram,,8.49171,76.90843,bus_stop
 OSM-11460900242,Jumua Masjid,,Thiruvananthapuram,,8.49376,76.90621,bus_stop
 OSM-11460922976,BrahMos Aerospace,,Thiruvananthapuram,,8.49162,76.91254,bus_stop
 OSM-11460922977,ITI Chackai,,Thiruvananthapuram,,8.49005,76.91623,bus_stop
 OSM-11460922978,Airport,,Thiruvananthapuram,,8.49013,76.91703,bus_stop
 OSM-11460922979,Airport North Gate,,Thiruvananthapuram,,8.48969,76.92022,bus_stop
-OSM-11460922980,Chakai Junction,,Thiruvananthapuram,,8.4921,76.92321,bus_stop
 OSM-11462642648,Valiya Thoppe,,Thiruvananthapuram,,8.47605,76.91706,bus_stop
 OSM-11490329669,Ottasekharamngalom bus stop,,Thiruvananthapuram,,8.47672,77.13504,bus_stop
 OSM-11522046948,Pallimukku,പള്ളിമുക്ക്,Thiruvananthapuram,,8.49659,76.93244,bus_stop
@@ -1292,10 +1224,8 @@ OSM-11571865396,Priyadarshini Nagar,,Thiruvananthapuram,,8.46737,76.93172,bus_st
 OSM-11571865397,St. Xavier's Junction,,Thiruvananthapuram,,8.46673,76.93016,bus_stop
 OSM-11571865398,Kuzhivilakam Junction,കുഴിവിളാകം,Thiruvananthapuram,,8.46592,76.92456,bus_stop
 OSM-11571865399,Kochuthura,,Thiruvananthapuram,,8.47352,76.92106,bus_stop
-OSM-11576205591,Vazhuthacaud,,Thiruvananthapuram,,8.50019,76.95823,bus_stop
 OSM-11581658148,Womens College Junction,,Thiruvananthapuram,,8.49816,76.95769,bus_stop
 OSM-11676626912,Corporation Office,,Thiruvananthapuram,,8.50853,76.95327,bus_stop
-OSM-11676626913,Kanakakkunnu,,Thiruvananthapuram,,8.50988,76.95955,bus_stop
 OSM-11676626915,Manaveeyam Road,,Thiruvananthapuram,,8.50865,76.96221,bus_stop
 OSM-11676626917,NCC Road,,Thiruvananthapuram,,8.50496,76.96076,bus_stop
 OSM-11681363918,Ashramam,,Thiruvananthapuram,,8.54266,76.99593,bus_stop
@@ -1305,22 +1235,18 @@ OSM-11764073656,Vayyattinkara Junction,വയ്യാറ്റിങ്കര �
 OSM-11843723682,Kunnumpuram Junction,,Thiruvananthapuram,,8.49108,76.94424,bus_stop
 OSM-11843723683,Ayurveda College,ആയുർവേദ കോളേജ്,Thiruvananthapuram,,8.49108,76.94599,bus_stop
 OSM-11847030817,unknown,,Thiruvananthapuram,,8.49466,76.94022,bus_stop
-OSM-11847230365,Vazhuthacaud,,Thiruvananthapuram,,8.49837,76.95734,bus_stop
 OSM-11847230366,Jagathy Govt. High School,,Thiruvananthapuram,,8.50067,76.96816,bus_stop
 OSM-11847230367,Edappazhanji Junction,,Thiruvananthapuram,,8.50454,76.9692,bus_stop
 OSM-11847230669,Alakapuri Convention Center,,Thiruvananthapuram,,8.50763,76.97045,bus_stop
 OSM-11847230671,Unknown,,Thiruvananthapuram,,8.50825,76.97114,bus_stop
 OSM-11847230673,Maruthankuzhi,,Thiruvananthapuram,,8.51405,76.97722,bus_stop
-OSM-11847230674,Sasthamangalam,,Thiruvananthapuram,,8.51311,76.97203,bus_stop
 OSM-11847230675,Pattoor,,Thiruvananthapuram,,8.4971,76.93807,bus_stop
 OSM-11914316969,St. Xavier's College,,Thiruvananthapuram,,8.56007,76.84735,bus_stop
 OSM-11945282001,Azhangal Junction,,Thiruvananthapuram,,8.46719,76.97236,bus_stop
 OSM-12003347979,Aristo,,Thiruvananthapuram,,8.48903,76.95375,bus_stop
-OSM-12003932541,Jagathy,,Thiruvananthapuram,,8.49452,76.96447,bus_stop
 OSM-12013327213,Killipalam,,Thiruvananthapuram,,8.4812,76.95714,bus_stop
 OSM-12013327214,Kailas Junction,,Thiruvananthapuram,,8.48107,76.96168,bus_stop
 OSM-12013327217,Kunchalummoodu,,Thiruvananthapuram,,8.48475,76.97135,bus_stop
-OSM-12013327219,Chengalloor,,Thiruvananthapuram,,8.4955,76.97813,bus_stop
 OSM-12013327221,Vijaya Mohini Mills,,Thiruvananthapuram,,8.49779,76.98549,bus_stop
 OSM-12013327223,Thirumala,,Thiruvananthapuram,,8.50409,76.9936,bus_stop
 OSM-12013327224,Arayalloor,,Thiruvananthapuram,,8.50659,76.9958,bus_stop
@@ -1329,7 +1255,6 @@ OSM-12013327230,Elippode,,Thiruvananthapuram,,8.50973,76.99452,bus_stop
 OSM-12013327231,Elipodu Market,,Thiruvananthapuram,,8.5088,76.99087,bus_stop
 OSM-12013327232,Vettamukku,,Thiruvananthapuram,,8.50873,76.98748,bus_stop
 OSM-12013327233,PTP Nagar,,Thiruvananthapuram,,8.51022,76.98665,bus_stop
-OSM-12013327234,PTP Nagar,,Thiruvananthapuram,,8.51285,76.98774,bus_stop
 OSM-12013327235,unknown,,Thiruvananthapuram,,8.51382,76.97939,bus_stop
 OSM-12013327236,Sri RamaKrishna Hospital Junction,,Thiruvananthapuram,,8.51348,76.97344,bus_stop
 OSM-12013327238,Ananthapuri Auditorium,,Thiruvananthapuram,,8.49293,76.96336,bus_stop
@@ -1337,27 +1262,19 @@ OSM-12013327239,Kannettumukku,,Thiruvananthapuram,,8.49162,76.96149,bus_stop
 OSM-12013327243,Shanthi Kavadam Junction,,Thiruvananthapuram,,8.48925,76.96134,bus_stop
 OSM-12013327244,Chenthitta,,Thiruvananthapuram,,8.4842,76.95639,bus_stop
 OSM-12013327245,Valiyashala,,Thiruvananthapuram,,8.48433,76.96019,bus_stop
-OSM-12013409580,Sasthamangalam,,Thiruvananthapuram,,8.51224,76.97149,bus_stop
-OSM-12013409582,Jagathy,,Thiruvananthapuram,,8.49393,76.96373,bus_stop
-OSM-12013409584,Shathi Kavadam Junction,,Thiruvananthapuram,,8.48905,76.96148,bus_stop
 OSM-12013409585,Unknown,,Thiruvananthapuram,,8.48693,76.96106,bus_stop
 OSM-12013426260,Attakulangara,,Thiruvananthapuram,,8.47959,76.9495,bus_stop
-OSM-12013426263,Arayalloor,,Thiruvananthapuram,,8.50629,76.99473,bus_stop
 OSM-12013426268,Nirmithi Kendram,,Thiruvananthapuram,,8.51089,76.98798,bus_stop
 OSM-12013452771,Forest Office,,Thiruvananthapuram,,8.51343,76.9848,bus_stop
 OSM-12017533958,Unmarked,,Thiruvananthapuram,,8.48322,76.95942,bus_stop
-OSM-12017533960,Kannettumukku,,Thiruvananthapuram,,8.4908,76.96125,bus_stop
 OSM-12017533964,Padayani Road,,Thiruvananthapuram,,8.51369,76.98115,bus_stop
-OSM-12017533966,Forest Office,,Thiruvananthapuram,,8.51321,76.98552,bus_stop
 OSM-12017577369,Unknown,,Thiruvananthapuram,,8.48745,76.97227,bus_stop
 OSM-12020640776,Law College Junction,,Thiruvananthapuram,,8.50881,76.94501,bus_stop
 OSM-12020640777,Anadiyil Hospital,,Thiruvananthapuram,,8.51001,76.94246,bus_stop
 OSM-12020640778,Unknown,,Thiruvananthapuram,,8.51038,76.94141,bus_stop
 OSM-12020640779,Pottakkuzhy,,Thiruvananthapuram,,8.51399,76.93812,bus_stop
-OSM-12020640780,Pottakkuzhy,,Thiruvananthapuram,,8.51459,76.93732,bus_stop
 OSM-12020640781,Cosmo Hospital,,Thiruvananthapuram,,8.51537,76.93542,bus_stop
 OSM-12020640784,Govt Medical College HSS,,Thiruvananthapuram,,8.51695,76.92785,bus_stop
-OSM-12020640786,Kumarapuram,,Thiruvananthapuram,,8.51452,76.92753,bus_stop
 OSM-12020640789,Koyikkal Lane,,Thiruvananthapuram,,8.5087,76.92972,bus_stop
 OSM-12020640791,Kannammoola,,Thiruvananthapuram,,8.50328,76.9318,bus_stop
 OSM-12020640795,Kannammoola Bridge,,Thiruvananthapuram,,8.50107,76.93131,bus_stop
@@ -1368,12 +1285,10 @@ OSM-12020640801,Fort Hospital,,Thiruvananthapuram,,8.48495,76.94182,bus_stop
 OSM-12020640803,PadinjareNada,,Thiruvananthapuram,,8.48301,76.9418,bus_stop
 OSM-12020640805,Vazhappally,,Thiruvananthapuram,,8.48069,76.94199,bus_stop
 OSM-12020640807,KSRTC Transport Bhavan,,Thiruvananthapuram,,8.48063,76.94582,bus_stop
-OSM-12022740818,East Fort,,Thiruvananthapuram,,8.48276,76.94659,bus_stop
 OSM-12022740820,Mulavana,,Thiruvananthapuram,,8.50676,76.93896,bus_stop
 OSM-12022740821,Vadayakkadu,,Thiruvananthapuram,,8.50397,76.93865,bus_stop
 OSM-12022740822,Miranda,,Thiruvananthapuram,,8.50419,76.94172,bus_stop
 OSM-12029016054,GV Raja,,Thiruvananthapuram,,8.48853,76.91128,bus_stop
-OSM-12029016055,Aircargo Shankumukham,,Thiruvananthapuram,,8.47696,76.91372,bus_stop
 OSM-12031654111,Santhwana Junction,,Thiruvananthapuram,,8.53192,76.96012,bus_stop
 OSM-12031654113,Jala Viknjaana Bhavan,,Thiruvananthapuram,,8.53143,76.95831,bus_stop
 OSM-12031654115,Vayalikkada Junction,,Thiruvananthapuram,,8.533,76.9534,bus_stop
@@ -1384,12 +1299,9 @@ OSM-12031654121,M.G College,,Thiruvananthapuram,,8.53232,76.94035,bus_stop
 OSM-12031654122,FCI,,Thiruvananthapuram,,8.52913,76.93487,bus_stop
 OSM-12031654124,Pattom,,Thiruvananthapuram,,8.51831,76.9417,bus_stop
 OSM-12031654125,Nanthancode,,Thiruvananthapuram,,8.51352,76.95347,bus_stop
-OSM-12031654126,Nanthancode,,Thiruvananthapuram,,8.51536,76.95385,bus_stop
 OSM-12031654127,Devaswom Board Junction,,Thiruvananthapuram,,8.51762,76.95697,bus_stop
 OSM-12031654129,Kowdiar,,Thiruvananthapuram,,8.5217,76.96084,bus_stop
 OSM-12031654131,Peroorkada Depot,,Thiruvananthapuram,,8.53471,76.96753,bus_stop
-OSM-12031743723,Pottakkuzhy,,Thiruvananthapuram,,8.51498,76.93662,bus_stop
-OSM-12033836883,Vazhuthacaud,,Thiruvananthapuram,,8.50172,76.96034,bus_stop
 OSM-12033836884,Easwara Vilasam,,Thiruvananthapuram,,8.50212,76.96384,bus_stop
 OSM-12033836886,Unknown,,Thiruvananthapuram,,8.50441,76.9686,bus_stop
 OSM-12033836888,Paippinmoodu Park,,Thiruvananthapuram,,8.51727,76.97347,bus_stop
@@ -1398,7 +1310,6 @@ OSM-12033836891,Swathi Nagar,,Thiruvananthapuram,,8.52158,76.97163,bus_stop
 OSM-12033836893,SAP Camp,,Thiruvananthapuram,,8.52387,76.9707,bus_stop
 OSM-12033836895,Oolampara,,Thiruvananthapuram,,8.5267,76.96966,bus_stop
 OSM-12033836896,Unknown,,Thiruvananthapuram,,8.52838,76.96817,bus_stop
-OSM-12033836897,Unknown,,Thiruvananthapuram,,8.53054,76.96702,bus_stop
 OSM-12097118805,Nadayara Palli,നടയറ പള്ളി,Thiruvananthapuram,,8.75864,76.72293,bus_stop
 OSM-12157357997,Ayirooppara Bus Stop,,Thiruvananthapuram,,8.60527,76.9135,bus_stop
 OSM-12234624591,Paroorkuzhi,,Thiruvananthapuram,,8.43758,77.02269,bus_stop
@@ -1430,19 +1341,16 @@ OSM-13159202252,Mannaniya,,Thiruvananthapuram,,8.7497,76.73383,bus_stop
 OSM-13206215818,Marakkada mukk,,Thiruvananthapuram,,8.75809,76.70534,bus_stop
 OSM-13274385301,Muthiyankavu Bridge,,Thiruvananthapuram,,8.63293,77.04966,bus_stop
 OSM-13338170601,Panacode Bus AT499,,Thiruvananthapuram,,8.48852,76.95172,bus_stop
-OSM-13374511077,Valiyavila,,Thiruvananthapuram,,8.50587,76.99776,bus_stop
 OSM-13583998401,Megha Bus (Cochin and Munnar),,Thiruvananthapuram,,8.49111,76.95395,bus_stop
 OSM-13700848592,East Mukkola,കിഴക്കേമുക്കോല,Thiruvananthapuram,,8.56209,76.95647,bus_stop
 OSM-13705991154,Dooradarshan Kendram,ദൂരദർശൻ കേന്ദ്രം,Thiruvananthapuram,,8.55618,76.96092,bus_stop
 OSM-13705991156,Erappukuzhi,ഇരപ്പുകുഴി,Thiruvananthapuram,,8.5583,76.96055,bus_stop
 OSM-13751976799,Kudappanakunnu,,Thiruvananthapuram,,8.55042,76.96087,bus_stop
 OSM-13751976800,Concordia School,,Thiruvananthapuram,,8.54506,76.96008,bus_stop
-OSM-13754404039,Kudappanakunnu,,Thiruvananthapuram,,8.5491,76.96075,bus_stop
 OSM-13760870830,Poomalliyoorkonam,,Thiruvananthapuram,,8.54315,76.96093,bus_stop
 OSM-13760870832,Oonnampara,,Thiruvananthapuram,,8.54139,76.9621,bus_stop
 OSM-13763131246,Pirlakkode bus stop,,Thiruvananthapuram,,8.46387,77.11819,bus_stop
 OSM-14003915060,South Thumba,,Thiruvananthapuram,,8.52154,76.87784,bus_stop
-OSM-14023625590,Palayam,,Thiruvananthapuram,,8.50404,76.95059,bus_stop
 OSM-14039294104,SWIFT City Bus Tour,,Thiruvananthapuram,,8.48323,76.94846,bus_stop
 OSM-14252541238,valiyasala kavil,,Thiruvananthapuram,,8.4869,76.96112,bus_stop
 OSM-14266667461,Paliyodu,,Thiruvananthapuram,,8.4287,77.15019,bus_stop
@@ -1493,12 +1401,10 @@ OSM-2569491691,Block Maram Junction,,Kollam,,8.81333,76.72197,bus_stop
 OSM-2603200470,Polayathodu,പോളയത്തോട്,Kollam,,8.87829,76.60926,bus_stop
 OSM-2615880374,Madannada,മടന്നട,Kollam,,8.87604,76.61577,bus_stop
 OSM-2622200561,Chinnakkada,ചിന്നക്കട,Kollam,,8.88788,76.59047,bus_stop
-OSM-2681867355,Chinnakkada,ചിന്നക്കട,Kollam,,8.88492,76.59095,bus_stop
 OSM-2681876758,Astamudi,അഷ്ടമുടി,Kollam,,8.87013,76.64296,bus_stop
 OSM-2681876764,Medical College,,Kollam,,8.87472,76.6403,bus_stop
 OSM-2681879121,Eravipuram,,Kollam,,8.85786,76.61743,bus_stop
 OSM-2684955518,Sasthri Junction,ശാസ്ത്രി ജംഗ്ഷൻ,Kollam,,9.02642,76.85195,bus_stop
-OSM-2684978326,Chinnakkada,ചിന്നക്കട,Kollam,,8.88697,76.59162,bus_stop
 OSM-2723417494,Chinnakkada,ചിന്നക്കട,Kollam,,8.89021,76.58691,bus_stop
 OSM-3446668842,Murighikka mukk,,Kollam,,8.91279,76.54748,bus_stop
 OSM-3446668887,Vasupillai Junction,,Kollam,,8.91418,76.54684,bus_stop
@@ -1513,7 +1419,6 @@ OSM-3523087728,Plamoodu,,Kollam,,8.99649,76.75408,bus_stop
 OSM-3523087729,Thamarassery,,Kollam,,8.99684,76.75656,bus_stop
 OSM-3523087730,Railway Station,,Kollam,,8.99906,76.7663,bus_stop
 OSM-3526233529,Ayoor,ആയൂര്‍,Kollam,,8.89853,76.85969,bus_stop
-OSM-3587828829,Pathanapuram,,Kollam,,9.09073,76.85649,bus_stop
 OSM-3663335714,Kunnikode Pulimukku,,Kollam,,9.02177,76.84633,bus_stop
 OSM-3906885183,Pallimukku from Kollam,പള്ളിമുക്ക്,Kollam,,8.8763,76.62366,bus_stop
 OSM-3906960411,Irattakkadavu,ഇരട്ടക്കടവ്,Kollam,,8.90544,76.56766,bus_stop
@@ -1568,7 +1473,6 @@ OSM-4449333294,Chandras Jn.,,Kollam,,9.00015,76.57636,bus_stop
 OSM-4449333295,Aiyyankoickal Jn.,,Kollam,,8.99197,76.57473,bus_stop
 OSM-4449346993,Padappanal,പടപ്പനാൽ,Kollam,,9.00717,76.58471,bus_stop
 OSM-4449346994,Pottakkannan Jn.,,Kollam,,9.03384,76.61232,bus_stop
-OSM-4449971696,Kannetti Karunagappally,,Kollam,,9.03989,76.53995,bus_stop
 OSM-4449974192,Sankaramangalam Chavara,,Kollam,,8.99546,76.53284,bus_stop
 OSM-4449999089,Kuttivattom Chavara,,Kollam,,9.0307,76.5431,bus_stop
 OSM-4449999289,Kallummoodu Junction,,Kollam,,8.98807,76.57929,bus_stop
@@ -1597,7 +1501,6 @@ OSM-5991294794,Killoor,,Kollam,,8.99211,76.74406,bus_stop
 OSM-5991296686,Cheerankavu,ചീരങ്കാവ്,Kollam,,8.97947,76.70752,bus_stop
 OSM-5994111691,Bus Stop - Pallimukku,,Kollam,,9.00761,76.8093,bus_stop
 OSM-5994111786,Kadankuzhi mukk,കാടൻകുഴി മുക്ക്,Kollam,,9.01175,76.81059,bus_stop
-OSM-5994111888,"Pallimukk, Kizhakketeruv",,Kollam,,9.00836,76.8098,bus_stop
 OSM-6098905333,Puthenchantha Jn,പുത്തന്‍ചന്ത ജം,Kollam,,9.00135,76.55005,bus_stop
 OSM-6801327943,Pallimukk Bus Stop,,Kollam,,8.87597,76.62524,bus_stop
 OSM-6834003709,Kizhakketeruv,,Kollam,,9.00409,76.80051,bus_stop
@@ -1758,7 +1661,6 @@ OSM-8567498621,ICS,,Kollam,,9.04127,76.60478,bus_stop
 OSM-8568430678,Sasthamcotta,,Kollam,,9.04364,76.62464,bus_stop
 OSM-8568430682,PRIVATE BUS STOP,,Kollam,,9.04409,76.62339,bus_stop
 OSM-8568746953,Mukkodu bus stop,,Kollam,,8.98664,76.6997,bus_stop
-OSM-8570801702,Radio junction Bus Stop,,Kollam,,8.98659,76.70533,bus_stop
 OSM-8571323278,Mylom,,Kollam,,9.02848,76.78393,bus_stop
 OSM-8581214442,Esi Junction Bus Stop,,Kollam,,8.89355,76.67142,bus_stop
 OSM-8589438713,Moideen Mukku,,Kollam,,8.91984,76.67604,bus_stop
@@ -1772,7 +1674,6 @@ OSM-8688493442,Madannada Junction,,Kollam,,8.87002,76.86209,bus_stop
 OSM-8691322538,Cherumoodu,,Kollam,,8.94902,76.64748,bus_stop
 OSM-8694754154,Kuzhiyam,,Kollam,,8.94702,76.63976,bus_stop
 OSM-8706611007,Randalummoodu Bus Stop,,Kollam,,9.03978,76.825,bus_stop
-OSM-8726174666,Chinnakada,,Kollam,,8.88756,76.58956,bus_stop
 OSM-8728599927,umayanalloor bus stop,,Kollam,,8.86504,76.6538,bus_stop
 OSM-8728733520,Patharam Stop,,Kollam,,9.07508,76.60615,bus_stop
 OSM-8733877144,Patharam - Karunagapaly Bustop,,Kollam,,9.07513,76.60606,bus_stop
@@ -1796,13 +1697,10 @@ OSM-8778722317,Porukkara,,Kollam,,9.01688,76.53724,bus_stop
 OSM-8780636937,Panayannarkavu,,Kollam,,9.0307,76.55051,bus_stop
 OSM-8785134855,Edappalykottaah,,Kollam,,9.01134,76.53674,bus_stop
 OSM-8785145728,Sankaramangalam,,Kollam,,8.99393,76.53288,bus_stop
-OSM-8785155651,Edappallykottah,,Kollam,,9.0121,76.53686,bus_stop
-OSM-8839041226,Bharanikkavu,,Kollam,,9.05965,76.63854,bus_stop
 OSM-8841995489,Thettikuzhi Bus stop,,Kollam,,9.06918,76.63941,bus_stop
 OSM-8842005768,Ayathil,,Kollam,,8.89295,76.62942,bus_stop
 OSM-8847736086,Juntion,,Kollam,,8.80071,76.68169,bus_stop
 OSM-8856361235,Poothakulam bus stop,,Kollam,,8.80525,76.70084,bus_stop
-OSM-8863107506,Mamoodu,,Kollam,,8.93321,76.64893,bus_stop
 OSM-8863376165,Ammannada Bus Stop,,Kollam,,8.88767,76.61164,bus_stop
 OSM-8863632352,Kunnath Junction,,Kollam,,8.9473,76.64367,bus_stop
 OSM-8867322724,Puthansanketham Jn.,,Kollam,,8.98943,76.56973,bus_stop
@@ -1815,10 +1713,8 @@ OSM-8871288919,Ammarathumukku Paripally,,Kollam,,8.81617,76.70653,bus_stop
 OSM-8880694178,High school Bustop,,Kollam,,8.89309,76.57767,bus_stop
 OSM-8895402828,Kutchery Junction,,Kollam,,8.89007,76.58395,bus_stop
 OSM-8895420149,Olayil Junction,,Kollam,,8.89586,76.5781,bus_stop
-OSM-9041208123,Randalumood bus stop,,Kollam,,9.0402,76.82546,bus_stop
 OSM-9084088526,KC Junction Bus Stop,,Kollam,,8.98925,76.53393,bus_stop
 OSM-9122460351,Vavvakkavu,,Kollam,,9.10047,76.52227,bus_stop
-OSM-9122468182,Vavvakavu,,Kollam,,9.10057,76.52205,bus_stop
 OSM-9134086049,Thanni Junction,താന്നിമുക്ക്,Kollam,,8.83975,76.63601,bus_stop
 OSM-9134086050,Karikuzhi bus stop,,Kollam,,8.84367,76.63516,bus_stop
 OSM-10880952942,mevaram bus stop,,Kollam,,8.8676,76.6468,bus_stop
@@ -1851,8 +1747,6 @@ OSM-12471429462,Karunagapally,കരുനാഗപ്പള്ളി,Kollam,,9.
 OSM-12471429470,Mynagappally,മൈനാഗപ്പള്ളി,Kollam,,9.04265,76.58298,bus_stop
 OSM-12471442049,Alummodu Junction,,Kollam,,9.05758,76.54293,bus_stop
 OSM-12486227181,Asramam,ആശ്രാമം,Kollam,,8.89347,76.59125,bus_stop
-OSM-12495337935,Ayoor,,Kollam,,8.89806,76.86084,bus_stop
-OSM-12495337936,Ayoor,,Kollam,,8.89696,76.86104,bus_stop
 OSM-12495337950,Anchal Municipal Bus Station,,Kollam,,8.9291,76.90798,bus_stop
 OSM-12495352855,Punalur KSRTC Bus Station,,Kollam,,9.01696,76.92712,bus_stop
 OSM-12495381828,Punalur Chemmanthoor Private Bus Station,,Kollam,,9.01868,76.91769,bus_stop
@@ -1930,7 +1824,6 @@ OSM-3811026548,Athikkayam,അത്തിക്കയം,Pathanamthitta,,9.38752
 OSM-3812199111,Punchirimukku Bus Stop,,Pathanamthitta,,9.42508,76.85609,bus_stop
 OSM-3812342517,Paruva-Kattikkal Bus Stop,,Pathanamthitta,,9.40784,76.86665,bus_stop
 OSM-3951275215,Muthoor,മുത്തൂര്‍,Pathanamthitta,,9.39805,76.5662,bus_stop
-OSM-4245442840,Muthoor,മുത്തൂര്‍,Pathanamthitta,,9.39726,76.56626,bus_stop
 OSM-4333521689,Karuvattapally,,Pathanamthitta,,9.16138,76.72366,bus_stop
 OSM-4333521789,Holy Cross,,Pathanamthitta,,9.16072,76.72431,bus_stop
 OSM-4403872095,Mylapra,,Pathanamthitta,,9.28629,76.79729,bus_stop
@@ -1938,7 +1831,6 @@ OSM-4449269299,Kadambanad Jn.,,Pathanamthitta,,9.09222,76.68632,bus_stop
 OSM-4494088384,V Kottayam bus stop,,Pathanamthitta,,9.20813,76.81881,bus_stop
 OSM-4502197756,Kurikilodilpadi,,Pathanamthitta,,9.43558,76.81424,bus_stop
 OSM-4502197776,Pottanaruvi,,Pathanamthitta,,9.43825,76.81459,bus_stop
-OSM-4829735633,Pandalam,,Pathanamthitta,,9.22447,76.677,bus_stop
 OSM-5184086620,Thukalasserry,,Pathanamthitta,,9.3701,76.57961,bus_stop
 OSM-5243800119,Thumpamon,തുമ്പമണ്‍,Pathanamthitta,,9.22124,76.71357,bus_stop
 OSM-5863273933,Pulimoottil Bus Stop,,Pathanamthitta,,9.43034,76.59602,bus_stop
@@ -1967,7 +1859,6 @@ OSM-7448097980,Vennikulam Bus Stop,,Pathanamthitta,,9.40287,76.6679,bus_stop
 OSM-7449989742,Vayanashala,,Pathanamthitta,,9.29401,76.69454,bus_stop
 OSM-7449989743,Komkulangi Mukku,,Pathanamthitta,,9.29362,76.69623,bus_stop
 OSM-7450089586,KIDANGANNUR JN.,,Pathanamthitta,,9.2966,76.68765,bus_stop
-OSM-7450089587,Kidangannur Jn,,Pathanamthitta,,9.29663,76.68787,bus_stop
 OSM-7452573274,Shanthipuram,,Pathanamthitta,,9.40854,76.68903,bus_stop
 OSM-7452651455,Muthupala Bus Stop,,Pathanamthitta,,9.4102,76.68167,bus_stop
 OSM-7452667599,muthupala Bus stop2,,Pathanamthitta,,9.40734,76.68055,bus_stop
@@ -1984,20 +1875,17 @@ OSM-7472914414,Prakkanam Bus Stop,,Pathanamthitta,,9.2714,76.73598,bus_stop
 OSM-7473012275,Kavumbhagom,കാവുംഭാഗം,Pathanamthitta,,9.37708,76.55718,bus_stop
 OSM-7473282390,BSNL JUNCTION,,Pathanamthitta,,9.38158,76.57426,bus_stop
 OSM-7473711055,Pariyaram,പരിയാരം,Pathanamthitta,,9.3054,76.72963,bus_stop
-OSM-7473711443,Elanthoor,,Pathanamthitta,,9.29986,76.7297,bus_stop
 OSM-7473714547,Jolly Junction,,Pathanamthitta,,9.22659,76.82136,bus_stop
 OSM-7473871201,Karamveli Bus Stop,,Pathanamthitta,,9.31276,76.72439,bus_stop
 OSM-7473871202,Thundazham Bus Stop,,Pathanamthitta,,9.31596,76.72101,bus_stop
 OSM-7473871203,Thekkemala,,Pathanamthitta,,9.3267,76.70776,bus_stop
 OSM-7473873493,Lakkoor junction,,Pathanamthitta,,9.22714,76.81721,bus_stop
-OSM-7473946242,Thekkemala,,Pathanamthitta,,9.32635,76.70866,bus_stop
 OSM-7474994363,Poomkavu Junction,,Pathanamthitta,,9.24157,76.80292,bus_stop
 OSM-7475006321,Podiyadi,,Pathanamthitta,,9.36649,76.5453,bus_stop
 OSM-7475554784,Omalloor Bus Stop,,Pathanamthitta,,9.25087,76.75865,bus_stop
 OSM-7476231351,China Junction,,Pathanamthitta,,9.22229,76.85093,bus_stop
 OSM-7478035594,Ambadi Junction,,Pathanamthitta,,9.16394,76.69695,bus_stop
 OSM-7479995486,Parekkadavu,,Pathanamthitta,,9.42946,76.81518,bus_stop
-OSM-7480293312,Chellakkadu,,Pathanamthitta,,9.4146,76.79562,bus_stop
 OSM-7480293319,Rubber Board,,Pathanamthitta,,9.42433,76.80215,bus_stop
 OSM-7480293396,Kannankara,,Pathanamthitta,,9.43104,76.80616,bus_stop
 OSM-7480293429,Podippara,,Pathanamthitta,,9.42808,76.80415,bus_stop
@@ -2014,7 +1902,6 @@ OSM-7485957207,kurishinmoodu,,Pathanamthitta,,9.13076,76.71119,bus_stop
 OSM-7485957208,seminary padi,,Pathanamthitta,,9.13211,76.71403,bus_stop
 OSM-7485957209,Manakala junction,,Pathanamthitta,,9.13408,76.72001,bus_stop
 OSM-7485957213,Vellakulangara,വെള്ളക്കുളങ്ങര,Pathanamthitta,,9.13672,76.72878,bus_stop
-OSM-7485957323,Enathu,,Pathanamthitta,,9.08916,76.75427,bus_stop
 OSM-7488325121,Revenue Tower,,Pathanamthitta,,9.15797,76.73085,bus_stop
 OSM-7488349881,BUS BAY,,Pathanamthitta,,9.23169,76.75074,bus_stop
 OSM-7488349883,Kaipattoor,കൈപ്പട്ടൂർ,Pathanamthitta,,9.23119,76.75008,bus_stop
@@ -2065,13 +1952,11 @@ OSM-8387627995,Pezhumoodu Bus Stop,,Pathanamthitta,,9.24009,76.74865,bus_stop
 OSM-8396732029,Valiyaplachal Bus Stop Padi,വലിയപ്ലാച്ചല്‍ ബസ് സ്റ്റോപ്പ്പടി,Pathanamthitta,,9.35302,76.78926,bus_stop
 OSM-8551983696,"Shutter Junction, Puthenpeedika",,Pathanamthitta,,9.25402,76.76652,bus_stop
 OSM-8559091802,KSRTC BUS STOP,,Pathanamthitta,,9.26997,76.70089,bus_stop
-OSM-8559118066,KSRTC BUS STOP,,Pathanamthitta,,9.26897,76.70195,bus_stop
 OSM-8559298788,Mukkada Juntion,മുക്കട ജംഗ്ഷൻ,Pathanamthitta,,9.26775,76.71218,bus_stop
 OSM-8566459660,thengamam junction,,Pathanamthitta,,9.12181,76.65669,bus_stop
 OSM-8568388325,KSRTC BUS STOP,,Pathanamthitta,,9.27333,76.69799,bus_stop
 OSM-8568424261,KSRTC BUS STOP,,Pathanamthitta,,9.26795,76.70907,bus_stop
 OSM-8568428761,KSRTC BUS STOP,,Pathanamthitta,,9.26429,76.71127,bus_stop
-OSM-8568435960,KSRTC BUS STOP,,Pathanamthitta,,9.26253,76.71376,bus_stop
 OSM-8568515136,KSRTC BUS STOP,,Pathanamthitta,,9.28294,76.69825,bus_stop
 OSM-8829462459,Chittoor JN Bus Stop,,Pathanamthitta,,9.24099,76.84102,bus_stop
 OSM-8829654234,Chakkalavattom Bus Stop,,Pathanamthitta,,9.23069,76.65265,bus_stop
@@ -2092,7 +1977,6 @@ OSM-8842651756,Karamveli,,Pathanamthitta,,9.31264,76.72431,bus_stop
 OSM-8845963548,polytechnic bus stop,,Pathanamthitta,,9.19741,76.71565,bus_stop
 OSM-8850359403,Cheenkapara,,Pathanamthitta,,9.41571,76.64581,bus_stop
 OSM-8853813379,Cherukolpuzha,,Pathanamthitta,,9.35276,76.72393,bus_stop
-OSM-8855028272,"Shutter Junction, Puthenpeedika",,Pathanamthitta,,9.25412,76.76758,bus_stop
 OSM-8855050284,Puthenpedika,,Pathanamthitta,,9.25477,76.76245,bus_stop
 OSM-8855099478,Santhosh Junction,,Pathanamthitta,,9.25726,76.77391,bus_stop
 OSM-8855169231,Omalloor Kurushmoodu,,Pathanamthitta,,9.24517,76.7566,bus_stop
@@ -2112,7 +1996,6 @@ OSM-8867379772,High school Junction,,Pathanamthitta,,9.12843,76.81643,bus_stop
 OSM-8867531365,Chakittadthumuk Bus Stop,,Pathanamthitta,,9.22047,76.70728,bus_stop
 OSM-8867533114,Pareppady Bus Stop,,Pathanamthitta,,9.22053,76.70989,bus_stop
 OSM-8867560819,Pallakuzhy Bus Stop,,Pathanamthitta,,9.22298,76.72603,bus_stop
-OSM-8868137508,Pazhakulam,പഴകുളം,Pathanamthitta,,9.16526,76.68488,bus_stop
 OSM-8869449363,School,,Pathanamthitta,,9.21551,76.7622,bus_stop
 OSM-8869469050,Puthusserybhagam Bus Stop,,Pathanamthitta,,9.10766,76.74746,bus_stop
 OSM-8869649603,Desakkallumoodu Bus Stop,,Pathanamthitta,,9.09592,76.7435,bus_stop
@@ -2124,7 +2007,6 @@ OSM-8882586589,Omalloor Market Junction,,Pathanamthitta,,9.24025,76.75531,bus_st
 OSM-8889682156,Thiruvalla Market Junction Bus Stop,,Pathanamthitta,,9.37822,76.56539,bus_stop
 OSM-8894923804,T M M BUS STOP,,Pathanamthitta,,9.39254,76.57795,bus_stop
 OSM-8894923805,DEEP JUNCTION BUS STOP,,Pathanamthitta,,9.38937,76.576,bus_stop
-OSM-8894923806,Muthoor,മുത്തൂർ,Pathanamthitta,,9.39719,76.5672,bus_stop
 OSM-8898496044,Persian Mukku Bus Stop,,Pathanamthitta,,9.2598,76.87002,bus_stop
 OSM-9342617017,Vilanilam bus stop,,Pathanamthitta,,9.16575,76.72824,bus_stop
 OSM-9363643219,Thiruvalla KSRTC Terminal,,Pathanamthitta,,9.38648,76.57461,bus_stop
@@ -2166,11 +2048,9 @@ OSM-12426194580,Thiruvalla Private bus stand,,Pathanamthitta,,9.38583,76.57814,b
 OSM-12430727229,Padimon,പാടിമൺ,Pathanamthitta,,9.44111,76.68546,bus_stop
 OSM-12430727244,Kottankudy,കൊറ്റൻകുടി,Pathanamthitta,,9.43094,76.69465,bus_stop
 OSM-12431009070,Nellad,,Pathanamthitta,,9.38163,76.63304,bus_stop
-OSM-12431009077,Nellad,,Pathanamthitta,,9.38156,76.6338,bus_stop
 OSM-12431009084,Eraviperoor Junction,,Pathanamthitta,,9.38316,76.64081,bus_stop
 OSM-12431009093,Kumbanad,,Pathanamthitta,,9.36827,76.65713,bus_stop
 OSM-12431112414,Elanthoor,,Pathanamthitta,,9.29827,76.73002,bus_stop
-OSM-12431218884,Idinjillam,,Pathanamthitta,,9.4165,76.55003,bus_stop
 OSM-12431218898,Perumthuruthy,,Pathanamthitta,,9.40804,76.55854,bus_stop
 OSM-12431376309,Chettimukku,ചെട്ടിമുക്ക്,Pathanamthitta,,9.34091,76.69252,bus_stop
 OSM-12431376324,Churulicode,ചുരുളികോട്,Pathanamthitta,,9.27362,76.76503,bus_stop
@@ -2206,7 +2086,6 @@ OSM-679055132,Nechipuzhoor,നെച്ചിപുഴൂർ,Kottayam,,9.7525,76
 OSM-679641365,Illickal Thazhe,ഇല്ലിക്കല്‍താഴെ ബസ് സ്ടോപ്,Kottayam,,9.73272,76.63076,bus_stop
 OSM-679642711,andoor,ആണ്ടൂർ,Kottayam,,9.73771,76.62162,bus_stop
 OSM-705132921,Illimoodu Bus Stop,,Kottayam,,9.58228,76.78513,bus_stop
-OSM-705522297,Marangattupilly Bus Stop,മരങ്ങാട്ടുപള്ളി ബസ് സ്ടോപ്,Kottayam,,9.74273,76.61108,bus_stop
 OSM-716880116,Kozhikombu,കോഴിക്കൊമ്പ്,Kottayam,,9.73331,76.6261,bus_stop
 OSM-725357881,Thamarakulam,താമരക്കുളം,Kottayam,,9.72005,76.65143,bus_stop
 OSM-737863508,Kuravilangad Ksrtc Busstop,,Kottayam,,9.75302,76.56153,bus_stop
@@ -2486,7 +2365,6 @@ OSM-7482024408,Panackapalam Bus Stop,,Kottayam,,9.70001,76.75868,bus_stop
 OSM-7484948206,Puthenveetil padi,,Kottayam,,9.60325,76.69925,bus_stop
 OSM-7485044177,chumaduthangi,,Kottayam,,9.69335,76.55995,bus_stop
 OSM-7485051574,retnagiri church bus stop,,Kottayam,,9.69708,76.55865,bus_stop
-OSM-7485185706,Panckapalam Bus stop,,Kottayam,,9.69972,76.75893,bus_stop
 OSM-7488138652,Moozhoor,,Kottayam,,9.61863,76.66902,bus_stop
 OSM-7488163592,Moozhoor Church,,Kottayam,,9.62029,76.66374,bus_stop
 OSM-7488368777,Elakkodinji,ഇലക്കോടിഞ്ഞി,Kottayam,,9.55125,76.64277,bus_stop
@@ -2500,7 +2378,6 @@ OSM-7488667054,Pravinkkodu,,Kottayam,,9.60194,76.72002,bus_stop
 OSM-7488802181,Onnam Mile,,Kottayam,,9.54799,76.81693,bus_stop
 OSM-7488848092,Kulappuram,,Kottayam,,9.53913,76.81944,bus_stop
 OSM-7489024550,Manangalloor,,Kottayam,,9.51041,76.83072,bus_stop
-OSM-7489043981,"Kurchi, Out Post",,Kottayam,,9.49904,76.52506,bus_stop
 OSM-7489130739,Karunattuvala,കരുണാട്ടുവാല,Kottayam,,9.50269,76.50821,bus_stop
 OSM-7489669069,Pandan Bazaar,,Kottayam,,9.58289,76.43603,bus_stop
 OSM-7490146780,Bharananganam,ഭരണങ്ങാനം,Kottayam,,9.70177,76.72486,bus_stop
@@ -2535,7 +2412,6 @@ OSM-7508562973,Elampally,ഇളംപള്ളി,Kottayam,,9.5846,76.50118,bus_
 OSM-7508562997,Manikunnam,മണിക്കുന്നം,Kottayam,,9.58523,76.49859,bus_stop
 OSM-7508563055,Veloor SNDP Junction,വേളൂർ എസ്.എൻ.ഡി.പി. ജംഗ്ഷൻ,Kottayam,,9.58604,76.49647,bus_stop
 OSM-7508563132,Parappadam,പാറപ്പാടം,Kottayam,,9.58709,76.49511,bus_stop
-OSM-7508563325,Illikkal,,Kottayam,,9.58825,76.48979,bus_stop
 OSM-7508632558,Paruthumpara,,Kottayam,,9.52961,76.54075,bus_stop
 OSM-7509903456,Chalukunnu,,Kottayam,,9.59511,76.517,bus_stop
 OSM-7509908800,Logos bus stop,ലോഗോസ് ബസ് സ്റ്റോപ്,Kottayam,,9.59166,76.53159,bus_stop
@@ -2544,7 +2420,6 @@ OSM-7514194914,Cement kavala,,Kottayam,,9.56248,76.51585,bus_stop
 OSM-7514194939,Mariyappally Junction,,Kottayam,,9.55242,76.513,bus_stop
 OSM-7516356785,Kurichy School,,Kottayam,,9.50215,76.51212,bus_stop
 OSM-7516356787,Puthenpally,,Kottayam,,9.50184,76.51401,bus_stop
-OSM-7516356788,Kurichy School,,Kottayam,,9.50001,76.51446,bus_stop
 OSM-7516356789,Moscow,,Kottayam,,9.49944,76.51595,bus_stop
 OSM-7516356804,Anamukku,,Kottayam,,9.49961,76.51806,bus_stop
 OSM-7516356806,Outpost,,Kottayam,,9.49989,76.52502,bus_stop
@@ -2567,12 +2442,8 @@ OSM-8286625796,Sankranthi,,Kottayam,,9.62458,76.53874,bus_stop
 OSM-8286625798,Kumaranaloor,,Kottayam,,9.6171,76.53265,bus_stop
 OSM-8286625801,Manorama Junction,,Kottayam,,9.58906,76.52796,bus_stop
 OSM-8293189415,Choottuveli,,Kottayam,,9.60397,76.53221,bus_stop
-OSM-8293201317,Madam,,Kottayam,,9.6083,76.53239,bus_stop
 OSM-8293201318,Chavittuvari,,Kottayam,,9.61109,76.53355,bus_stop
-OSM-8293201319,Kumaranalloor,,Kottayam,,9.61736,76.53283,bus_stop
 OSM-8293201320,Neelimangalam,,Kottayam,,9.62208,76.53638,bus_stop
-OSM-8293201322,sankranthi,,Kottayam,,9.62624,76.53994,bus_stop
-OSM-8305124781,Ettumanoor Private Bus Stand,,Kottayam,,9.66918,76.5568,bus_stop
 OSM-8318662148,"Powerhouse junction, pakkil",,Kottayam,,9.54107,76.51686,bus_stop
 OSM-8323674240,Alummood Bus Stop,,Kottayam,,9.5095,76.79427,bus_stop
 OSM-8326608569,3rd mile bus stop,,Kottayam,,9.61253,76.77516,bus_stop
@@ -2614,13 +2485,10 @@ OSM-8424219958,Bankpady,,Kottayam,,9.50819,76.58918,bus_stop
 OSM-8424222472,KANDRAMATTOM BUS STOP,,Kottayam,,9.51225,76.59303,bus_stop
 OSM-8424503275,KAATTIPPADY BUS STOP,,Kottayam,,9.56619,76.58469,bus_stop
 OSM-8424537491,PUTHUPPALLY KOTTAYAM STOP,,Kottayam,,9.56004,76.57222,bus_stop
-OSM-8434544306,poovathumoodu bus stop,,Kottayam,,9.63213,76.56479,bus_stop
 OSM-8434544307,pulimood bus stop,,Kottayam,,9.63596,76.56591,bus_stop
-OSM-8440723969,pulimood jn bustop,,Kottayam,,9.63631,76.56585,bus_stop
 OSM-8440829868,mammodu pallyppady bus stop,,Kottayam,,9.47879,76.6113,bus_stop
 OSM-8440892797,paduva bus stop,,Kottayam,,9.66056,76.6286,bus_stop
 OSM-8442018215,oravical,,Kottayam,,9.61054,76.60336,bus_stop
-OSM-8442078443,amayanoor bus stop,,Kottayam,,9.62245,76.60425,bus_stop
 OSM-8442701012,Manarcadu,മണർകാട്,Kottayam,,9.58808,76.58208,bus_stop
 OSM-8442746117,kaniamkunnu bus stop,,Kottayam,,9.59969,76.58108,bus_stop
 OSM-8442746129,annadivayal bus stop,,Kottayam,,9.58878,76.6005,bus_stop
@@ -2655,7 +2523,6 @@ OSM-8865340746,Mankombu Temple Junction,മങ്കൊമ്പ് ക്ഷേ
 OSM-8865340754,Upper Mankombu Bus Stop,,Kottayam,,9.74735,76.80363,bus_stop
 OSM-8867740982,Pallom Powerhouse Junction,,Kottayam,,9.54428,76.51417,bus_stop
 OSM-8867740995,Nattakom Panchayath Junction,,Kottayam,,9.54712,76.51399,bus_stop
-OSM-8867961555,Mariyappally Junction,,Kottayam,,9.55116,76.5129,bus_stop
 OSM-8867961607,Mavilangu Temple Junction,,Kottayam,,9.52805,76.51922,bus_stop
 OSM-8867963881,Pakkil Temple Bus Stop,,Kottayam,,9.53892,76.51723,bus_stop
 OSM-8868093140,Pallipadi,,Kottayam,,9.537,76.79359,bus_stop
@@ -2665,7 +2532,6 @@ OSM-8868329243,12 Mile Bus Stop,,Kottayam,,9.69793,76.68523,bus_stop
 OSM-8871997046,Kothanalloor Junction,,Kottayam,,9.7201,76.5237,bus_stop
 OSM-8879002896,Narimattom Bus Stop,,Kottayam,,9.74758,76.79885,bus_stop
 OSM-8882033700,Melukavumattom bus stop,,Kottayam,,9.78295,76.76305,bus_stop
-OSM-8882041903,Melukavumattom bus stop,,Kottayam,,9.78221,76.76348,bus_stop
 OSM-8882234301,maayapuri bus stop,,Kottayam,,9.7978,76.76654,bus_stop
 OSM-8882576834,Bakermattom bus stop,,Kottayam,,9.77037,76.76213,bus_stop
 OSM-8882609217,Puthukkulam Bus Stop,,Kottayam,,9.61414,76.63529,bus_stop
@@ -2683,7 +2549,6 @@ OSM-9282200050,Pathinaril Chira,പതിനാറാം ‍ചിറ,Kottayam,,
 OSM-9300482937,Kalayipadi,,Kottayam,,9.49573,76.5248,bus_stop
 OSM-9300482938,Mandiram Kavala,,Kottayam,,9.50631,76.52662,bus_stop
 OSM-9300482943,Chingavanam,,Kottayam,,9.52257,76.52515,bus_stop
-OSM-9300482944,Chingavanam,,Kottayam,,9.52364,76.52485,bus_stop
 OSM-9300482945,Ashanpady,ആശാൻപടി,Kottayam,,9.52619,76.52213,bus_stop
 OSM-9300482957,Borma Kavala,,Kottayam,,9.53586,76.51292,bus_stop
 OSM-9310182289,DB college,,Kottayam,,9.80171,76.45892,bus_stop
@@ -2706,9 +2571,7 @@ OSM-9396617589,Koodaloor Kavala,,Kottayam,,9.67646,76.59047,bus_stop
 OSM-9420466331,Mammodu-Mallapally,,Kottayam,,9.48068,76.60583,bus_stop
 OSM-9435488362,Pachilakkery Junction,പച്ചിലാക്കേരി ജംഗ്ഷൻ,Kottayam,,9.57657,76.50546,bus_stop
 OSM-9436375136,Chaithanya,,Kottayam,,9.64359,76.54563,bus_stop
-OSM-9436375137,Chaithanya,,Kottayam,,9.64252,76.54563,bus_stop
 OSM-9436375144,Thellakom,,Kottayam,,9.63864,76.54441,bus_stop
-OSM-9436375156,Adichira,,Kottayam,,9.63309,76.54332,bus_stop
 OSM-9524272947,Estatepadi,,Kottayam,,9.46765,76.56871,bus_stop
 OSM-9524273511,Perumpanachy,പെരുമ്പനച്ചി ബസ് സ്റ്റോപ്,Kottayam,,9.47793,76.58246,bus_stop
 OSM-9524687803,Edamaruku Hospital Junction,,Kottayam,,9.75672,76.76089,bus_stop
@@ -2820,7 +2683,6 @@ OSM-11830140206,Thrikkothamangalam,തൃക്കോതമംഗലം,Kottayam
 OSM-11830140209,Kochalummood,കൊച്ചാലുംമൂട്,Kottayam,,9.53845,76.56454,bus_stop
 OSM-11831917370,Neeloor,,Kottayam,,9.80012,76.72779,bus_stop
 OSM-11892495527,Chettikkunnu,ചെട്ടികുന്ന്,Kottayam,,9.55402,76.51757,bus_stop
-OSM-11893408226,Buchanan Juntion,ബുക്കാനൻ കവല,Kottayam,,9.53311,76.51641,bus_stop
 OSM-11893412371,Kakkoor,കാക്കൂർ,Kottayam,,9.55768,76.51704,bus_stop
 OSM-11896286489,Kattikkunnu Jumma Masjid,കാട്ടിക്കുന്ന് മുസ്ലീം പള്ളി,Kottayam,,9.82667,76.39202,bus_stop
 OSM-11896339224,Kochangadi,കൊച്ചങ്ങാടി,Kottayam,,9.80012,76.39838,bus_stop
@@ -2851,7 +2713,6 @@ OSM-12036246117,Vadavadoor,വടവാദൂർ,Kottayam,,9.59084,76.56443,bus_
 OSM-12148108945,Moothedathukavu Temple,,Kottayam,,9.7071,76.40017,bus_stop
 OSM-12301337770,Kanjirapally,,Kottayam,,9.55797,76.79165,bus_stop
 OSM-12301337771,Ponkunnam,,Kottayam,,9.5651,76.75583,bus_stop
-OSM-12344367049,Chungam,,Kottayam,,9.60022,76.51758,bus_stop
 OSM-12347256513,Kudayapady,കുടയാംപടി,Kottayam,,9.61334,76.50741,bus_stop
 OSM-12347265731,Medical Collage Stop,മെഡിക്കൽ കൊളാഷ് സ്റ്റോപ്പ്,Kottayam,,9.63362,76.52411,bus_stop
 OSM-12351203330,MG University,എംജി സർവകലാശാല,Kottayam,,9.66023,76.52947,bus_stop
@@ -2881,7 +2742,6 @@ OSM-12511941435,Charis Bhavan,കാരിസ്ഭവൻ,Kottayam,,9.67456,76.5
 OSM-12511941447,Onamthuruthu,ഓണംതുരുത്ത്,Kottayam,,9.67549,76.52343,bus_stop
 OSM-12511941460,Kaipuzha Junction,കൈപ്പുഴ കവല,Kottayam,,9.67528,76.51537,bus_stop
 OSM-12513654820,Vaik stand bus stop,,Kottayam,,9.75339,76.39208,bus_stop
-OSM-12513654822,Vaikom stand bus stop,,Kottayam,,9.75334,76.39213,bus_stop
 OSM-12513654833,Vitto Junction,,Kottayam,,9.73761,76.39611,bus_stop
 OSM-12513654843,Painunkal Junction,പൈനുങ്കൽ കവല,Kottayam,,9.7318,76.39619,bus_stop
 OSM-12513654846,Navally,നാവള്ളി,Kottayam,,9.72962,76.4012,bus_stop
@@ -3067,7 +2927,6 @@ OSM-8749062160,Nellimala,,Idukki,,9.58425,77.10338,bus_stop
 OSM-8749062162,Hospital,,Idukki,,9.58029,77.09848,bus_stop
 OSM-8749062191,Kakki Kavala Junction,കക്കി കവല,Idukki,,9.57824,77.09736,bus_stop
 OSM-8749062192,Vandiperiyar city,,Idukki,,9.57381,77.09249,bus_stop
-OSM-8749062193,Vandiperiyar city,,Idukki,,9.57304,77.0924,bus_stop
 OSM-8749064989,Holiday Home,,Idukki,,9.6071,77.16255,bus_stop
 OSM-8750243459,Kumali Bus stand,,Idukki,,9.60876,77.17,bus_stop
 OSM-8750243469,Walaradi,,Idukki,,9.58416,77.10644,bus_stop
@@ -3156,7 +3015,6 @@ OSM-11185598715,Mundakkallu,,Idukki,,9.89655,76.70621,bus_stop
 OSM-11187778477,Chunkom,,Idukki,,9.88998,76.70538,bus_stop
 OSM-11187778478,Kolani,,Idukki,,9.88599,76.6961,bus_stop
 OSM-11187778479,Panchavadi Paalam,,Idukki,,9.88237,76.69428,bus_stop
-OSM-11187778480,Parakkadavu,,Idukki,,9.87964,76.69003,bus_stop
 OSM-11187778481,Neelammari,,Idukki,,9.88261,76.68447,bus_stop
 OSM-11187778482,Nediyasala,,Idukki,,9.88458,76.67702,bus_stop
 OSM-11187778483,Vazhappilly,,Idukki,,9.88675,76.66895,bus_stop
@@ -3198,7 +3056,6 @@ OSM-12607164145,Indo Swiss,,Idukki,,10.11006,77.1343,bus_stop
 OSM-12607164146,Baoting,,Idukki,,10.10717,77.13121,bus_stop
 OSM-12607164147,Panchayath,,Idukki,,10.10545,77.1274,bus_stop
 OSM-12607164148,Mattupetty Dam,,Idukki,,10.1065,77.12263,bus_stop
-OSM-12607164149,Mattupetty Dam,,Idukki,,10.10502,77.11943,bus_stop
 OSM-12607164151,High Range School,,Idukki,,10.10047,77.11158,bus_stop
 OSM-12607164152,Koronthakad,,Idukki,,10.0921,77.08889,bus_stop
 OSM-12607164153,Mattupetty stand,,Idukki,,10.08711,77.06082,bus_stop
@@ -3228,7 +3085,6 @@ OSM-622536448,Vandipetta,വണ്ടിപ്പേട്ട,Ernakulam,,9.94188
 OSM-622536449,Valavu,വളവ്,Ernakulam,,9.93972,76.41334,bus_stop
 OSM-622536458,Vennikkulam,വെണ്ണിക്കുളം,Ernakulam,,9.94725,76.39536,bus_stop
 OSM-944902406,Labour Corner,ലേബർ കോർണർ,Ernakulam,,9.97787,76.33421,bus_stop
-OSM-976452403,Edappally Toll,ഇടപ്പള്ളി ടോൾ,Ernakulam,,10.02807,76.31109,bus_stop
 OSM-982135818,Vypin,വൈപ്പിൻ,Ernakulam,,9.97355,76.24414,bus_stop
 OSM-1049713235,Palli,പള്ളി,Ernakulam,,10.13952,76.19904,bus_stop
 OSM-1049713241,KMK Junction,കെഎംകെ ജംഗ്ഷൻ,Ernakulam,,10.14452,76.22645,bus_stop
@@ -3250,7 +3106,6 @@ OSM-2306040541,Ration Kada,,Ernakulam,,10.21315,76.39921,bus_stop
 OSM-2376855121,Karingachira,കരിങ്ങാച്ചിറ,Ernakulam,,9.95169,76.35833,bus_stop
 OSM-2376866788,Railway Station,റെയിൽവേ സ്റ്റേഷൻ,Ernakulam,,9.94688,76.35321,bus_stop
 OSM-2391343016,Koovapadam,കൂവപ്പാടം,Ernakulam,,9.95205,76.25372,bus_stop
-OSM-2391343017,Koovapadam,കൂവപ്പാടം,Ernakulam,,9.95198,76.25245,bus_stop
 OSM-2391343018,Paravana Mukk,പറവന മുക്ക്,Ernakulam,,9.95205,76.25573,bus_stop
 OSM-2391343019,Kappalandi Mukk,കപ്പലണ്ടി മുക്ക്,Ernakulam,,9.95191,76.2577,bus_stop
 OSM-2391343021,Chakkamadam,ചക്കമഠം,Ernakulam,,9.95503,76.25784,bus_stop
@@ -3292,7 +3147,6 @@ OSM-3676244636,Manakkapadi,മനയ്ക്കപ്പടി,Ernakulam,,10.13
 OSM-3676244647,Namborichante aal,നമ്പൂരിച്ചന്റെ ആൽ,Ernakulam,,10.14852,76.22797,bus_stop
 OSM-3711605443,Civil Station,സിവിൽ സ്റ്റേഷൻ,Ernakulam,,10.14889,76.23048,bus_stop
 OSM-3813525947,Vai padi,വായ് പടി,Ernakulam,,10.0397,76.30072,bus_stop
-OSM-3844271357,Chendamangalam Junction,ചേന്ദമംഗലം ജംഗ്ഷൻ,Ernakulam,,10.1497,76.23493,bus_stop
 OSM-3864435009,Cheranalloor Ferry Bus Station,,Ernakulam,,10.07222,76.28276,bus_stop
 OSM-3864767757,NGO Quarters,എൻജിഒ ക്വാർട്ടേഴ്സ്,Ernakulam,682021,10.02122,76.33462,bus_stop
 OSM-3870727313,Valappu,വളപ്പ്,Ernakulam,,10.01458,76.22775,bus_stop
@@ -3339,8 +3193,6 @@ OSM-4639553292,Chirattapalam,ചിരട്ടപ്പാലം,Ernakulam,,9.9
 OSM-4639553293,Njaliparambu,ഞാലിപറമ്പ്,Ernakulam,,9.96329,76.24311,bus_stop
 OSM-4639557089,Mattancherry,മട്ടാഞ്ചേരി,Ernakulam,,9.9587,76.2599,bus_stop
 OSM-4660701152,Moothakunnam,,Ernakulam,,10.18907,76.20155,bus_stop
-OSM-4665138938,KMK Junction,കെഎംകെ ജംഗ്ഷൻ,Ernakulam,,10.14525,76.22673,bus_stop
-OSM-4665138939,KMK Junction,കെഎംകെ ജംഗ്ഷൻ,Ernakulam,,10.14469,76.22778,bus_stop
 OSM-4667905209,tharayil kavala,,Ernakulam,,10.18458,76.19398,bus_stop
 OSM-4675300271,shap padi,,Ernakulam,,10.17472,76.29999,bus_stop
 OSM-4694147800,Munambam Ferry,മുനമ്പം ഫെറി,Ernakulam,,10.183,76.17377,bus_stop
@@ -3367,10 +3219,7 @@ OSM-4731124415,Municipal Junction,മുൻസിപ്പൽ ജംഗ്ഷൻ
 OSM-4731124416,Paravur Market,,Ernakulam,,10.15004,76.2206,bus_stop
 OSM-4731124903,Vadakkumpuram,,Ernakulam,,10.17921,76.22627,bus_stop
 OSM-4731125089,Bharanimukku,ഭരണിമുക്ക്,Ernakulam,,10.16885,76.23443,bus_stop
-OSM-4731125113,Municipal Junction,മുൻസിപ്പൽ ജംഗ്ഷൻ,Ernakulam,,10.14857,76.2263,bus_stop
 OSM-4731125114,Kannankulangara,,Ernakulam,,10.15137,76.22333,bus_stop
-OSM-4731125594,Municipal Junction,,Ernakulam,,10.14892,76.22422,bus_stop
-OSM-4731125595,Paravur Market,,Ernakulam,,10.1511,76.22032,bus_stop
 OSM-4731125621,Kuriyapilly,,Ernakulam,,10.18688,76.20305,bus_stop
 OSM-4731125622,Thekkethazham,തെക്കേത്താഴം,Ernakulam,,10.15005,76.26337,bus_stop
 OSM-4731126041,Makkanayi Junction,മാക്കനായി ജംഗ്ഷൻ,Ernakulam,,10.14967,76.25515,bus_stop
@@ -3498,7 +3347,6 @@ OSM-5757830539,Thykkavu,തൈക്കാവ്,Ernakulam,,10.0318,76.3218,bus_
 OSM-5757830540,University Ground Bus Stop,,Ernakulam,,10.0391,76.3278,bus_stop
 OSM-5757830541,Aarow Global Business Solutions,,Ernakulam,,10.01006,76.31115,bus_stop
 OSM-5757830542,Padivattom,പാടിവട്ടം,Ernakulam,,10.00764,76.31586,bus_stop
-OSM-5757830543,Pipeline Junction,പൈപ്പ്‌ലൈൻ ജംങ്ഷൻ,Ernakulam,,10.00456,76.3133,bus_stop
 OSM-5757830544,Vazhakkala,വാഴക്കാല,Ernakulam,,10.0126,76.32663,bus_stop
 OSM-5757830545,Colony Junction,കോളനി ജംഗ്ഷൻ,Ernakulam,,10.01349,76.33057,bus_stop
 OSM-5757830546,Padamugal,പടമുഗൾ,Ernakulam,,10.01413,76.33287,bus_stop
@@ -3511,7 +3359,6 @@ OSM-5757830552,Kuthappady,കൂത്തപ്പടി,Ernakulam,,9.98292,76.3
 OSM-5757830554,Anjumuri,അഞ്ചുമുറി,Ernakulam,,9.98064,76.3133,bus_stop
 OSM-5757830555,Puthenkulangara Shiva Temple,പുത്തൻകുളങ്ങര ശിവക്ഷേത്രം,Ernakulam,,9.98343,76.331,bus_stop
 OSM-5757830556,Thykoodam,തൈക്കൂടം,Ernakulam,,9.95906,76.31838,bus_stop
-OSM-5757830558,Sub Station,സബ് സ്റ്റേഷൻ,Ernakulam,,9.96331,76.31909,bus_stop
 OSM-5757830560,OEN,ഒ.ഇ.എൻ,Ernakulam,,9.96099,76.32187,bus_stop
 OSM-5844294221,Janatha Bus Stop,,Ernakulam,,10.23083,76.41767,bus_stop
 OSM-5863352173,Mubarak,മുബാറക്,Ernakulam,,10.03349,76.44808,bus_stop
@@ -3541,19 +3388,15 @@ OSM-6300587287,To fort kochi,,Ernakulam,,9.94739,76.2445,bus_stop
 OSM-6300587288,Edappally Toll,ഇടപ്പള്ളി ടോൾ,Ernakulam,,10.02999,76.31095,bus_stop
 OSM-6300587385,Karuvelippadi,കരുവേലിപ്പടി,Ernakulam,,9.94145,76.25579,bus_stop
 OSM-6300587386,To fort kochi,,Ernakulam,,9.94592,76.24965,bus_stop
-OSM-6300587387,To fort kochi,,Ernakulam,,9.94589,76.24732,bus_stop
 OSM-6300587388,Amaravathi,അമരാവതി,Ernakulam,,9.95737,76.24242,bus_stop
-OSM-6300587389,Kunnumpuram,കുന്നുംപ്പുറം,Ernakulam,,9.96529,76.24358,bus_stop
 OSM-6300587391,Kallath Temple,കള്ളത്ത് അമ്പലം,Ernakulam,,9.93656,76.30975,bus_stop
 OSM-6300587392,Kundanoor Junction,കുണ്ടന്നൂർ ജംങ്ഷൻ,Ernakulam,,9.93755,76.31787,bus_stop
-OSM-6300587394,Vyttila Junction,വൈറ്റില ജംങ്ഷൻ,Ernakulam,,9.9681,76.31803,bus_stop
 OSM-6300587395,Chakkaraparambu,ചക്കരപ്പറമ്പ്,Ernakulam,,9.98938,76.31552,bus_stop
 OSM-6300587585,Kannadikadu,കണ്ണാടികാട്,Ernakulam,,9.94931,76.31821,bus_stop
 OSM-6491115864,Mythri,മൈത്രി,Ernakulam,,9.91276,76.40833,bus_stop
 OSM-6575215866,Pambayi Moola,പാമ്പായിമൂല,Ernakulam,,9.91214,76.29366,bus_stop
 OSM-6579556388,Kangarappady,കങ്ങാരപ്പടി,Ernakulam,,10.04259,76.35451,bus_stop
 OSM-6604465433,Pashnithodu Palam,പഷ്ണിത്തോട് പാലം,Ernakulam,,9.91349,76.28277,bus_stop
-OSM-6604489386,Pambayi Moola,പാമ്പായിമൂല,Ernakulam,,9.91275,76.29174,bus_stop
 OSM-6859298874,CT Office,സിടി ഓഫീസ്,Ernakulam,,10.06753,76.21271,bus_stop
 OSM-6864553692,Company Peedika,കമ്പനി പീടിക,Ernakulam,,10.00086,76.23466,bus_stop
 OSM-6894484657,MES Collage,എംഇഎസ് കോളേജ്,Ernakulam,,10.15442,76.28909,bus_stop
@@ -3573,10 +3416,8 @@ OSM-6975588902,Govt. Hospital,ഗവ. ആശുപത്രി,Ernakulam,,10.065
 OSM-6975588903,Nellikuzhi Panchayat,,Ernakulam,,10.07741,76.59055,bus_stop
 OSM-6975588904,Pachupilla pady,,Ernakulam,,10.08991,76.56592,bus_stop
 OSM-6975588907,Kalmbadamthondu,,Ernakulam,,10.09864,76.54759,bus_stop
-OSM-6975588908,Cherukunnam,,Ernakulam,,10.10054,76.54005,bus_stop
 OSM-6996454939,Nadakkavu,നടക്കാവ്,Ernakulam,,9.89795,76.36936,bus_stop
 OSM-7018599468,Puthuvype,പുതുവൈപ്പ്,Ernakulam,,10.00366,76.23326,bus_stop
-OSM-7018599469,Puthuvype,പുതുവൈപ്പ്,Ernakulam,,10.00435,76.23282,bus_stop
 OSM-7019483219,Malippuram Paalam,മാലിപ്പുറം പാലം,Ernakulam,,10.01884,76.22562,bus_stop
 OSM-7019489991,Veliyatham Parambu,വെളിയത്താംപറമ്പ്,Ernakulam,,10.05673,76.21518,bus_stop
 OSM-7019490009,Thayyezhuth Vazhi,തയ്യെഴുത്ത് വഴി,Ernakulam,,10.07564,76.21135,bus_stop
@@ -3589,7 +3430,6 @@ OSM-7019500474,Kuzhuppilly Vadakekkara,കുഴുപ്പിള്ളി വ�
 OSM-7019570855,Elamkunnapuzha,എളംകുന്നപുഴ,Ernakulam,,10.03056,76.22195,bus_stop
 OSM-7019570857,Perumpilly,പെരുംമ്പിള്ളി,Ernakulam,,10.03565,76.22054,bus_stop
 OSM-7019570862,Hospital Junction,ആസ്പത്രി ജംങ്ഷൻ,Ernakulam,,10.04097,76.219,bus_stop
-OSM-7019570863,Hospital Junction,ആസ്പത്രി ജംങ്ഷൻ,Ernakulam,,10.04191,76.21873,bus_stop
 OSM-7019570866,Mampilly,മാമ്പിള്ളി,Ernakulam,,10.04884,76.21686,bus_stop
 OSM-7019570868,Maanattuparambu,മാനാട്ടുപറമ്പ്,Ernakulam,,10.05293,76.21538,bus_stop
 OSM-7019570871,Kudungasseri,കുടുങ്ങാശ്ശേരി,Ernakulam,,10.05962,76.21399,bus_stop
@@ -3597,10 +3437,8 @@ OSM-7019570873,Kochambalam,കൊച്ചമ്പലം,Ernakulam,,10.06327,76
 OSM-7019609344,Palli Hospital,പള്ളി ആസ്പത്രി,Ernakulam,,10.11573,76.20085,bus_stop
 OSM-7019609347,Vadakekkara,വടക്കേക്കര,Ernakulam,,10.11763,76.2001,bus_stop
 OSM-7019609348,Ramavarma,രാമവര്‍മ,Ernakulam,,10.12828,76.19776,bus_stop
-OSM-7019609351,Gowreeswaram,ഗൌരീശ്വരം,Ernakulam,,10.13238,76.19639,bus_stop
 OSM-7019609353,Devaswam Nada,ദേവസ്വം നട,Ernakulam,,10.13929,76.19481,bus_stop
 OSM-7021264003,Goshree Junction,കാളമുക്ക്,Ernakulam,,9.98241,76.24142,bus_stop
-OSM-7021264004,Goshree Junction,കാളമുക്ക്,Ernakulam,,9.98207,76.24069,bus_stop
 OSM-7021264005,Murikkumpaadam,മുരിക്കുംപാടം,Ernakulam,,9.99025,76.23899,bus_stop
 OSM-7052794241,Perumpadanna Bridge,പെരുമ്പടന്ന ബ്രിഡ്ജ്,Ernakulam,,10.14319,76.21202,bus_stop
 OSM-7052794244,Perumpadanna,പെരുമ്പടന്ന,Ernakulam,,10.14389,76.21672,bus_stop
@@ -3617,7 +3455,6 @@ OSM-7084389851,Cherai Bridge,ചെറായി പാലം,Ernakulam,,10.14095
 OSM-7086058489,Vallarpadam Junction,വല്ലാര്‍പാടം ജംങ്ഷൻ,Ernakulam,,9.98708,76.2537,bus_stop
 OSM-7090079390,Aluva,ആലുവ കെ.എസ്.ആർ.ടി.സി,Ernakulam,,10.10625,76.3562,bus_stop
 OSM-7097918160,Panikkaru Padi,പണിക്കർ പടി,Ernakulam,,9.97828,76.24098,bus_stop
-OSM-7098248597,Devaswam Nada,ദേവസ്വം നട,Ernakulam,,10.13991,76.19411,bus_stop
 OSM-7098248598,Karuthala,കരുത്തല,Ernakulam,,10.14487,76.19147,bus_stop
 OSM-7098248600,Bakery,ബേക്കറി,Ernakulam,,10.1483,76.19019,bus_stop
 OSM-7098248602,SMHSS,എസ്.എം.എച്ച്.എസ്.എസ്,Ernakulam,,10.15096,76.18993,bus_stop
@@ -3633,7 +3470,6 @@ OSM-7102015139,Police Station,പോലീസ് സ്റ്റേഷൻ,Ernaku
 OSM-7102015141,Angaadi,അങ്ങാടി,Ernakulam,,10.17066,76.1788,bus_stop
 OSM-7102015143,Mani Bazar,മാണി ബസാര്,Ernakulam,,10.17143,76.17741,bus_stop
 OSM-7102015145,Beach Road,ബീച് റോഡ്,Ernakulam,,10.17486,76.17521,bus_stop
-OSM-7102015146,Beach Road,ബീച് റോഡ്,Ernakulam,,10.17432,76.17591,bus_stop
 OSM-7102015147,Ayyaar Valavu,അയ്യാര്‍ വളവ്,Ernakulam,,10.18018,76.1721,bus_stop
 OSM-7102015148,IR Valavu,അയ്യാര്‍ വളവ്,Ernakulam,,10.18026,76.17242,bus_stop
 OSM-7102128834,Mahilappadi,മഹിളപ്പടി,Ernakulam,,10.1235,76.2388,bus_stop
@@ -3670,7 +3506,6 @@ OSM-7318426735,Areekal,അരീക്കൽ,Ernakulam,,10.18698,76.39586,bus_st
 OSM-7318684969,Thiruvankulam Panchayat,തിരുവാങ്കുളം പഞ്ചായത്ത്,Ernakulam,,9.94599,76.36838,bus_stop
 OSM-7321075019,"KSRTC BUS STAND, KOOTHATUKULAM",,Ernakulam,,9.86336,76.59284,bus_stop
 OSM-7331433785,College Junction Bus Stop,,Ernakulam,,9.88652,76.56556,bus_stop
-OSM-7331575715,Vadakkekotta,വടക്കേകോട്ട,Ernakulam,,9.95177,76.34058,bus_stop
 OSM-7340636309,Kargil Junction Bus Stop,,Ernakulam,,9.8449,76.60536,bus_stop
 OSM-7346082886,MYTHIRI BUS STOP,,Ernakulam,,9.88719,76.62581,bus_stop
 OSM-7385356083,Thirumuppam,തിരുമുപ്പം,Ernakulam,,10.09204,76.26655,bus_stop
@@ -3682,7 +3517,6 @@ OSM-7453010671,Hostel Junction,,Ernakulam,,9.97441,76.59697,bus_stop
 OSM-7453330968,പുളിഞ്ചോട്,,Ernakulam,,10.00532,76.5707,bus_stop
 OSM-7454613595,Kacherithazham,കച്ചേരിത്താഴം,Ernakulam,,9.98658,76.57767,bus_stop
 OSM-7456890945,Kizhakkambalam Market,കിഴക്കമ്പലം മാർക്കറ്റ്,Ernakulam,,10.03752,76.41078,bus_stop
-OSM-7459381031,Kundanoor Junction,കുണ്ടന്നൂർ ജംങ്ഷൻ,Ernakulam,,9.937,76.31862,bus_stop
 OSM-7461797457,Kavumkara Bus Station/Market Bus Stand,,Ernakulam,,9.98918,76.58451,bus_stop
 OSM-7462994506,Charis Hospital D,,Ernakulam,,10.0073,76.56936,bus_stop
 OSM-7463138943,paipra kavala(pezhakkapilly),,Ernakulam,,10.01848,76.56373,bus_stop
@@ -3691,7 +3525,6 @@ OSM-7463839813,Sharipadi,ശരിപ്പടി,Ernakulam,,9.96778,76.33938,bu
 OSM-7463909910,Darussalam Junction,,Ernakulam,,10.08448,76.34765,bus_stop
 OSM-7464400088,Palluruthy Veli,പള്ളുരുത്തി വെളി,Ernakulam,,9.92006,76.27418,bus_stop
 OSM-7465152253,Kanjirakkad,കാഞ്ഞിരക്കാട്,Ernakulam,,10.12749,76.47279,bus_stop
-OSM-7465152254,Kanjirakkad,കാഞ്ഞിരക്കാട്,Ernakulam,,10.12668,76.47318,bus_stop
 OSM-7465185329,Civil Station,സിവിൽ സ്റ്റേഷൻ,Ernakulam,,10.11751,76.48024,bus_stop
 OSM-7465185348,Kalady Junction,കാലടി ജംങ്ഷൻ,Ernakulam,,10.1168,76.47593,bus_stop
 OSM-7465185358,Kolancheri Kavala,കോലഞ്ചേരി കവല,Ernakulam,,10.1138,76.47552,bus_stop
@@ -3713,7 +3546,6 @@ OSM-7467896054,Garage KSRTC,ഗ്യാരേജ് കെഎസ്ആർടി
 OSM-7469319801,BMC,ബി.എം.സി.,Ernakulam,,10.03752,76.33866,bus_stop
 OSM-7469340151,Municipal Town Hall,മുൻസിപ്പൽ ടൌൺ ഹാൾ,Ernakulam,,10.04454,76.31764,bus_stop
 OSM-7470178156,Odakkali Shappumpadi,,Ernakulam,,10.09521,76.55539,bus_stop
-OSM-7470223494,Pattimattom,പട്ടിമറ്റം,Ernakulam,,10.02532,76.44959,bus_stop
 OSM-7470346828,Millupadi,മില്ലുപടി,Ernakulam,,10.18303,76.41013,bus_stop
 OSM-7470468547,Palam Bus Stop,,Ernakulam,,10.07361,76.50807,bus_stop
 OSM-7471067592,Police Station,പോലീസ് സ്റ്റേഷൻ,Ernakulam,,10.0648,76.62552,bus_stop
@@ -3758,7 +3590,6 @@ OSM-7509094160,Rayamangalam,,Ernakulam,,10.08516,76.51964,bus_stop
 OSM-7511951464,Library Bus Stop,,Ernakulam,,10.08331,76.62815,bus_stop
 OSM-7513160787,Padammali,,Ernakulam,,10.09259,76.62622,bus_stop
 OSM-7513202354,Karingazha,,Ernakulam,,10.089,76.62739,bus_stop
-OSM-7518994084,Chengamanad,ചെങ്ങമനാട്,Ernakulam,,10.15356,76.34044,bus_stop
 OSM-7519098707,Sub Station,,Ernakulam,,10.05466,76.61513,bus_stop
 OSM-7523076311,Amrita Hospital/Med School,അമൃത ആശുപത്രി & മെഡിക്കൽ കോളേജ്,Ernakulam,,10.03389,76.29405,bus_stop
 OSM-7528686109,karakkattukkunnu,കാരക്കാട്ടുക്കുന്ന്,Ernakulam,,10.16763,76.35482,bus_stop
@@ -3773,7 +3604,6 @@ OSM-7877244317,Nettoor Palli,നെട്ടൂർ പള്ളി,Ernakulam,,9.
 OSM-7903258849,Lakeshore,ലേക്ഷോർ,Ernakulam,,9.91667,76.31694,bus_stop
 OSM-7921767699,Kunnumpuram,കുന്നുംപ്പുറം,Ernakulam,,10.13027,76.34554,bus_stop
 OSM-7921952826,Desham,ദേശം,Ernakulam,,10.12975,76.35174,bus_stop
-OSM-7922055453,Desham,ദേശം,Ernakulam,,10.13063,76.35224,bus_stop
 OSM-7923747352,Puthenvelikkara Bus Stand,,Ernakulam,,10.18744,76.24543,bus_stop
 OSM-7925449630,Pallipady,പള്ളിപ്പടി,Ernakulam,,10.15631,76.44613,bus_stop
 OSM-7925491825,Thannipuzha,താന്നിപ്പുഴ,Ernakulam,,10.15958,76.44278,bus_stop
@@ -3781,7 +3611,6 @@ OSM-7925498377,Nambilly,നമ്പിള്ളി,Ernakulam,,10.1544,76.44828,
 OSM-7925511769,Union Kavala,,Ernakulam,,10.16336,76.44812,bus_stop
 OSM-7925858657,Old Panchayath Bus Stop,,Ernakulam,,9.86362,76.39899,bus_stop
 OSM-7931242393,Kanjiramattom Bus Stop,,Ernakulam,,9.85403,76.40198,bus_stop
-OSM-8025440498,South Kalamassery,സൗത്ത് കളമശ്ശേരി,Ernakulam,,10.0483,76.31857,bus_stop
 OSM-8274668091,paripeedia /college hostel,,Ernakulam,,9.94845,76.63059,bus_stop
 OSM-8277550523,Palissery Bus Stop,,Ernakulam,,10.26798,76.40755,bus_stop
 OSM-8318473848,Kizhakke Kotta Junction,,Ernakulam,,9.94504,76.34935,bus_stop
@@ -3809,16 +3638,12 @@ OSM-8466849072,Pulprapady,പുല്ലേപ്പടി,Ernakulam,,10.12228,
 OSM-8466849092,Athani,അത്താണി,Ernakulam,,10.13085,76.23337,bus_stop
 OSM-8466849104,Thonniyakavu South,തോന്ന്യകാവ് തെക്ക്,Ernakulam,,10.13542,76.23152,bus_stop
 OSM-8466849111,Thonniyakavu,തോന്ന്യകാവ്,Ernakulam,,10.13672,76.2305,bus_stop
-OSM-8466849115,KMK Junction,കെഎംകെ ജംഗ്ഷൻ,Ernakulam,,10.1439,76.22785,bus_stop
 OSM-8467115947,Pattanam kavala,,Ernakulam,,10.15652,76.21346,bus_stop
 OSM-8467115950,Munanmbam kavala,,Ernakulam,,10.15865,76.2133,bus_stop
 OSM-8467115953,Chittattukara,,Ernakulam,,10.15166,76.21448,bus_stop
 OSM-8467115955,Kottakavu Palli,,Ernakulam,,10.1501,76.21691,bus_stop
 OSM-8467115957,Municipal Junction,,Ernakulam,,10.14927,76.21827,bus_stop
-OSM-8490729062,Maharaja's Ground,മഹാരാജാസ് ഗ്രൌണ്ട്,Ernakulam,,9.9731,76.28499,bus_stop
 OSM-8494031883,Bypass,ബൈപ്പാസ്,Ernakulam,,10.11073,76.35038,bus_stop
-OSM-8494031894,Malikampeedika,മാളികംപീടിക,Ernakulam,,10.12767,76.30768,bus_stop
-OSM-8494031898,Manakkapadi,മനയ്ക്കപ്പടി,Ernakulam,,10.13729,76.26875,bus_stop
 OSM-8494031899,Anachal,ആനച്ചാൽ,Ernakulam,,10.14174,76.26273,bus_stop
 OSM-8494061705,Mannam Kavala,മന്നം കവല,Ernakulam,,10.14917,76.25261,bus_stop
 OSM-8494061706,Jaarapady,ജാറപ്പടി,Ernakulam,,10.14864,76.24867,bus_stop
@@ -3828,8 +3653,6 @@ OSM-8494116519,Pyari Junction,പ്യാരി ജംങ്ഷൻ,Ernakulam,,9
 OSM-8494116520,BOT Palam,ബോട്ട് പാലം,Ernakulam,,9.93147,76.2676,bus_stop
 OSM-8494116528,Airport,എയർപോർട്ട്,Ernakulam,,9.93656,76.27669,bus_stop
 OSM-8494116531,Naval Base,നേവൽ ബേസ്,Ernakulam,,9.94387,76.28331,bus_stop
-OSM-8498634080,Padma,പദ്മ,Ernakulam,,9.98188,76.28276,bus_stop
-OSM-8498637644,Shenoys,ഷേണായീസ്,Ernakulam,,9.97593,76.28429,bus_stop
 OSM-8498641053,Thevara Junction,തേവര ജംങ്ഷൻ,Ernakulam,,9.94857,76.2912,bus_stop
 OSM-8498644424,Atlantis,അറ്റ്ലാന്റിസ്,Ernakulam,,9.95557,76.29242,bus_stop
 OSM-8514334796,Harber,ഹാർബർ,Ernakulam,,9.93771,76.26099,bus_stop
@@ -3838,22 +3661,15 @@ OSM-8661859529,Ice Plant,ഐസ് പ്ലാന്റ്,Ernakulam,,10.1214,7
 OSM-8663867592,Chathamma,ചാത്തമ്മ,Ernakulam,,9.88708,76.3393,bus_stop
 OSM-8668423951,Saritha,സരിത,Ernakulam,,9.98512,76.27796,bus_stop
 OSM-8668423952,St Alberts,സെന്റ് ആൽബർട്സ്,Ernakulam,,9.9853,76.27858,bus_stop
-OSM-8668423966,Saritha,സരിത,Ernakulam,,9.98507,76.27673,bus_stop
 OSM-8668955468,Fortkochi Veli,ഫോർട്ടുകൊച്ച് വെളി,Ernakulam,,9.95165,76.24463,bus_stop
-OSM-8668982935,Amaravathi,അമരാവതി,Ernakulam,,9.957,76.24486,bus_stop
 OSM-8668983327,Ground,ഗ്രൌണ്ട്,Ernakulam,,9.95193,76.24231,bus_stop
-OSM-8668993731,Fortkochi Veli,ഫോർട്ടുകൊച്ച് വെളി,Ernakulam,,9.95249,76.24471,bus_stop
 OSM-8687950331,Mudickal,മുടിക്കൽ,Ernakulam,,10.11592,76.45419,bus_stop
 OSM-8688300099,Pipeline Junction,പൈപ്പ്‌ലൈൻ ജംങ്ഷൻ,Ernakulam,,9.99686,76.30793,bus_stop
 OSM-8733786920,Market Junction,മാർക്കറ്റ് ജംങ്ഷൻ,Ernakulam,,10.10704,76.34973,bus_stop
 OSM-8741177693,Palakkattuthazham,പാലക്കാട്ടുതാഴം,Ernakulam,,10.11443,76.46378,bus_stop
-OSM-8741177694,Palakkattuthazham,പാലക്കാട്ടുതാഴം,Ernakulam,,10.11399,76.46452,bus_stop
 OSM-8743096847,Thammanam Junction,തമ്മനം ജംങ്ഷൻ,Ernakulam,,9.9866,76.31091,bus_stop
-OSM-8753072183,Vazhikulangara,വഴികുളങ്ങര,Ernakulam,,10.13319,76.24049,bus_stop
 OSM-8753072186,KSRTC Bus Stand Aluva,കെ.എസ്.ആർ.ടി.സി ബസ്സ് സ്റ്റാന്റ് ആലുവ,Ernakulam,,10.14526,76.23165,bus_stop
-OSM-8753072187,Cheranelloor Signal,ചേരാനെല്ലൂർ സിഗ്നൽ,Ernakulam,,10.06082,76.28911,bus_stop
 OSM-8753072190,Ernakulam Boat Jetty,എറണാകുളം ബോട്ട് ജെട്ടി,Ernakulam,,9.97289,76.27928,bus_stop
-OSM-8761802995,Changampuzha Park,ചങ്ങമ്പുഴ പാർക്ക്,Ernakulam,,10.01538,76.3024,bus_stop
 OSM-8832627984,Maneed,,Ernakulam,,9.90551,76.45782,bus_stop
 OSM-8833134713,Kumbappilly,കുമ്പപ്പിള്ളി,Ernakulam,,9.94011,76.40565,bus_stop
 OSM-8833162209,Edakattukudy Padi,,Ernakulam,,10.00647,76.62623,bus_stop
@@ -3915,7 +3731,6 @@ OSM-8899598438,Peratharakkulam,പെരത്തരക്കുളം,Ernakulam
 OSM-8900690069,Shappumpadi bus stop,,Ernakulam,,10.05677,76.51354,bus_stop
 OSM-8901323455,Mulakulam Palipadi Bus Stop,,Ernakulam,,9.85379,76.49099,bus_stop
 OSM-8937374829,Railway Gate,റെയിൽവെ ഗേറ്റ്,Ernakulam,,10.12082,76.36376,bus_stop
-OSM-8937375313,Athani,അത്താണി,Ernakulam,,10.15464,76.35468,bus_stop
 OSM-8937394616,Deshom Kadav,ദേശം കടവ്,Ernakulam,,10.12586,76.35169,bus_stop
 OSM-8946809844,fisat bus stop,,Ernakulam,,10.22592,76.40586,bus_stop
 OSM-8948360016,"Bus Stop, Vazhakulam",,Ernakulam,,9.94413,76.63994,bus_stop
@@ -3927,9 +3742,7 @@ OSM-8977509881,Parambussery Bus Stop,,Ernakulam,,10.17694,76.34341,bus_stop
 OSM-9002049402,Sreemoolanagaram,ശ്രീമൂലനഗരം,Ernakulam,,10.13357,76.40163,bus_stop
 OSM-9014941271,Malayidamthuruth,മാലയിടം തുരുത്ത്,Ernakulam,,10.07354,76.41432,bus_stop
 OSM-9025956587,Vazhappilly Bus Stop,,Ernakulam,,9.99722,76.57204,bus_stop
-OSM-9048154882,Velloorkunnam Bus Stop,,Ernakulam,686673,9.9906,76.5779,bus_stop
 OSM-9048154884,BOC,ബി.ഒ.സി,Ernakulam,686673,9.98891,76.57881,bus_stop
-OSM-9048154885,BOC,ബി.ഒ.സി,Ernakulam,686673,9.9895,76.57945,bus_stop
 OSM-9048625822,KSRTC Bus Stand,,Ernakulam,,10.06025,76.62914,bus_stop
 OSM-9070391457,TB Junction,ടിബി ജംഗ്ഷൻ,Ernakulam,,9.98394,76.57812,bus_stop
 OSM-9076933051,Bedhanipadi Bus Stop,,Ernakulam,,9.9793,76.51532,bus_stop
@@ -3942,7 +3755,6 @@ OSM-9094812099,Kozhikaadanpadi,കോഴിക്കാടൻപ്പടി,Ern
 OSM-9102916403,panchayat junction,,Ernakulam,,10.03481,76.50234,bus_stop
 OSM-9113615335,Palli,പള്ളി,Ernakulam,,10.05299,76.33172,bus_stop
 OSM-9113672227,Angamaly Private Stand,അങ്കമാലി പ്രൈവറ്റ് ബസ്സ് സ്റ്റാന്റ്,Ernakulam,,10.18346,76.38,bus_stop
-OSM-9115862217,Chembumukku,ചെമ്പുമുക്ക്,Ernakulam,,10.01115,76.32133,bus_stop
 OSM-9117880017,SJ Junction,എസ്ജെ ജംങ്ഷൻ,Ernakulam,,10.00335,76.22151,bus_stop
 OSM-9124200377,Railway,റെയിൽവെ,Ernakulam,,10.18428,76.3801,bus_stop
 OSM-9124200380,Kariyad Junction,കരിയാട് ജംങ്ഷൻ,Ernakulam,,10.16247,76.36827,bus_stop
@@ -3962,7 +3774,6 @@ OSM-9162332253,Boat jetty,ബോട്ട് ജെട്ടി,Ernakulam,,10.07
 OSM-9182568709,Kesari,കേസരി,Ernakulam,,10.14127,76.23345,bus_stop
 OSM-9182568711,Poosharipadi,പൂശാരിപ്പടി,Ernakulam,,10.13652,76.23888,bus_stop
 OSM-9182568715,Cheriyapilly Valavu,ചെറിയപിള്ളി വളവ്,Ernakulam,,10.12371,76.25324,bus_stop
-OSM-9182568716,Cheriyapilly Valavu,ചെറിയപിള്ളി വളവ്,Ernakulam,,10.12376,76.25249,bus_stop
 OSM-9182595017,Valluvalli,വള്ളുവള്ളി,Ernakulam,,10.11967,76.25581,bus_stop
 OSM-9182595019,Athaani,അത്താണി,Ernakulam,,10.11674,76.25757,bus_stop
 OSM-9182595026,Kappela,കപ്പേള,Ernakulam,,10.10417,76.26346,bus_stop
@@ -3976,19 +3787,14 @@ OSM-9182595053,Ponevazhi,പോണേവഴി,Ernakulam,,10.03301,76.30427,bus_
 OSM-9182595055,Al Ameen,അൽ അമീൻ,Ernakulam,,10.02866,76.30555,bus_stop
 OSM-9182595060,Postoffice,പോസ്റ്റോഫീസ്,Ernakulam,,10.01848,76.30433,bus_stop
 OSM-9182595066,Deshabhimani,ദേശാഭിമാനി,Ernakulam,,9.99937,76.29778,bus_stop
-OSM-9204887227,Cheranelloor Signal,ചേരാനെല്ലൂർ സിഗ്നൽ,Ernakulam,,10.06068,76.28749,bus_stop
 OSM-9234397257,Kothattukulam Main Bus Stop,,Ernakulam,,9.86291,76.59603,bus_stop
 OSM-9258708870,Chalikkavattom,ചളിക്കവട്ടം,Ernakulam,,9.97919,76.31746,bus_stop
 OSM-9258708871,Geethanjali Junction,ഗീതാഞ്ജലി ജംങ്ഷൻ,Ernakulam,,9.98427,76.31659,bus_stop
-OSM-9258708872,Edappally Junction,ഇടപ്പള്ളി ജംഗ്ഷൻ,Ernakulam,,10.02421,76.30849,bus_stop
-OSM-9258708873,Ambattukavu,അമ്പാട്ടുകാവ്,Ernakulam,,10.08133,76.33971,bus_stop
 OSM-9258708874,Appolo,അപ്പോളോ,Ernakulam,,10.06205,76.32382,bus_stop
 OSM-9258708875,GOVT High School,ഗവൺമെന്റ് ഹൈ സ്കൂൾ,Ernakulam,,10.01396,76.30223,bus_stop
 OSM-9258708876,Palarivattam,പാലാരിവട്ടം,Ernakulam,,10.00454,76.30499,bus_stop
 OSM-9259132617,Subash Park,സുബാഷ് പാർക്ക്,Ernakulam,,9.96972,76.28065,bus_stop
 OSM-9265640217,Children's Park,ചിൽഡ്രൻസ് പാർക്ക്,Ernakulam,,9.97394,76.27909,bus_stop
-OSM-9280367791,Vyttila,,Ernakulam,,9.96964,76.32144,bus_stop
-OSM-9280367800,Vyttila,വൈറ്റില,Ernakulam,,9.96797,76.32194,bus_stop
 OSM-9283279462,Ezhikkara,ഏഴിക്കര,Ernakulam,,10.09553,76.23466,bus_stop
 OSM-9283279463,Club padi,ക്ലബ് പടി,Ernakulam,,10.09979,76.2333,bus_stop
 OSM-9283279464,Palli,പള്ളി,Ernakulam,,10.10142,76.23244,bus_stop
@@ -4004,14 +3810,12 @@ OSM-9283279474,Thaiveypu,തൈവെയ്പ്പു,Ernakulam,,10.13451,76.2
 OSM-9283279475,Mosco,മോസ്കോ,Ernakulam,,10.13781,76.21975,bus_stop
 OSM-9283279476,Shappupady,ഷാപ്പുപടി,Ernakulam,,10.1393,76.21892,bus_stop
 OSM-9283279477,Ambala Padi,അമ്പല പടി,Ernakulam,,10.14098,76.21789,bus_stop
-OSM-9285543017,Ernakulam Boat Jetty,എറണാകുളം ബോട്ട് ജെട്ടി,Ernakulam,,9.97236,76.27983,bus_stop
 OSM-9289531704,Sree Venkateswara High School,ശ്രീ വെങ്കിടേശ്വര ഹൈ സ്കൂൾ,Ernakulam,,9.94675,76.3427,bus_stop
 OSM-9290900850,Kazhuthumuttu,കഴുത്തുമുട്ട്,Ernakulam,,9.93535,76.25576,bus_stop
 OSM-9290900851,Marunnukada,മരുന്നുകട,Ernakulam,,9.92331,76.27265,bus_stop
 OSM-9290900852,Kacheripadi,കച്ചേരിപ്പടി,Ernakulam,,9.91412,76.27648,bus_stop
 OSM-9290900853,Palluruthy Nada,പള്ളുരുത്തി നട,Ernakulam,,9.92745,76.27115,bus_stop
 OSM-9290900854,Pandikudi,പാണ്ടിക്കുടി,Ernakulam,,9.95202,76.24939,bus_stop
-OSM-9290900855,Chullikkal,ചുള്ളിക്കൽ,Ernakulam,,9.94505,76.25588,bus_stop
 OSM-9290900857,Kozhikkoodu,കോഴിക്കൂട്,Ernakulam,,9.90125,76.29508,bus_stop
 OSM-9290900858,Kaithavalappu,കൈതവളപ്പ്,Ernakulam,,9.8986,76.29532,bus_stop
 OSM-9290900859,Police Station,പോലീസ് സ്റ്റേഷൻ,Ernakulam,,9.96711,76.24427,bus_stop
@@ -4022,18 +3826,12 @@ OSM-9290900863,St Lorance School,സെന്റ് ലോറൻസ് സ്
 OSM-9290900864,Suriyani Palli,സുറിയാനി പള്ളി,Ernakulam,,9.92936,76.2697,bus_stop
 OSM-9290900865,Aquinas Collage,അക്വിനാസ് കോളേജ്,Ernakulam,,9.91305,76.2877,bus_stop
 OSM-9290900868,Kumbalam Ferry,കുമ്പളം ഫെറി,Ernakulam,,9.90892,76.29486,bus_stop
-OSM-9291092489,Chirattapalam,ചിരട്ടപ്പാലം,Ernakulam,,9.96136,76.24586,bus_stop
 OSM-9291092492,Jetty,ജെട്ടി,Ernakulam,,9.96787,76.24683,bus_stop
 OSM-9291092493,Palli,പള്ളി,Ernakulam,,9.89684,76.29577,bus_stop
 OSM-9291092496,Karuvelippadi East,കരുവേലിപ്പടി കിഴക്ക്,Ernakulam,,9.94062,76.26026,bus_stop
 OSM-9291092497,Fort Kochi,ഫോർട്ട് കൊച്ചി,Ernakulam,,9.96858,76.24455,bus_stop
 OSM-9291092500,Karuvelippadi,കരുവേലിപ്പടി,Ernakulam,,9.94305,76.25996,bus_stop
-OSM-9291092501,Palluruthy Veli,പള്ളുരുത്തി വെളി,Ernakulam,,9.91913,76.27464,bus_stop
 OSM-9291092503,Taluk Hospital,താലൂക്ക് ആശുപത്രി,Ernakulam,,9.96608,76.24552,bus_stop
-OSM-9291092506,Palluruthy Nada,പള്ളുരുത്തി നട,Ernakulam,,9.9266,76.27143,bus_stop
-OSM-9291092507,Kockers,കോക്കേഴ്സ്,Ernakulam,,9.95915,76.24533,bus_stop
-OSM-9291092509,Thoppumpady,തോപ്പുംപടി,Ernakulam,,9.93534,76.26343,bus_stop
-OSM-9291092510,Panayappilly,പനയപ്പിള്ളി,Ernakulam,,9.94952,76.25756,bus_stop
 OSM-9297193984,Panambukad,പനമ്പുകാട്,Ernakulam,,10.01147,76.24183,bus_stop
 OSM-9297193985,Ambalam,അമ്പലം സ്റ്റോപ്പ്,Ernakulam,,10.00933,76.24295,bus_stop
 OSM-9297193986,Padakkad,പടക്കാട്,Ernakulam,,10.00711,76.24417,bus_stop
@@ -4045,9 +3843,7 @@ OSM-9297193998,Naduchira Paalam,നടുച്ചിറ പാലം,Ernakulam,
 OSM-9297193999,Booth,ബൂത്ത്,Ernakulam,,9.99412,76.2471,bus_stop
 OSM-9297194000,Vallarpadam Church,വല്ലാര്‍പാടം പള്ളി,Ernakulam,,9.99072,76.24961,bus_stop
 OSM-9300974351,Pipeline,പൈപ്പ്‌ലൈൻ,Ernakulam,,10.00484,76.31191,bus_stop
-OSM-9300974353,Palarivattom,പാലാരിവട്ടം,Ernakulam,,10.00271,76.30631,bus_stop
 OSM-9300974354,Janatha,ജനത,Ernakulam,,10.00143,76.30161,bus_stop
-OSM-9300974358,Town Hall,ടൌൺ ഹാൾ,Ernakulam,,9.99119,76.2879,bus_stop
 OSM-9300974365,Vyttila Devaswom Board,വൈറ്റില ദേവസ്വം ബോർഡ്,Ernakulam,,9.96666,76.31931,bus_stop
 OSM-9301209740,Kumbalangi,കുമ്പളങ്ങി,Ernakulam,,9.85135,76.29407,bus_stop
 OSM-9301209741,Kumbalangi South,കുമ്പളങ്ങി തെക്ക്,Ernakulam,,9.85408,76.29392,bus_stop
@@ -4062,7 +3858,6 @@ OSM-9301209751,North Kumbalangi,വടക്ക് കുമ്പളങ്ങ�
 OSM-9301209752,Perumpadappu,പെരുമ്പടപ്പ്,Ernakulam,,9.90252,76.28209,bus_stop
 OSM-9301209753,Koventha Junction,കൊവേന്ത ജംങ്ഷൻ,Ernakulam,,9.90932,76.28007,bus_stop
 OSM-9301209755,Ajantha,അജന്ത,Ernakulam,,9.95222,76.2478,bus_stop
-OSM-9309110535,Janatha,ജനത,Ernakulam,,10.00143,76.30251,bus_stop
 OSM-9309110549,Karakkat Junction,കാരക്കാട്ട് ജംങ്ഷൻ,Ernakulam,,9.97039,76.28715,bus_stop
 OSM-9309110553,Pallinda,പള്ളിനട,Ernakulam,,9.99279,76.3086,bus_stop
 OSM-9310003823,Maharaja's Hostel,മഹാരാജാസ് ഹോസ്റ്റൽ,Ernakulam,,9.97208,76.28425,bus_stop
@@ -4071,9 +3866,7 @@ OSM-9310076227,Malippuram,മാലിപ്പുറം,Ernakulam,,10.02072,76.
 OSM-9310410935,Kumbalangi Vazhi,കുമ്പളങ്ങി വഴി,Ernakulam,,9.91373,76.27893,bus_stop
 OSM-9310410938,Convent School,കോൺവെൻ്റ് സ്കൂൾ,Ernakulam,,9.91229,76.27919,bus_stop
 OSM-9310410946,Mattiyambalam,മാട്ടിയമ്പലം,Ernakulam,,9.90554,76.28102,bus_stop
-OSM-9310410948,Perumpadappu,പെരുമ്പടപ്പ്,Ernakulam,,9.90321,76.28175,bus_stop
 OSM-9310410950,St Joseph Church,സെന്റ് ജോസഫ് പള്ളി,Ernakulam,,9.8962,76.28411,bus_stop
-OSM-9310410959,Kumbalangi North,കുമ്പളങ്ങി വടക്ക്,Ernakulam,,9.89144,76.28514,bus_stop
 OSM-9310410960,Ettungal,എട്ടുങ്കൽ,Ernakulam,,9.88924,76.2854,bus_stop
 OSM-9310410963,Compression Mukk,കമ്പ്രഷൻ മുക്ക്,Ernakulam,,9.88564,76.28661,bus_stop
 OSM-9310410966,Government Hospital,ഗവൺമെന്റ് ആശുപത്രി,Ernakulam,,9.88043,76.28729,bus_stop
@@ -4083,37 +3876,27 @@ OSM-9310410972,SNDP,എസ്എൻഡിപ്പി,Ernakulam,,9.87091,76.2903
 OSM-9310410983,Malattu,മലറ്റു,Ernakulam,,9.86543,76.29152,bus_stop
 OSM-9310410986,Chathayam,ചതയം,Ernakulam,,9.8555,76.29344,bus_stop
 OSM-9310410988,Pazhangadu Junction,പഴങ്ങാട് ജംങ്ഷൻ,Ernakulam,,9.86116,76.29246,bus_stop
-OSM-9310588323,Vyttila Junction,വൈറ്റില ജംങ്ഷൻ,Ernakulam,,9.96862,76.31743,bus_stop
 OSM-9310588324,Convent,കോൺവെന്റ്,Ernakulam,,9.99662,76.3145,bus_stop
-OSM-9310588327,Vytilla Junction,വൈറ്റില ജംഗ്ഷൻ,Ernakulam,,9.9689,76.31867,bus_stop
 OSM-9318037198,Karothukuzhi,കാരോത്തുകുഴി,Ernakulam,,10.10503,76.35125,bus_stop
 OSM-9318037199,CPT Junction,സി.പി.റ്റി. ജംങ്ഷൻ,Ernakulam,,9.93582,76.27162,bus_stop
 OSM-9318037201,Mattancherry Halt,മട്ടാഞ്ചേരി ഹാൾട്ട്,Ernakulam,,9.93715,76.27259,bus_stop
-OSM-9318037202,Airport,എയർപോർട്ട്,Ernakulam,,9.93661,76.27593,bus_stop
 OSM-9318037204,Vathuruthy,വാതുരുത്തി,Ernakulam,,9.9375,76.27926,bus_stop
 OSM-9318037205,Town Hall,ടൌൺ ഹാൾ,Ernakulam,,10.11005,76.35916,bus_stop
 OSM-9318037212,Pallimukku Junction,പള്ളിമുക്ക് ജംങ്ഷൻ,Ernakulam,,9.96457,76.28727,bus_stop
-OSM-9318037213,Maharaja's Ground,മഹാരാജാസ് ഗ്രൌണ്ട്,Ernakulam,,9.97206,76.28534,bus_stop
-OSM-9318037215,Appolo,അപ്പോളോ,Ernakulam,,10.06084,76.32305,bus_stop
 OSM-9318037216,Thaikkavu,തൈക്കാവ്,Ernakulam,,10.07065,76.33194,bus_stop
-OSM-9318077918,Companypady,കമ്പനിപ്പടി,Ernakulam,,10.08714,76.3428,bus_stop
 OSM-9318077920,Pulinchodu,പുളിഞ്ചോട്,Ernakulam,,10.09882,76.34741,bus_stop
 OSM-9318077921,Government Hospital,ഗവൺമെന്റ് ആശുപത്രി,Ernakulam,,10.1054,76.35454,bus_stop
 OSM-9318077922,Aluva KSRTC,ആലുവ കെ.എസ്.ആർ.ടി.സി,Ernakulam,,10.10684,76.35594,bus_stop
 OSM-9318077923,Pump Junction,പമ്പ് ജംങ്ഷൻ,Ernakulam,,10.10761,76.36018,bus_stop
 OSM-9318077924,Bank Junction,ബാങ്ക് ജംങ്ഷൻ,Ernakulam,,10.11267,76.35334,bus_stop
 OSM-9318077926,Aluva,ആലുവ,Ernakulam,,10.10854,76.35082,bus_stop
-OSM-9318964492,Karothukuzhi,കാരോത്തുകുഴി,Ernakulam,,10.10563,76.35076,bus_stop
 OSM-9318964493,Old Railway,പഴയ റെയിൽവെ,Ernakulam,,10.10768,76.35692,bus_stop
 OSM-9318964494,Zeenath Junction,സീനത്ത് ജംങ്ഷൻ,Ernakulam,,10.10523,76.35853,bus_stop
-OSM-9318964495,Bank Junction,ബാങ്ക് ജംങ്ഷൻ,Ernakulam,,10.1114,76.35153,bus_stop
-OSM-9318964498,Paravoor Kavala,പറവൂര്‍ കവല,Ernakulam,,10.12011,76.34272,bus_stop
 OSM-9318964499,Seminari Padi,സെമിനാരി പടി,Ernakulam,,10.12398,76.34005,bus_stop
 OSM-9318964504,Kottayi,കോട്ടായി,Ernakulam,,10.14246,76.35289,bus_stop
 OSM-9318964506,Nedumbassery post office,നെടുമ്പാശ്ശേരി പോസ്റ്റ് ഓഫീസ്,Ernakulam,,10.14657,76.35356,bus_stop
 OSM-9318964507,Nedumbassery post office Bus Stop,നെടുമ്പാശ്ശേരി പോസ്റ്റ് ഓഫീസ്,Ernakulam,,10.14659,76.35338,bus_stop
 OSM-9318964508,Pharmacy,ഫാർമസി,Ernakulam,,10.15195,76.35462,bus_stop
-OSM-9318964511,Athani,അത്താണി,Ernakulam,,10.15618,76.3541,bus_stop
 OSM-9318964512,KSEB,കെ.എസ്.ഇ.ബി,Ernakulam,,10.15401,76.35012,bus_stop
 OSM-9318964514,Puthanthodu,പുത്തൻതോട്,Ernakulam,,10.15367,76.34822,bus_stop
 OSM-9318964516,Palli,പള്ളി,Ernakulam,,10.15311,76.34328,bus_stop
@@ -4126,15 +3909,11 @@ OSM-9318978731,School Padi,സ്കൂൾ പടി,Ernakulam,,10.15646,76.3056
 OSM-9318978733,Kappela,കപ്പേള,Ernakulam,,10.1559,76.29956,bus_stop
 OSM-9318978736,Theater Padi,തീയ്യറ്റർ പടി,Ernakulam,,10.1547,76.29362,bus_stop
 OSM-9318978744,Palluthazham,പള്ളിത്താഴം,Ernakulam,,10.14974,76.24025,bus_stop
-OSM-9318978746,Chendamangalam Junction,ചേന്ദമംഗലം ജംഗ്ഷൻ,Ernakulam,,10.1492,76.23579,bus_stop
 OSM-9318978747,Chalakka Medical Collage,ചാലക്ക മെഡിക്കൽ കോളേജ്,Ernakulam,,10.15518,76.28263,bus_stop
 OSM-9319162420,Seemas,സീമാസ്,Ernakulam,,10.10802,76.34949,bus_stop
-OSM-9322967975,Naval Base,നേവൽ ബേസ്,Ernakulam,,9.94461,76.28385,bus_stop
 OSM-9322967980,Cochin Shipyard Main Gate,കൊച്ചിൻ ഷിപ്പിയാഡ് മെയിൻ ഗേറ്റ്,Ernakulam,,9.95717,76.28977,bus_stop
-OSM-9322967986,South Kalamassery,സൗത്ത് കളമശ്ശേരി,Ernakulam,,10.04947,76.31705,bus_stop
 OSM-9322967988,Muttom,മുട്ടം,Ernakulam,,10.07395,76.33464,bus_stop
 OSM-9323206878,Perumbavoor,പെരുമ്പാവൂർ,Ernakulam,,10.1132,76.47384,bus_stop
-OSM-9323206879,Perumbavoor,പെരുമ്പാവൂർ,Ernakulam,,10.11506,76.4743,bus_stop
 OSM-9323206881,Millu Padi,മില്ല് പടി,Ernakulam,,10.11449,76.4689,bus_stop
 OSM-9323206884,Mavinchuvadu,മാവിൻചുവട്,Ernakulam,,10.11189,76.46115,bus_stop
 OSM-9323206886,Pallipadi,പള്ളിപടി,Ernakulam,,10.11044,76.4597,bus_stop
@@ -4158,7 +3937,6 @@ OSM-9323217722,Nalaam Mile,നാലാം മൈൽ,Ernakulam,,10.08963,76.3967
 OSM-9323217725,ISRO,ഐ.എസ്.ആർ.ഓ,Ernakulam,,10.09018,76.39255,bus_stop
 OSM-9323217729,Chunangamveli,ചുങ്ങംവേലി,Ernakulam,,10.08696,76.38338,bus_stop
 OSM-9323217731,Nayarangadi Canal,നായരങ്ങാടി കനാൽ,Ernakulam,,10.08543,76.37928,bus_stop
-OSM-9323217732,Nayarangadi Canal,നായരങ്ങാടി കനാൽ,Ernakulam,,10.08533,76.37855,bus_stop
 OSM-9323217733,Madam,മഠം,Ernakulam,,10.08566,76.37652,bus_stop
 OSM-9323217735,Choondi,ചൂണ്ടി,Ernakulam,,10.085,76.37166,bus_stop
 OSM-9323217738,Colony Padi,കോളനി പടി,Ernakulam,,10.08757,76.3681,bus_stop
@@ -4167,28 +3945,22 @@ OSM-9323217743,Ashokapuram,അശോകപുരം,Ernakulam,,10.08938,76.36295
 OSM-9323217746,Carmel Hospital,കാർമെൽ ഹോസ്പിറ്റൽ,Ernakulam,,10.09019,76.36142,bus_stop
 OSM-9323217748,Andicompany,അണ്ടികമ്പനി,Ernakulam,,10.09403,76.35974,bus_stop
 OSM-9323217750,Assisi,അസ്സിസി,Ernakulam,,10.09604,76.35881,bus_stop
-OSM-9323217751,Assisi,അസ്സിസി,Ernakulam,,10.09677,76.35881,bus_stop
 OSM-9323217752,Power House,പവർ ഹൌസ്,Ernakulam,,10.10004,76.35719,bus_stop
-OSM-9323217756,Zeenath Junction,സീനത്ത് ജംങ്ഷൻ,Ernakulam,,10.10446,76.35887,bus_stop
 OSM-9323251290,Kaalachantha,കാളച്ചന്ത,Ernakulam,,10.11162,76.47529,bus_stop
 OSM-9323770309,KSRTC Market,കെ.എസ്.ആർ.ടി.സി മാർക്കറ്റ്,Ernakulam,,10.11467,76.479,bus_stop
 OSM-9323770311,Govt Hospital,ഗവൺമെന്റ് ആശുപത്രി,Ernakulam,,10.11553,76.48088,bus_stop
 OSM-9323793217,LF Junction,എൽഎഫ് ജംങ്ഷൻ,Ernakulam,,10.19188,76.38798,bus_stop
 OSM-9323793218,St Antonys School,സെന്റ് ആന്റണീസ് സ്കൂൾ,Ernakulam,,10.18659,76.38135,bus_stop
 OSM-9323793220,Bank Junction,ബാങ്ക് ജംങ്ഷൻ,Ernakulam,,10.18898,76.38506,bus_stop
-OSM-9323793222,Ankamaly Private Stand,അങ്കമാലി പ്രൈവറ്റ് ബസ്സ് സ്റ്റാന്റ്,Ernakulam,,10.18376,76.3788,bus_stop
 OSM-9323793223,Chungam,ചുങ്കം,Ernakulam,,10.19061,76.38618,bus_stop
-OSM-9323793224,Chungam,ചുങ്കം,Ernakulam,,10.19142,76.38677,bus_stop
 OSM-9323793225,T B Junction,ടി ബി ജംങ്ഷൻ,Ernakulam,,10.1958,76.38844,bus_stop
 OSM-9323793226,Angamaly Town,അങ്കമാലി ടൌൺ,Ernakulam,,10.19201,76.38856,bus_stop
 OSM-9323793227,LF Hospital,എൽഎഫ് ഹോസ്പിറ്റൽ,Ernakulam,,10.18987,76.39026,bus_stop
 OSM-9323793232,Kidangoor Road,കിടങ്ങൂർ റോഡ്,Ernakulam,,10.18436,76.40371,bus_stop
-OSM-9323793233,Kidangoor Road,കിടങ്ങൂർ റോഡ്,Ernakulam,,10.18417,76.40447,bus_stop
 OSM-9323793235,Nayarangadi,നായരങ്ങാടി,Ernakulam,,10.18362,76.40716,bus_stop
 OSM-9323793238,Vengoor,വേങ്ങൂർ,Ernakulam,,10.18177,76.41224,bus_stop
 OSM-9323793240,Shappu padi,ഷാപ്പു പടി,Ernakulam,,10.18087,76.41372,bus_stop
 OSM-9323793242,Marottichode,മരോട്ടിച്ചുവട്,Ernakulam,,10.17663,76.42185,bus_stop
-OSM-9323793243,Marottichode,മരോട്ടിച്ചുവട്,Ernakulam,,10.17594,76.42237,bus_stop
 OSM-9323793244,Mattur junction,മറ്റൂർ ജംങ്ഷൻ,Ernakulam,,10.17083,76.42916,bus_stop
 OSM-9323793247,Arogya kendram,ആരോഗ്യ കേന്ദ്രം,Ernakulam,,10.16937,76.43243,bus_stop
 OSM-9323793257,Kalady,കാലടി,Ernakulam,,10.1668,76.43692,bus_stop
@@ -4205,9 +3977,7 @@ OSM-9327136606,Indian Oil,ഇന്ത്യൻ ഓയിൽ,Ernakulam,,9.96707,
 OSM-9327136608,Indira Gandhi Road,ഇന്ദിര ഗാന്ധി റോഡ്,Ernakulam,,9.96568,76.26396,bus_stop
 OSM-9327136610,DLB,ഡിബിഎൽ,Ernakulam,,9.96414,76.26527,bus_stop
 OSM-9327136612,Fire Station,ഫയർ സ്റ്റേഷൻ,Ernakulam,,9.96305,76.26597,bus_stop
-OSM-9327136613,Fire Station,ഫയർ സ്റ്റേഷൻ,Ernakulam,,9.96249,76.26651,bus_stop
 OSM-9327136614,Mattancherry Wharf,മട്ടാഞ്ചേരി വാർഫ്,Ernakulam,,9.96052,76.26722,bus_stop
-OSM-9327136615,Mattancherry Wharf,മട്ടാഞ്ചേരി വാർഫ്,Ernakulam,,9.95934,76.26855,bus_stop
 OSM-9327136616,Gate,ഗേറ്റ്,Ernakulam,,9.95452,76.26855,bus_stop
 OSM-9327187817,Goods Shed,ഗുഡ് ഷെഡ്,Ernakulam,,9.95309,76.26849,bus_stop
 OSM-9327187819,HHA,എച്ച് എച്ച് എ,Ernakulam,,9.95098,76.2685,bus_stop
@@ -4263,13 +4033,10 @@ OSM-9333852887,Kakkanad,കാക്കനാട് ബസ്സ് സ്റ്
 OSM-9333852888,Kakkanad Civil Station,കാക്കനാട് സിവിൽ സ്റ്റേഷൻ,Ernakulam,,10.01845,76.34384,bus_stop
 OSM-9333852890,Hospital,ഹോസ്പിറ്റൽ,Ernakulam,,10.02022,76.34319,bus_stop
 OSM-9333852892,Kunnumpuram,കുന്നുംപ്പുറം,Ernakulam,,10.01737,76.33598,bus_stop
-OSM-9333852895,Vazhakkala,വാഴക്കാല,Ernakulam,,10.01216,76.32557,bus_stop
-OSM-9333852896,Padivattom,പാടിവട്ടം,Ernakulam,,10.00697,76.3155,bus_stop
 OSM-9334064927,KV,കെ.വി,Ernakulam,,9.95567,76.26974,bus_stop
 OSM-9334232656,Cherai Beach Junction,ചെറായി ബീച്ച് ജംങ്ഷൻ,Ernakulam,,10.14325,76.19205,bus_stop
 OSM-9334232664,Pallippuram Post Office,പള്ളിപ്പുറം പോസ്റ്റ് ഓഫീസ്,Ernakulam,,10.17289,76.17654,bus_stop
 OSM-9334232666,Sree Krishna Temple,ശ്രീകൃഷ്ണക്ഷേത്രം,Ernakulam,,10.17935,76.17301,bus_stop
-OSM-9334232667,Sree Krishna Temple,ശ്രീകൃഷ്ണക്ഷേത്രം,Ernakulam,,10.17828,76.17329,bus_stop
 OSM-9334232668,St Joseph LP School,സെന്റ് ജോസഫ് എൽ.പി. സ്കൂൾ,Ernakulam,,10.18145,76.17474,bus_stop
 OSM-9334239959,Kaalamukk,കാളമുക്ക്,Ernakulam,,9.98466,76.24086,bus_stop
 OSM-9334239961,Belbo Junction,ബെൽബോ ജംങ്ഷൻ,Ernakulam,,9.99217,76.23832,bus_stop
@@ -4279,14 +4046,10 @@ OSM-9334743255,Anavathil,ആനവാതിൽ,Ernakulam,,9.95772,76.25797,bus_s
 OSM-9336655773,Chettibhagam Junction,ചെട്ടിഭാഗം ജംങ്ഷൻ,Ernakulam,,10.07882,76.27071,bus_stop
 OSM-9336655774,SNDP Junction,എസ്.എൻ.ഡി.പി. ജംങ്ഷൻ,Ernakulam,,10.0801,76.2732,bus_stop
 OSM-9336655777,Bramasthanam,ബ്രഹ്മസ്ഥാനം,Ernakulam,,10.04672,76.29681,bus_stop
-OSM-9336779664,Edappally Junction,ഇടപ്പള്ളി ജംഗ്ഷൻ,Ernakulam,,10.02384,76.30769,bus_stop
 OSM-9336869609,Maharaja's Ground Metro,മഹാരാജാസ് ഗ്രൌണ്ട് മെട്രോ,Ernakulam,,9.97285,76.28505,bus_stop
-OSM-9336869610,Shenoys,ഷേണായീസ്,Ernakulam,,9.97682,76.28425,bus_stop
 OSM-9338216874,Kasba Police Station,കസബ പോലീസ് സ്റ്റേഷൻ,Ernakulam,,9.98884,76.28254,bus_stop
 OSM-9338216876,Cemetery Mukk,സെമിത്തേരി മുക്ക്,Ernakulam,,9.99215,76.28149,bus_stop
-OSM-9338216879,Lourde's Hospital,ലൂർദ് ഹോസ്പിറ്റൽ,Ernakulam,,10.00599,76.2766,bus_stop
 OSM-9338216880,School Padi,സ്കൂൾ പടി,Ernakulam,,10.00941,76.27612,bus_stop
-OSM-9338216886,School Padi,സ്കൂൾ പടി,Ernakulam,,10.00986,76.27757,bus_stop
 OSM-9338216888,Vaduthala,വടുതല,Ernakulam,,10.02056,76.2742,bus_stop
 OSM-9338216890,Vaduthala Palli,വടുതല പള്ളി,Ernakulam,,10.02182,76.2741,bus_stop
 OSM-9338216892,Vaduthala Palam,വടുതല പാലം,Ernakulam,,10.02395,76.27389,bus_stop
@@ -4302,7 +4065,6 @@ OSM-9338216911,Kappela,കപ്പേള,Ernakulam,,10.04683,76.28687,bus_stop
 OSM-9338216915,Cheranalloor Bagavathy Temple,ചേരാനെല്ലൂർ ഭഗവതിക്ഷേത്രം,Ernakulam,,10.05374,76.28827,bus_stop
 OSM-9338240418,Naduvilapalli,നാടുവിലാപള്ളി,Ernakulam,,10.05878,76.28681,bus_stop
 OSM-9338240420,Shappumpady,ഷാപ്പുംപടി,Ernakulam,,10.06162,76.28595,bus_stop
-OSM-9338240421,Shappumpady,ഷാപ്പുംപടി,Ernakulam,,10.06236,76.28599,bus_stop
 OSM-9338240422,Cheranalloor,ചേരാനെല്ലൂർ,Ernakulam,,10.06877,76.28341,bus_stop
 OSM-9338240423,Bankpady,ബാങ്കുപടി,Ernakulam,,10.0641,76.28518,bus_stop
 OSM-9338448707,KB Hospital,കെബി ഹോസ്പിറ്റൽ,Ernakulam,,10.15866,76.35637,bus_stop
@@ -4314,9 +4076,7 @@ OSM-9338448713,Nedumbassery,നെടുമ്പാശ്ശേരി,Ernakulam
 OSM-9338448716,Angamaly South,അങ്കമാലി സൌത്ത്,Ernakulam,,10.17472,76.375,bus_stop
 OSM-9338514717,Bombay Oils,ബോംബെ ഓയിൽസ്,Ernakulam,,10.17711,76.37205,bus_stop
 OSM-9338514718,TELK,ടെൽക്ക്,Ernakulam,,10.17854,76.37817,bus_stop
-OSM-9338514721,KSRTC,കെ.എസ്.ആർ.ടി.സി,Ernakulam,,10.19659,76.38532,bus_stop
 OSM-9338514722,Angamaly Town,അങ്കമാലി ടൌൺ,Ernakulam,,10.19544,76.38583,bus_stop
-OSM-9338514723,KSRTC,കെ.എസ്.ആർ.ടി.സി,Ernakulam,,10.19478,76.38608,bus_stop
 OSM-9339562611,Kombara Junction,കൊമ്പാറ ജങ്ഷൻ,Ernakulam,,9.98737,76.27684,bus_stop
 OSM-9340054458,Oberon Mall,ഒബ്രോൺ മാൾ,Ernakulam,,10.01423,76.31139,bus_stop
 OSM-9340237036,Puthenkav Ambalam,പുത്തൻകാവ് അമ്പലം,Ernakulam,,10.2041,76.33776,bus_stop
@@ -4357,7 +4117,6 @@ OSM-9346401794,Alangad,ആലങ്ങാട്,Ernakulam,,10.12242,76.30149,bus
 OSM-9346401796,KEM HIgh School,കെ.ഇ.എം. ഹൈ സ്കൂൾ,Ernakulam,,10.12873,76.30152,bus_stop
 OSM-9346401798,Kottappuram,കോട്ടപ്പുറം,Ernakulam,,10.12867,76.3033,bus_stop
 OSM-9346401803,UC College,യുസി കോളേജ്,Ernakulam,,10.12488,76.33398,bus_stop
-OSM-9346401804,UC College,യുസി കോളേജ്,Ernakulam,,10.12572,76.33254,bus_stop
 OSM-9347272383,Kendriya Vidyalaya NAD Aluva,കേന്ദ്രിയ വിദ്യാലയം,Ernakulam,,10.06503,76.33164,bus_stop
 OSM-9347272385,Ambalapady,അമ്പലപ്പടി,Ernakulam,,10.06713,76.33778,bus_stop
 OSM-9347272387,Peringazha,പെരിങ്ങഴ,Ernakulam,,10.06865,76.34224,bus_stop
@@ -4375,7 +4134,6 @@ OSM-9347361621,Dynamic,ഡൈനാമിക്,Ernakulam,,10.07747,76.36393,bus
 OSM-9347361623,Valavu,വളവ്,Ernakulam,,10.07773,76.36525,bus_stop
 OSM-9348215222,Konthuruthy,കോന്തുരുത്തി,Ernakulam,,9.94142,76.30154,bus_stop
 OSM-9348215223,School Padi,സ്കൂൾ പടി,Ernakulam,,9.94193,76.2995,bus_stop
-OSM-9348215225,Konthuruthy,കോന്തുരുത്തി,Ernakulam,,9.94324,76.29872,bus_stop
 OSM-9348215227,AKG,എകെജി,Ernakulam,,9.9437,76.29705,bus_stop
 OSM-9348215230,Mattumel Junction,മാട്ടുമ്മേൽ ജംങ്ഷൻ,Ernakulam,,9.94309,76.29491,bus_stop
 OSM-9348215232,Chakola,ചക്കോള,Ernakulam,,9.94576,76.29351,bus_stop
@@ -4387,14 +4145,12 @@ OSM-9351712004,Vakkeelmukku,വക്കീൽമുക്ക്,Ernakulam,,9.81
 OSM-9351736428,INTUC Junction,ഐഎൻടിയുസി ജംങ്ഷൻ,Ernakulam,,9.92745,76.31776,bus_stop
 OSM-9351736430,Madavana,മടവന,Ernakulam,,9.91246,76.3169,bus_stop
 OSM-9351736432,Madavana Junction,മടവന ജംങ്ഷൻ,Ernakulam,,9.91141,76.31671,bus_stop
-OSM-9351978089,Appolo,അപ്പോളോ,Ernakulam,,10.06177,76.32308,bus_stop
 OSM-9351978090,Puthiya Road,പുതിയ റോഡ്,Ernakulam,,10.06826,76.32275,bus_stop
 OSM-9351978092,Kuttikkattukara,കുറ്റിക്കാട്ടുകര,Ernakulam,,10.07143,76.3246,bus_stop
 OSM-9351978094,Quaters,ക്വാർട്ടേഴ്സ്,Ernakulam,,10.07368,76.32628,bus_stop
 OSM-9351978096,IAC,ഐഎസി,Ernakulam,,10.07931,76.3276,bus_stop
 OSM-9351978098,Palli Padi,പള്ളി പടി,Ernakulam,,10.08074,76.3256,bus_stop
 OSM-9351978100,Geetha,ഗീത,Ernakulam,,10.0794,76.3214,bus_stop
-OSM-9351978103,Paathalam,പാതാളം,Ernakulam,,10.07708,76.31822,bus_stop
 OSM-9351978104,ESI Dispensary,ഇഎസ്ഐ ഡിസ്പെൻസറി,Ernakulam,,10.0755,76.31455,bus_stop
 OSM-9351978106,Society,സൊസൈറ്റി,Ernakulam,,10.07401,76.3096,bus_stop
 OSM-9351978109,TCC,ടിസിസി,Ernakulam,,10.07422,76.30361,bus_stop
@@ -4426,7 +4182,6 @@ OSM-9352281206,Kausalya Nagar,കൌസല്യ നഗർ,Ernakulam,,10.00968,7
 OSM-9352281208,Karukappilly Junction,കറുകപ്പിള്ളി ജംങ്ഷൻ,Ernakulam,,10.00703,76.29455,bus_stop
 OSM-9352281210,Karukappilly,കറുകപ്പിള്ളി,Ernakulam,,10.00498,76.29514,bus_stop
 OSM-9352281212,Microwave Junction,മൈക്രോവേവ് ജംഗ്ഷൻ,Ernakulam,,10.00223,76.2957,bus_stop
-OSM-9352281214,Deshabhimani,ദേശാഭിമാനി,Ernakulam,,9.99845,76.29639,bus_stop
 OSM-9352457299,Kavarapparambu,കവരപ്പറമ്പ്,Ernakulam,,10.17831,76.39809,bus_stop
 OSM-9352457301,Thazhathu Pally,താഴത്തു പള്ളി,Ernakulam,,10.17508,76.39842,bus_stop
 OSM-9352457303,Divine Hospital,ഡിവൈൻ ഹോസ്പിറ്റൽ,Ernakulam,,10.17145,76.39835,bus_stop
@@ -4438,7 +4193,6 @@ OSM-9352457316,Piraroor Diary,പിരാരൂർ ഡയറി,Ernakulam,,10.1
 OSM-9352464618,Manakkapady,മനയ്ക്കപ്പടി,Ernakulam,,10.16737,76.41824,bus_stop
 OSM-9352464620,Ambalanada,അമ്പലനട,Ernakulam,,10.16888,76.42202,bus_stop
 OSM-9352464622,St Antonys School,സെന്റ് ആന്റണീസ് സ്കൂൾ,Ernakulam,,10.1701,76.42531,bus_stop
-OSM-9352464626,Kalady,കാലടി,Ernakulam,,10.16568,76.4383,bus_stop
 OSM-9352464628,Mathaipady,മത്തായിപടി,Ernakulam,,10.16494,76.43693,bus_stop
 OSM-9352464631,Vattathara,വട്ടത്തറ,Ernakulam,,10.16122,76.43317,bus_stop
 OSM-9352464633,Ambalanada,അമ്പലനട,Ernakulam,,10.15718,76.4289,bus_stop
@@ -4455,7 +4209,6 @@ OSM-9352464658,Chowara Kadavu,ചൊവ്വര കടവ്,Ernakulam,,10.1256
 OSM-9352464660,Thoombakadavu,തൂമ്പാക്കടവ്,Ernakulam,,10.12471,76.37964,bus_stop
 OSM-9352464673,Chowara Railway Gate,ചൊവ്വര റെയിൽവെ ഗേറ്റ്,Ernakulam,,10.11904,76.36241,bus_stop
 OSM-9352464675,Kizhakke Desham,കിഴക്കേ ദേശം,Ernakulam,,10.12138,76.35699,bus_stop
-OSM-9353630192,Pump Junction,,Ernakulam,,10.10764,76.35931,bus_stop
 OSM-9355201775,Vettukadavu,വെട്ടുകടവ്,Ernakulam,,10.08737,76.29601,bus_stop
 OSM-9355201777,FACT Company,ഫാക്റ്റ് കമ്പനി,Ernakulam,,10.08915,76.29528,bus_stop
 OSM-9355201779,Canal,കനാൽ,Ernakulam,,10.09095,76.29421,bus_stop
@@ -4478,7 +4231,6 @@ OSM-9356194140,Choorakkad Junction,ചൂരക്കാട് ജംങ്ഷ�
 OSM-9356194141,Kinar,കിണർ,Ernakulam,,9.93356,76.3534,bus_stop
 OSM-9356194143,Kannankulangara Junction,കണ്ണൻകുളങ്ങര ജംങ്ഷൻ,Ernakulam,,9.93868,76.35141,bus_stop
 OSM-9356194145,Kizhakkekotta,കിഴക്കേക്കോട്ട,Ernakulam,,9.94207,76.35012,bus_stop
-OSM-9356194148,Thrippunithura Old Bus Stand,,Ernakulam,,9.94851,76.34735,bus_stop
 OSM-9356194149,Thrippunithura Old Stand,തൃപ്പൂണിത്തറ പഴയ സ്റ്റാന്റ്,Ernakulam,,9.94836,76.34754,bus_stop
 OSM-9356194150,S N Junction,എസ് എൻ ജംങ്ഷൻ,Ernakulam,,9.95392,76.34492,bus_stop
 OSM-9356194152,Petta East,പേട്ട ഈസ്റ്റ്,Ernakulam,,9.95152,76.33566,bus_stop
@@ -4497,7 +4249,6 @@ OSM-9356237190,Menakakotta,മേനകക്കോട്ട,Ernakulam,,9.95281,
 OSM-9356237191,Statue Junction,സ്റ്റാച്യു ജംങ്ഷൻ,Ernakulam,,9.94489,76.34606,bus_stop
 OSM-9356237192,Puthiyakavu,പുതിയകാവ്,Ernakulam,,9.92433,76.35919,bus_stop
 OSM-9356237193,Valiyakulam,വലിയകുളം,Ernakulam,,9.90642,76.36699,bus_stop
-OSM-9356237194,Nadakkavu,നടക്കാവ്,Ernakulam,,9.89872,76.36896,bus_stop
 OSM-9356237195,Madam,മഠം,Ernakulam,,9.88565,76.37405,bus_stop
 OSM-9360637947,Pullepady Junction,പുല്ലേപ്പടി ജംഗ്ഷൻ,Ernakulam,,9.98078,76.28468,bus_stop
 OSM-9360637948,Kacheripadi,കച്ചേരിപ്പടി,Ernakulam,,9.98607,76.28328,bus_stop
@@ -4583,7 +4334,6 @@ OSM-9376677890,Velarampally,വെള്ളാരംപള്ളി,Ernakulam,,1
 OSM-9376677892,Milumpadi,മില്ലുമ്പടി,Ernakulam,,10.13819,76.42958,bus_stop
 OSM-9376677894,Kanjoor Palli,കാഞ്ഞൂർ പള്ളി,Ernakulam,,10.1415,76.42901,bus_stop
 OSM-9376677896,Company Pady,കമ്പനി പടി,Ernakulam,,10.15847,76.42947,bus_stop
-OSM-9379424112,Chalikkavattom,ചളിക്കവട്ടം,Ernakulam,,9.9804,76.3169,bus_stop
 OSM-9379471064,CMFRI,സി.എം.എഫ്.ആർ.ഐ,Ernakulam,,9.9877,76.27172,bus_stop
 OSM-9379471066,Goshree Junction,കാളമുക്ക്,Ernakulam,,9.99299,76.27005,bus_stop
 OSM-9379471068,Bolgatty Palli,ബോൾഗാട്ടി പള്ളി,Ernakulam,,9.99541,76.26456,bus_stop
@@ -4607,7 +4357,6 @@ OSM-9379471102,Padipurakal Kshetram,പടിപ്പുരക്കൽ ക്�
 OSM-9379471104,Mulavukadu North,മുളവുകാട് നോർത്ത്,Ernakulam,,10.03209,76.25415,bus_stop
 OSM-9379471106,Mulavukadu,മുളവുകാട്,Ernakulam,,10.0335,76.25301,bus_stop
 OSM-9379961864,Chottanikkara,ചോറ്റാനിക്കര,Ernakulam,,9.92874,76.39071,bus_stop
-OSM-9380074364,Kaloor,കലൂർ,Ernakulam,,9.99689,76.29133,bus_stop
 OSM-9385536952,Kallumadom Ambalam,കല്ലുമഠം അമ്പലം,Ernakulam,,10.0469,76.22842,bus_stop
 OSM-9385536954,Convent Road Junction,കോൺവെന്റ് റോഡ് ജംഗ്ഷൻ,Ernakulam,,10.04588,76.22071,bus_stop
 OSM-9385536956,Society Pady,സൊസൈറ്റി പടി,Ernakulam,,10.04523,76.21805,bus_stop
@@ -4620,7 +4369,6 @@ OSM-9385571976,Government Higher Secondary School,ഗവണ്മെന്റ്
 OSM-9385571978,Kapela,കപ്പേള,Ernakulam,,10.03074,76.23224,bus_stop
 OSM-9385633257,Chittoor Ferry,ചിറ്റൂർ ഫെറി,Ernakulam,,10.03817,76.27002,bus_stop
 OSM-9385633259,Kolarikkal Kurishu Palli,കൊളാരിക്കൽ കുരിശ് പള്ളി,Ernakulam,,10.03778,76.27237,bus_stop
-OSM-9385930530,Shanmugapuram,പച്ചാളം,Ernakulam,,10.00441,76.27692,bus_stop
 OSM-9388019721,Asst Transport Office,,Ernakulam,,10.19575,76.38672,bus_stop
 OSM-9388068947,Ambalamugal Ambalam,അമ്പലമുകൾ അമ്പലം,Ernakulam,,9.95553,76.36152,bus_stop
 OSM-9388068951,PDPP,പിഡിപിപി,Ernakulam,,9.96698,76.37769,bus_stop
@@ -4635,7 +4383,6 @@ OSM-9388068980,Morakkala,മോറക്കാല,Ernakulam,,10.02001,76.40218,b
 OSM-9388068984,Pallikkara Health,പള്ളിക്കര ഹെൽത്ത്,Ernakulam,,10.02317,76.40258,bus_stop
 OSM-9388068986,Pallikkara,പള്ളിക്കര,Ernakulam,,10.02518,76.40372,bus_stop
 OSM-9388068989,Maavinchuvadu,മാവിൻചുവട്,Ernakulam,,10.03382,76.4068,bus_stop
-OSM-9388068991,Kizhakkambalam,കിഴക്കമ്പലം,Ernakulam,,10.03669,76.40712,bus_stop
 OSM-9388068993,Thamarachal,താമരച്ചാൽ,Ernakulam,,10.0424,76.40375,bus_stop
 OSM-9388068995,Pazhanganad Hospital,പഴങ്ങനാട് ആശുപത്രി,Ernakulam,,10.04445,76.39714,bus_stop
 OSM-9388068997,Kappela Pady,കപ്പേള പടി,Ernakulam,,10.04652,76.3941,bus_stop
@@ -4741,7 +4488,6 @@ OSM-9398832089,Navodaya,നവോദയ,Ernakulam,,10.02716,76.35984,bus_stop
 OSM-9398832091,Pallathupadi,പള്ളതുപടി,Ernakulam,,10.0248,76.35686,bus_stop
 OSM-9398832093,Athani,അത്താണി,Ernakulam,,10.02099,76.35282,bus_stop
 OSM-9398832095,Shappumpady,ഷാപ്പുംപടി,Ernakulam,,10.01806,76.35105,bus_stop
-OSM-9399129070,Kakkanad Civil Station,കാക്കനാട് സിവിൽ സ്റ്റേഷൻ,Ernakulam,,10.0174,76.34496,bus_stop
 OSM-9399129073,Irumpanam,ഇരുമ്പനം,Ernakulam,,9.95872,76.3584,bus_stop
 OSM-9399129076,Post Office,പോസ്റ്റ് ഓഫീസ്,Ernakulam,,9.96689,76.35729,bus_stop
 OSM-9399129078,Manakkapady,മനയ്ക്കപ്പടി,Ernakulam,,9.96952,76.35654,bus_stop
@@ -4800,7 +4546,6 @@ OSM-9402200492,Vayanakod Valavu,വയനക്കോട് വളവ്,Ernakul
 OSM-9402200495,Kolottimoola,കൊളോട്ടിമൂല,Ernakulam,,10.04725,76.36697,bus_stop
 OSM-9402200500,Malikappady Juma Masjid,മല്ലികപ്പടി ജുമാ മസ്ജിദ്,Ernakulam,,10.0527,76.38449,bus_stop
 OSM-9402200502,Malikappady,മല്ലികപ്പടി,Ernakulam,,10.05239,76.38698,bus_stop
-OSM-9402200503,Maliekappady,മാളിയേക്കപ്പടി,Ernakulam,,10.05245,76.3869,bus_stop
 OSM-9402200505,Alancherymugal,ആലഞ്ചെരി മുഗൾ,Ernakulam,,10.05744,76.39098,bus_stop
 OSM-9407402310,Godown,ഗോഡൌൺ,Ernakulam,,10.06854,76.2984,bus_stop
 OSM-9407402312,Ambhalam,അമ്പലം,Ernakulam,,10.06582,76.30017,bus_stop
@@ -4811,7 +4556,6 @@ OSM-9407441421,Convent,കോൺവെന്റ്,Ernakulam,,10.0546,76.30242,b
 OSM-9407441423,Colony,കോളനി,Ernakulam,,10.05283,76.3024,bus_stop
 OSM-9407441425,Janatha,ജനത,Ernakulam,,10.05093,76.30287,bus_stop
 OSM-9407441427,Work Shop,വർക്ക് ഷോപ്പ്,Ernakulam,,10.04612,76.3026,bus_stop
-OSM-9407441429,Company Pady,കമ്പനി പടി,Ernakulam,,10.07332,76.29825,bus_stop
 OSM-9407476247,Kumbalam North,കുമ്പളം നോർത്ത്,Ernakulam,,9.91981,76.30518,bus_stop
 OSM-9407476249,Panditji,പണ്ഡിറ്റ്ജി,Ernakulam,,9.91682,76.30547,bus_stop
 OSM-9407476251,Shappu,ഷാപ്പ്,Ernakulam,,9.91231,76.30589,bus_stop
@@ -4829,7 +4573,6 @@ OSM-9409817279,SNV,എസ്.എൻ.വി,Ernakulam,,10.13629,76.22802,bus_stop
 OSM-9415046626,St Francis Church,സെന്റ് ഫ്രാൻസിസ് പള്ളി,Ernakulam,,9.98623,76.29613,bus_stop
 OSM-9415126235,Kanal,കനാൽ,Ernakulam,,10.114,76.34222,bus_stop
 OSM-9415185664,Thaikavu,തൈകാവ്,Ernakulam,,10.06627,76.46257,bus_stop
-OSM-9416179580,Kaloor,കലൂർ,Ernakulam,,9.99327,76.28889,bus_stop
 OSM-9417031585,Moolamkuzhi,മൂലംകുഴി,Ernakulam,,9.93942,76.24853,bus_stop
 OSM-9417031587,Beach Road,ബീച് റോഡ്,Ernakulam,,9.93942,76.2447,bus_stop
 OSM-9417516974,EMS,ഇ.എം.എസ്,Ernakulam,,10.10019,76.27973,bus_stop
@@ -4851,7 +4594,6 @@ OSM-9417694227,Colony,കോളനി,Ernakulam,,9.99847,76.3406,bus_stop
 OSM-9417694228,Anamukku,ആനമൂക്ക്,Ernakulam,,9.9961,76.34123,bus_stop
 OSM-9417694230,Thuthiyoor,തുതിയൂർ,Ernakulam,,9.99497,76.34256,bus_stop
 OSM-9417694232,Thuthiyoor Bus Stand,തുതിയൂർ ബസ് സ്റ്റാൻഡ്,Ernakulam,,9.99137,76.34355,bus_stop
-OSM-9417886312,Karuvelippadi East,കരുവേലിപ്പടി കിഴക്ക്,Ernakulam,,9.93979,76.26002,bus_stop
 OSM-9417886313,Chemmeens Junction,ചെമ്മൺസ് ജംങ്ഷൻ,Ernakulam,,9.93923,76.25333,bus_stop
 OSM-9418081836,Maritime University,മാരിടൈം സര്‍വകലാശാല,Ernakulam,,9.92837,76.28778,bus_stop
 OSM-9418081839,Randaampadi,രണ്ടാം പടി,Ernakulam,,9.93515,76.30531,bus_stop
@@ -4927,7 +4669,6 @@ OSM-9420254470,FACT Ambalamedu,എഫ്.എ.സി.റ്റി അമ്പല
 OSM-9420254472,Vennithara,വെണ്ണിത്തറ,Ernakulam,,9.99324,76.38954,bus_stop
 OSM-9420254474,Mechirapadi,മേച്ചിറപ്പടി,Ernakulam,,9.99068,76.39349,bus_stop
 OSM-9420364728,Colony,കോളനി,Ernakulam,,9.92979,76.30072,bus_stop
-OSM-9420406913,Changampuzha Park,ചങ്ങമ്പുഴ പാർക്ക്,Ernakulam,,10.017,76.30197,bus_stop
 OSM-9420447267,Kothad Ferry,കോതാട് ഫെറി,Ernakulam,,10.05782,76.272,bus_stop
 OSM-9420447269,Post Office,പോസ്റ്റ് ഓഫീസ്,Ernakulam,,10.05591,76.27193,bus_stop
 OSM-9420447271,Malutty,മാളുട്ടി,Ernakulam,,10.05366,76.27171,bus_stop
@@ -4938,10 +4679,7 @@ OSM-9420519981,Parappuram,പാറപ്പുറം,Ernakulam,,10.01365,76.433
 OSM-9420519984,Pancode,പാങ്ങോട്,Ernakulam,,10.00814,76.43848,bus_stop
 OSM-9420519992,Maavinchuvadu,മാവിൻചുവട്,Ernakulam,,10.03662,76.44924,bus_stop
 OSM-9420519996,Anjilichuvadu,ആഞ്ഞിലിച്ചുവട്,Ernakulam,,10.04607,76.4493,bus_stop
-OSM-9420519998,Chelakkulam,ചേലകുളം,Ernakulam,,10.04853,76.44829,bus_stop
 OSM-9420739105,Post Office,പോസ്റ്റ് ഓഫീസ്,Ernakulam,,10.07166,76.27176,bus_stop
-OSM-9421098444,KSRTC,കെ.എസ്.ആർ.ടി.സി,Ernakulam,,10.19688,76.38445,bus_stop
-OSM-9422608257,Cheranelloor Signal,ചേരാനെല്ലൂർ സിഗ്നൽ,Ernakulam,,10.06048,76.28635,bus_stop
 OSM-9447183050,Gandhi Nagar,ഗാന്ധി നഗർ,Ernakulam,,9.97699,76.29283,bus_stop
 OSM-9447183052,Gandhi Nagar Junction,ഗാന്ധി നഗർ ജംങ്ഷൻ,Ernakulam,,9.97748,76.29432,bus_stop
 OSM-9450727300,High Mass Light,ഹൈ മാസ് ലൈറ്റ്,Ernakulam,,10.07726,76.41942,bus_stop
@@ -4974,11 +4712,9 @@ OSM-9468204414,Arakkadavu,അറക്കകടവു,Ernakulam,,9.98959,76.3292
 OSM-9468204416,Eroor North,ഏരൂർ നോർത്ത്,Ernakulam,,9.98571,76.33008,bus_stop
 OSM-9468309521,Marankulangara,മാരൻകുളങ്ങര,Ernakulam,,9.97548,76.33543,bus_stop
 OSM-9468309525,Mathoor,മാത്തൂർ,Ernakulam,,9.9719,76.33689,bus_stop
-OSM-9471282562,Kundanoor Junction,കുണ്ടന്നൂർ ജംങ്ഷൻ,Ernakulam,,9.93675,76.31721,bus_stop
 OSM-9471375058,Ponnurunni Temple,പൊന്നുരുന്നി ക്ഷേത്രം,Ernakulam,,9.97262,76.31667,bus_stop
 OSM-9471375060,Ponnurunni Temple,പൊന്നുരുന്നി ക്ഷേത്രം,Ernakulam,,9.97863,76.31421,bus_stop
 OSM-9471375064,Puthiya Road,പുതിയ റോഡ്,Ernakulam,,9.98998,76.30987,bus_stop
-OSM-9471375065,Puthiya Road,,Ernakulam,,9.99113,76.3094,bus_stop
 OSM-9480591860,Chengal,ചെങ്കൽ,Ernakulam,,10.16785,76.43531,bus_stop
 OSM-9480591862,Periyar,പെരിയാർ,Ernakulam,,10.17883,76.41772,bus_stop
 OSM-9480591864,Hotel Flora,ഹോട്ടൽ ഫ്ലോറ,Ernakulam,,10.16061,76.39058,bus_stop
@@ -5004,11 +4740,8 @@ OSM-9498299671,Hira Public School,ഹിറ പബ്ലിക് സ്കൂ�
 OSM-9498299673,Cheppanam bund,ചേപ്പനം ബണ്ട്,Ernakulam,,9.90433,76.3307,bus_stop
 OSM-9498299675,Puthiyedathu,പുതിയേടത്തു,Ernakulam,,9.90304,76.32662,bus_stop
 OSM-9498363692,Thengodu,തെങ്ങോട്,Ernakulam,,10.02366,76.36903,bus_stop
-OSM-9512890319,Ponnarimangalam,പൊന്നാരിമംഗലം,Ernakulam,,10.00428,76.26025,bus_stop
-OSM-9512890321,Mulavukadu,മുളവുകാട്,Ernakulam,,10.03427,76.25303,bus_stop
 OSM-9512890322,Mulavukadu Panchayat,മുളവുകാട്,Ernakulam,,10.02393,76.25166,bus_stop
 OSM-9512890323,Police Station,പോലീസ് സ്റ്റേഷൻ,Ernakulam,,10.01402,76.25541,bus_stop
-OSM-9512890324,Bolgatty,ബോൾഗാട്ടി,Ernakulam,,9.99179,76.26429,bus_stop
 OSM-9512890328,Pizhala,പിഴല,Ernakulam,,10.04557,76.25899,bus_stop
 OSM-9513177530,Kaipadamugal Junction,കൈപ്പടമുഗൾ ജങ്ഷൻ,Ernakulam,,10.0413,76.33843,bus_stop
 OSM-9513177533,Cusat,കുസാറ്റ്,Ernakulam,,10.04607,76.33743,bus_stop
@@ -5034,8 +4767,6 @@ OSM-9517064413,Piravom New Stand,പിറവം പുതിയ സ്റ്റ
 OSM-9517065123,Piravom KSRTC,പിറവം കെ.എസ്.ആർ.ടി.സി,Ernakulam,,9.87204,76.48765,bus_stop
 OSM-9517065124,Piravom,പിറവം,Ernakulam,,9.87448,76.4884,bus_stop
 OSM-9517065125,Pallikavala,പള്ളിക്കവല,Ernakulam,,9.8765,76.48746,bus_stop
-OSM-9517065132,AP Varkey Hospital,എ.പി വർക്കി ഹോസ്പിറ്റൽ,Ernakulam,,9.88483,76.44774,bus_stop
-OSM-9517065142,Karavatte Kurish,കരവട്ടെ കുരിശ്,Ernakulam,,9.90093,76.39425,bus_stop
 OSM-9517065146,Mulanthuruthy,മുളന്തുരുത്തി,Ernakulam,,9.90028,76.38458,bus_stop
 OSM-9517065147,Mulanthuruthy Pallithazham,മുളന്തുരുത്തി പള്ളിത്താഴം,Ernakulam,,9.90055,76.38355,bus_stop
 OSM-9526984641,Pannayakulam,പാനായിക്കുളം,Ernakulam,,10.10719,76.29573,bus_stop
@@ -5055,10 +4786,7 @@ OSM-9527045911,Kuzhipanam,കുഴിപ്പണം,Ernakulam,,10.09093,76.235
 OSM-9527045913,Telephone Exchange,ടെലഫോൺ എക്സ്ചേഞ്ച്,Ernakulam,,10.0981,76.23401,bus_stop
 OSM-9527045915,Kudiyakulangara,കുടിയാകുളങ്ങര,Ernakulam,,10.11419,76.23532,bus_stop
 OSM-9527159117,Kada,കട,Ernakulam,,10.11581,76.23853,bus_stop
-OSM-9527159119,Kaitharam,കൈതാരം,Ernakulam,,10.11516,76.24252,bus_stop
 OSM-9527281597,Seminari Padi,സെമിനാരി പടി,Ernakulam,,10.1206,76.33848,bus_stop
-OSM-9527281608,Namborichante aal,നമ്പൂരിച്ചന്റെ ആൽ,Ernakulam,,10.14875,76.22907,bus_stop
-OSM-9527281609,North Paravur,വടക്കൻ പറവൂർ,Ernakulam,,10.14913,76.23266,bus_stop
 OSM-9527760163,Nechoor,നെച്ചൂർ,Ernakulam,,9.90852,76.46639,bus_stop
 OSM-9527760165,Peenapady,പീനപ്പടി,Ernakulam,,9.90773,76.46446,bus_stop
 OSM-9527760167,Peenapady Junction,പീനപ്പടി ജംങ്ഷൻ,Ernakulam,,9.90666,76.4617,bus_stop
@@ -5080,7 +4808,6 @@ OSM-9527760202,Vadakke Kurish,വടക്കേ കുരിശ്,Ernakulam,,9
 OSM-9527760205,Mulamthuruthy Gate,മുളന്തുരുത്തി ഗേറ്റ്,Ernakulam,,9.90656,76.38775,bus_stop
 OSM-9527760207,Vattukunnu,വട്ടുകുന്ന്,Ernakulam,,9.91356,76.38793,bus_stop
 OSM-9527760209,Eruveli Junction,ഏരുവേലി ജംങ്ഷൻ,Ernakulam,,9.92022,76.3898,bus_stop
-OSM-9527864674,Puthiyakavu,പുതിയകാവ്,Ernakulam,,9.92202,76.35749,bus_stop
 OSM-9527864676,Souparnika,സൗപർണ്ണിക,Ernakulam,,9.91993,76.35812,bus_stop
 OSM-9527864678,Kandanad,കണ്ടനാട്,Ernakulam,,9.91656,76.35939,bus_stop
 OSM-9527864680,Kandanad Junction,കണ്ടനാട് ജംങ്ഷൻ,Ernakulam,,9.91294,76.36043,bus_stop
@@ -5101,21 +4828,14 @@ OSM-9546862859,Poisha,പൊഇഷ,Ernakulam,,10.03486,76.29563,bus_stop
 OSM-9546862861,Amrita Hospital & University Med School,അമൃത ആശുപത്രി & മെഡിക്കൽ കോളേജ്,Ernakulam,,10.034,76.294,bus_stop
 OSM-9549601093,St George Pally,സെന്റ് ജോർജ് പള്ളി,Ernakulam,,10.03986,76.35659,bus_stop
 OSM-9549601095,Millumpady,മില്ലുമ്പടി,Ernakulam,,10.03367,76.357,bus_stop
-OSM-9561988292,Shenoys,ഷേണായീസ്,Ernakulam,,9.97833,76.28374,bus_stop
 OSM-9561988293,KSRTC Station Ernakulam,എറണാകുളം സൌത്ത് കെ.എസ്.ആർ.ടി.സി,Ernakulam,,9.97786,76.28883,bus_stop
 OSM-9561988294,South Railway,സൌത്ത് റെയിൽവെ,Ernakulam,,9.9767,76.29179,bus_stop
 OSM-9561988295,Railway Station,റെയിൽവേ സ്റ്റേഷൻ,Ernakulam,,9.97091,76.29745,bus_stop
-OSM-9565331789,Jaarapady,ജാറപ്പടി,Ernakulam,,10.147,76.24982,bus_stop
-OSM-9565331790,Mannam,മന്നം,Ernakulam,,10.14563,76.25367,bus_stop
-OSM-9565331791,Jaarapady,ജാറപ്പടി,Ernakulam,,10.14691,76.25082,bus_stop
 OSM-9565354540,Fact,എഫ്.എ.സി.റ്റി,Ernakulam,,10.06972,76.30574,bus_stop
-OSM-9565354541,Godown,ഗോഡൌൺ,Ernakulam,,10.06703,76.29879,bus_stop
-OSM-9565354542,Cheranelloor Signal,ചേരാനെല്ലൂർ സിഗ്നൽ,Ernakulam,,10.06207,76.28915,bus_stop
 OSM-9565354543,Koorampadam,കൂരമ്പാടം,Ernakulam,,10.05078,76.27711,bus_stop
 OSM-9565354545,Pharmacy,ഫാർമസി,Ernakulam,,10.06417,76.29492,bus_stop
 OSM-9565354548,Anavathil Junction,ആനവാതിൽ ജംങ്ഷൻ,Ernakulam,,10.07016,76.31591,bus_stop
 OSM-9567497447,Malliankara,മാലിയങ്കര,Ernakulam,,10.17502,76.1818,bus_stop
-OSM-9567587296,Peppathy,പേപ്പതി,Ernakulam,,9.88284,76.45735,bus_stop
 OSM-9567587297,Karoorkavu,കാരൂർകാവ്,Ernakulam,,9.89242,76.46244,bus_stop
 OSM-9567587302,Paramala Colony,പാറമല കോളനി,Ernakulam,,9.89561,76.45615,bus_stop
 OSM-9567587303,Memmugham,മേമ്മുഖം,Ernakulam,,9.89875,76.45145,bus_stop
@@ -5143,11 +4863,9 @@ OSM-9570095508,Kuttamassery,കുട്ടമശ്ശേരി,Ernakulam,,10.1
 OSM-9570095509,Mahilaalayam,മഹിളാലയം,Ernakulam,,10.11654,76.37855,bus_stop
 OSM-9570095510,Thottumugham,തോട്ടുമുഖം,Ernakulam,,10.11011,76.37242,bus_stop
 OSM-9570095514,Ponekkara,പോണേക്കര,Ernakulam,,10.03679,76.2954,bus_stop
-OSM-9570117521,Chalakkal,ചാലക്കൽ,Ernakulam,,10.11757,76.40584,bus_stop
 OSM-9570117531,Municipality,മുൻസിപ്പാലിറ്റി,Ernakulam,,10.11394,76.47809,bus_stop
 OSM-9570117532,Perumbavoor KSRTC,പെരുമ്പാവൂർ കെ.എസ്.ആർ.ടി.സി,Ernakulam,,10.11098,76.48244,bus_stop
 OSM-9570724985,BMC College,ബി.എം.സി കോളേജ്,Ernakulam,,10.02745,76.33385,bus_stop
-OSM-9572303096,Thoshiba,തോഷിബ,Ernakulam,,10.05062,76.33502,bus_stop
 OSM-9604872576,Glass Factory,ഗ്ലാസ് ഫാക്റ്ററി,Ernakulam,,10.06,76.31027,bus_stop
 OSM-9604872578,Cemetery Pady,സെമിത്തേരി പടി,Ernakulam,,10.05957,76.3186,bus_stop
 OSM-9992084267,"Palarivattom Bustop, Towards Thammanam",,Ernakulam,,10.0019,76.30653,bus_stop
@@ -5178,7 +4896,6 @@ OSM-11145952614,Pezhakkappily D,,Ernakulam,,10.01808,76.56402,bus_stop
 OSM-11146445881,Vattolipadi,,Ernakulam,,10.11323,76.50825,bus_stop
 OSM-11146461308,Kuruppumpady Hospital,,Ernakulam,,10.11287,76.51664,bus_stop
 OSM-11146660702,Odakkali,,Ernakulam,,10.09449,76.55812,bus_stop
-OSM-11147517427,Odakkali,,Ernakulam,,10.09465,76.5574,bus_stop
 OSM-11148307393,Kallorkad Kavala,,Ernakulam,,9.94372,76.64278,bus_stop
 OSM-11148307394,Pallikunnu,,Ernakulam,,9.95296,76.65122,bus_stop
 OSM-11148307395,Bethlehm Kallorkad,,Ernakulam,,9.95537,76.65113,bus_stop
@@ -5187,7 +4904,6 @@ OSM-11148307397,Neerampuzha Kavala,,Ernakulam,,9.96449,76.65711,bus_stop
 OSM-11148307398,Ambalampadi,,Ernakulam,,9.96613,76.6615,bus_stop
 OSM-11148307399,Kallorkad Bus stand,,Ernakulam,,9.9656,76.67111,bus_stop
 OSM-11148307400,Kallorkkad Police station,,Ernakulam,,9.96952,76.67079,bus_stop
-OSM-11148307402,Kallorkad Police Station,,Ernakulam,,9.96935,76.67077,bus_stop
 OSM-11148307403,Kottakavala,,Ernakulam,,9.96983,76.65199,bus_stop
 OSM-11148307404,Enanellore Shap,,Ernakulam,,9.9786,76.64205,bus_stop
 OSM-11148350205,Ayavana,,Ernakulam,,9.984,76.63821,bus_stop
@@ -5284,7 +5000,6 @@ OSM-11172083939,Kadamattom,,Ernakulam,,9.97679,76.49787,bus_stop
 OSM-11172083940,Valakam Bedanipadi,,Ernakulam,,9.97922,76.51538,bus_stop
 OSM-11172083941,Valakam Junction,,Ernakulam,,9.98108,76.52036,bus_stop
 OSM-11172083942,vaysalapadi,,Ernakulam,,9.98668,76.52224,bus_stop
-OSM-11172083943,Vasalapadi,,Ernakulam,,9.98829,76.52254,bus_stop
 OSM-11172083944,Palanattikavala,,Ernakulam,,9.99809,76.52323,bus_stop
 OSM-11172083945,W kunnackal,,Ernakulam,,9.9998,76.52514,bus_stop
 OSM-11172083946,Kunnackal,,Ernakulam,,10.0022,76.52483,bus_stop
@@ -5318,7 +5033,6 @@ OSM-11173426002,Nirappu,,Ernakulam,,9.88253,76.5012,bus_stop
 OSM-11173426003,Kollickal,,Ernakulam,,9.87875,76.4986,bus_stop
 OSM-11173426004,Piravom Hospital Junction,,Ernakulam,,9.87413,76.49524,bus_stop
 OSM-11173426005,Pump Junction,,Ernakulam,,9.87249,76.49154,bus_stop
-OSM-11173426006,Piravom KSRTC,,Ernakulam,,9.87266,76.48719,bus_stop
 OSM-11173426007,Post Office Junction,,Ernakulam,,9.87642,76.48716,bus_stop
 OSM-11173426008,Piravom Bus Stand,,Ernakulam,,9.87457,76.48847,bus_stop
 OSM-11173430181,Anchalpetty,,Ernakulam,,9.90386,76.51722,bus_stop
@@ -5465,7 +5179,6 @@ OSM-13143332259,Taluk Hospital / Govt. Hospital,താലൂക് ആശുപ�
 OSM-13145934865,Perumattom South/Annoor Dental College,പെരുമറ്റം സൗത്ത് / അന്നൂർ ഡെന്റൽ കോളേജ്,Ernakulam,,9.99637,76.59387,bus_stop
 OSM-13151570804,Siddanpadi,,Ernakulam,,10.00065,76.6457,bus_stop
 OSM-13151570819,Pulinthanam HSS,,Ernakulam,,10.00439,76.65566,bus_stop
-OSM-13151570820,Pulinhanam HSS,,Ernakulam,,10.00432,76.65571,bus_stop
 OSM-13151570825,Pulinthanam LPS,,Ernakulam,,10.00347,76.6614,bus_stop
 OSM-13151570828,Pulinthanam,,Ernakulam,,10.00379,76.66347,bus_stop
 OSM-13151570909,Pulinthanam Church,,Ernakulam,,10.00475,76.66731,bus_stop
@@ -5478,7 +5191,6 @@ OSM-13373761902,Puthuchirakkavu,,Ernakulam,,9.99595,76.61244,bus_stop
 OSM-13373761904,Kadumpidi,,Ernakulam,,9.99733,76.61388,bus_stop
 OSM-13373761915,Parambanchery LPS,,Ernakulam,,10.00157,76.65033,bus_stop
 OSM-13375653609,Ayurveda Hospital,,Ernakulam,,10.01779,76.67238,bus_stop
-OSM-13375653610,Ayurveda Hosptital,,Ernakulam,,10.01773,76.67236,bus_stop
 OSM-13375653621,Kozhippilly Bridge,,Ernakulam,,10.05638,76.63276,bus_stop
 OSM-13375841610,Latha theatre,,Ernakulam,,9.97982,76.5845,bus_stop
 OSM-13389410277,Pulikkunneppadi,പുലിക്കുന്നേപ്പടി,Ernakulam,,10.03421,76.65923,bus_stop
@@ -5493,7 +5205,6 @@ OSM-13389438857,Eye hospital,,Ernakulam,,10.05885,76.64339,bus_stop
 OSM-13389438859,Sobhanapadi,,Ernakulam,,10.05899,76.63917,bus_stop
 OSM-13808000450,Areeckal,,Ernakulam,,10.22344,76.37595,bus_stop
 OSM-13808000452,Karukutty Kappela,,Ernakulam,,10.22689,76.37505,bus_stop
-OSM-13808000453,Karukutty Kappela,,Ernakulam,,10.22612,76.37492,bus_stop
 OSM-13906463258,Kundanoor Bus stop,,Ernakulam,,9.93706,76.31785,bus_stop
 OSM-14320258643,Chinmaya Vishwa Vidyapeeth Bus Stop,,Ernakulam,,9.88223,76.52562,bus_stop
 OSM-14337831659,Vilayakattupady,വിളയക്കാട്ടുപടി,Ernakulam,,9.85391,76.57519,bus_stop
@@ -5514,7 +5225,6 @@ OSM-14521131782,Meeran City,,Ernakulam,,10.17356,76.68799,bus_stop
 OSM-14523264767,Kunnuvazhy,കുന്നുവഴി,Ernakulam,,10.11219,76.42484,bus_stop
 OSM-15382325,Muncipal Hq,,Thrissur,,10.30647,76.33319,bus_stop
 OSM-15382358,ITI Junction,,Thrissur,,10.30568,76.33146,bus_stop
-OSM-267881353,Poochinnipadam,,Thrissur,,10.44161,76.21815,bus_stop
 OSM-344428259,Chiranellur Koombuzha Bridge,,Thrissur,,10.64026,76.12024,bus_stop
 OSM-662751107,mamapadi bus stop,,Thrissur,,10.60826,76.17954,bus_stop
 OSM-662819426,Avanoor,,Thrissur,,10.60104,76.18034,bus_stop
@@ -5632,7 +5342,6 @@ OSM-4349692589,Parapuram Bus Stop,,Thrissur,,10.21359,76.2865,bus_stop
 OSM-4349692689,Kuzhur School Bus Stop,,Thrissur,,10.21231,76.28998,bus_stop
 OSM-4349692789,Kuzhur Bank Junction,,Thrissur,,10.20791,76.29659,bus_stop
 OSM-4358965279,Christopher Nagar,,Thrissur,,10.48835,76.23739,bus_stop
-OSM-4358965280,Christopher Nagar,,Thrissur,,10.4879,76.2382,bus_stop
 OSM-4359010433,Vakayil Bus Stop,,Thrissur,,10.49264,76.23217,bus_stop
 OSM-4359010434,Chiyyaram,ചിയ്യാരം,Thrissur,,10.49575,76.23041,bus_stop
 OSM-4376739876,"Thandilam Vazhi,Bus stop",,Thrissur,,10.63567,76.14533,bus_stop
@@ -5705,7 +5414,6 @@ OSM-5840909716,kulatheri bus stop,,Thrissur,,10.19139,76.29214,bus_stop
 OSM-5843630786,Nalukettu Bus stop,,Thrissur,,10.27049,76.39854,bus_stop
 OSM-5866103409,Cheruthuruthy Police Station BusStop,,Thrissur,,10.74757,76.27481,bus_stop
 OSM-5866152707,Nirmala college bus station(kanjani chugam),,Thrissur,,10.52063,76.197,bus_stop
-OSM-5866153428,Westfort Junction,,Thrissur,,10.52194,76.20195,bus_stop
 OSM-5907590473,triveni bus stop,,Thrissur,,10.27622,76.32695,bus_stop
 OSM-5907622532,Ravi Nagar Bus Stop,,Thrissur,,10.43899,76.07918,bus_stop
 OSM-5907631098,Kizhuthani Bus Stop,,Thrissur,,10.36065,76.19495,bus_stop
@@ -5745,10 +5453,8 @@ OSM-7076856317,Thalikulam Bus Stop,,Thrissur,,10.43992,76.09508,bus_stop
 OSM-7076862395,karamuck bus stop,,Thrissur,,10.47416,76.10652,bus_stop
 OSM-7076863621,Chittilappilly ground stop,,Thrissur,,10.56301,76.15743,bus_stop
 OSM-7076914156,Kunnamkulam,,Thrissur,,10.65001,76.07032,bus_stop
-OSM-7076916624,Chowallorpadi Bus Stop,,Thrissur,,10.60096,76.06016,bus_stop
 OSM-7077427497,Aishwarya Nagar Bus Stop,,Thrissur,,10.6049,76.17141,bus_stop
 OSM-7077586683,church cross bus stop,,Thrissur,,10.68195,76.13979,bus_stop
-OSM-7079102419,thalikulam bus stop,,Thrissur,,10.44101,76.09463,bus_stop
 OSM-7079129949,korattikkara,,Thrissur,,10.71535,76.08573,bus_stop
 OSM-7079129954,perumbilav,,Thrissur,,10.6989,76.09186,bus_stop
 OSM-7079129966,Girl's School Bus Stop,,Thrissur,,10.64134,76.06292,bus_stop
@@ -5766,7 +5472,6 @@ OSM-7079259729,bus stop kalanvazhi,,Thrissur,,10.39962,76.27021,bus_stop
 OSM-7079259737,Parappukkara,,Thrissur,,10.39874,76.24959,bus_stop
 OSM-7079263438,farmpadi bus stop to tsr,,Thrissur,,10.5357,76.26514,bus_stop
 OSM-7081878848,vettukadu bus stop,,Thrissur,,10.60783,76.10213,bus_stop
-OSM-7083501105,konathukunnu bus stop,,Thrissur,,10.28262,76.21309,bus_stop
 OSM-7095180820,Company pady Bus Stop,,Thrissur,,10.51246,76.25337,bus_stop
 OSM-7103911109,wadakkanchery bus station,,Thrissur,,10.65732,76.24658,bus_stop
 OSM-7104163959,Chittanda school stop,,Thrissur,,10.69132,76.21565,bus_stop
@@ -5853,7 +5558,6 @@ OSM-7500375951,Kodathi Stop,,Thrissur,,10.34698,76.20896,bus_stop
 OSM-7500577780,Sasthamkunnu,,Thrissur,,10.31462,76.3125,bus_stop
 OSM-7500883064,Athani Bus Stop,,Thrissur,,10.6174,76.21435,bus_stop
 OSM-7501217805,പഴയ റോഡ്‌,,Thrissur,,10.25539,76.20533,bus_stop
-OSM-7501239429,Karalam Center,,Thrissur,,10.40217,76.1903,bus_stop
 OSM-7501239434,Alumparamb,,Thrissur,,10.40313,76.19483,bus_stop
 OSM-7501239440,"Sumagiri, Karalam",,Thrissur,,10.40282,76.1976,bus_stop
 OSM-7501239441,"MLA Road, Karalam",,Thrissur,,10.40288,76.19985,bus_stop
@@ -5911,7 +5615,6 @@ OSM-8333354058,Kanjany Bus Station,,Thrissur,,10.47772,76.11446,bus_stop
 OSM-8334434124,kunnamkulam bus stand,,Thrissur,,10.65085,76.06973,bus_stop
 OSM-8399058221,Nambiar Road,,Thrissur,,10.48981,76.28331,bus_stop
 OSM-8412301868,Govt Hospital Bus Stop,,Thrissur,,10.24045,76.27372,bus_stop
-OSM-8412510998,Bus Stop Valiyaparambu,,Thrissur,,10.23171,76.28399,bus_stop
 OSM-8420205630,Block bus stop,,Thrissur,,10.553,76.16644,bus_stop
 OSM-8435357645,Erumapetty bus stop,,Thrissur,,10.68098,76.16497,bus_stop
 OSM-8553735564,pandarapadi bus stop,,Thrissur,,10.40678,76.24207,bus_stop
@@ -5925,7 +5628,6 @@ OSM-8568450442,OKAY busstop,,Thrissur,,10.2333,76.18808,bus_stop
 OSM-8572278323,Koratty - Nalukettu Bus Stop,,Thrissur,,10.2683,76.35015,bus_stop
 OSM-8680333428,kundannur bus stop,,Thrissur,,10.67687,76.21177,bus_stop
 OSM-8689742629,Moonnumury Junction Bus stop,,Thrissur,,10.37602,76.36138,bus_stop
-OSM-8714307913,Vakeyil Bus Stop,,Thrissur,,10.4925,76.23224,bus_stop
 OSM-8725786227,Rajah bus stop,,Thrissur,,10.41309,76.21367,bus_stop
 OSM-8738442695,Vellangallur irinjalakuda stop,,Thrissur,,10.30551,76.21839,bus_stop
 OSM-8738651691,ICA College Bus Stop,,Thrissur,,10.62483,76.02337,bus_stop
@@ -5963,7 +5665,6 @@ OSM-8832614344,LBS Busstop,,Thrissur,,10.49739,76.22231,bus_stop
 OSM-8833293846,vallakunnu hospital bus stop,,Thrissur,,10.3414,76.27135,bus_stop
 OSM-8835191630,Stop,,Thrissur,,10.33142,76.23351,bus_stop
 OSM-8835953019,Perinjanam,,Thrissur,,10.31422,76.14781,bus_stop
-OSM-8835953020,perinjanam,,Thrissur,,10.31608,76.14677,bus_stop
 OSM-8836057716,Pookode Bus Stop,,Thrissur,,10.43859,76.29121,bus_stop
 OSM-8836082019,Vattanathra Bus Stop,,Thrissur,,10.44142,76.28997,bus_stop
 OSM-8836225330,Challipady Bus Stop,,Thrissur,,10.24428,76.29149,bus_stop
@@ -6027,10 +5728,8 @@ OSM-8869794283,Koratty Bus Stop,,Thrissur,,10.26958,76.34831,bus_stop
 OSM-8880302402,Enamavu Chruch Bus Stop,,Thrissur,,10.5101,76.09395,bus_stop
 OSM-8882402605,salafi center,,Thrissur,,10.35164,76.14176,bus_stop
 OSM-8882402616,koprakalam,,Thrissur,,10.34799,76.1331,bus_stop
-OSM-8882428717,koprakalam,,Thrissur,,10.34713,76.13367,bus_stop
 OSM-8882428719,chenthramangalam stop,,Thrissur,,10.34907,76.14022,bus_stop
 OSM-8882428720,haluvatheriv stop,,Thrissur,,10.35507,76.13963,bus_stop
-OSM-8882428721,halvatheriv stop,,Thrissur,,10.35508,76.13956,bus_stop
 OSM-8882428746,koprakalam road,,Thrissur,,10.34954,76.1423,bus_stop
 OSM-8883069812,Colany padi,,Thrissur,,10.32159,76.2182,bus_stop
 OSM-8886848029,velur palli,,Thrissur,,10.64061,76.16615,bus_stop
@@ -6224,7 +5923,6 @@ OSM-4744265925,Crecent hospital bus stop,,Palakkad,,10.64833,76.54251,bus_stop
 OSM-4744267021,Alathur private Bus staion,ആലത്തൂർ പ്രൈവറ്റ് ബസ് സ്റ്റാൻഡ്,Palakkad,,10.64692,76.54174,bus_stop
 OSM-4744267022,Alathur court junction,,Palakkad,,10.64739,76.53842,bus_stop
 OSM-4744267023,Alathur bank road junction,,Palakkad,,10.64614,76.54813,bus_stop
-OSM-4744267024,Alathur bank road junction,,Palakkad,,10.64927,76.54743,bus_stop
 OSM-4774219513,Vembalathupadam,വേമ്പലത്തുപാടം,Palakkad,,10.80515,76.29211,bus_stop
 OSM-4782238960,anikkode,,Palakkad,,10.774,76.58109,bus_stop
 OSM-4822620724,Vandumthara,,Palakkad,,10.86286,76.22078,bus_stop
@@ -6245,7 +5943,6 @@ OSM-6897345213,Erattakulam,ഇരട്ടക്കുളം,Palakkad,,10.63595,
 OSM-6897351703,Trippalur,,Palakkad,,10.64718,76.564,bus_stop
 OSM-6897352903,Thrippalur Junction,,Palakkad,,10.64661,76.55691,bus_stop
 OSM-6897356170,"Pallimeddu, Kuthirapara",,Palakkad,,10.64881,76.60301,bus_stop
-OSM-6897367804,Thrippalur,,Palakkad,,10.64609,76.56227,bus_stop
 OSM-6897373358,Anakkapara,,Palakkad,,10.62068,76.50864,bus_stop
 OSM-6897379987,Kunissery,,Palakkad,,10.64174,76.59756,bus_stop
 OSM-6897921035,Aalthara Bus Stop,,Palakkad,,10.6381,76.59087,bus_stop
@@ -6329,7 +6026,6 @@ OSM-8848389135,Manthrikad,,Palakkad,,10.78752,76.67896,bus_stop
 OSM-8848416434,Padalikkad,,Palakkad,,10.79551,76.69514,bus_stop
 OSM-8848583760,Camp bus stop,,Palakkad,,10.78572,76.60213,bus_stop
 OSM-8853297422,Kootupatha Bus Stop,,Palakkad,,10.77132,76.69046,bus_stop
-OSM-8853443949,Koottupatha Bus Stop,,Palakkad,,10.77167,76.68952,bus_stop
 OSM-8860884400,Chathapuram Bus Stop,,Palakkad,,10.79133,76.64679,bus_stop
 OSM-8862198623,Chathapuram,ചാത്തപുരം,Palakkad,,10.79122,76.64627,bus_stop
 OSM-8863480619,Navakkode Bus Stop,,Palakkad,,10.77099,76.59958,bus_stop
@@ -6423,7 +6119,6 @@ OSM-9587551020,ITI,,Palakkad,,10.79601,76.73825,bus_stop
 OSM-9587551021,Attappallam,,Palakkad,,10.80846,76.79208,bus_stop
 OSM-9588126711,Township,,Palakkad,,10.84897,76.84062,bus_stop
 OSM-9606188326,ITI Bus Stop,,Palakkad,,10.79679,76.74934,bus_stop
-OSM-9609245350,Township,,Palakkad,,10.84801,76.84011,bus_stop
 OSM-9612279554,Kinar stop,,Palakkad,,10.7927,76.72834,bus_stop
 OSM-9713769477,Alanallur - Mannarkad Road,,Palakkad,,11.00091,76.37536,bus_stop
 OSM-9713928202,AB Road Kottopadam,,Palakkad,,10.99503,76.39999,bus_stop
@@ -6435,7 +6130,6 @@ OSM-10181944941,.,,Palakkad,,10.90405,76.41812,bus_stop
 OSM-10181967232,Mannampatta Bus stop,,Palakkad,,10.89965,76.43211,bus_stop
 OSM-10288931881,Mankavu,,Palakkad,,10.80064,76.63466,bus_stop
 OSM-10288931889,St. Thomas School,,Palakkad,,10.8093,76.63626,bus_stop
-OSM-10288961068,Fort Maidan,,Palakkad,,10.76598,76.65731,bus_stop
 OSM-10883902595,Kannadi,,Palakkad,,10.73918,76.64046,bus_stop
 OSM-10883905790,Kozhinjanparambu,,Palakkad,,10.71449,76.60462,bus_stop
 OSM-10883911566,KattiramKadu,,Palakkad,,10.7139,76.60694,bus_stop
@@ -6462,7 +6156,6 @@ OSM-13462000038,Chimaya Vidyalaya,,Palakkad,,10.63489,76.6204,bus_stop
 OSM-13805372130,Thottakara,തോട്ടക്കര,Palakkad,,10.73585,76.52198,bus_stop
 OSM-13806653707,Thonikkadavu,തോണിക്കടവ്,Palakkad,,10.66174,76.45767,bus_stop
 OSM-13928418729,Royal Junction Bus stop,,Palakkad,,10.5938,76.48174,bus_stop
-OSM-14331143084,Kanjirap para Bus stop,,Palakkad,,10.9016,76.42794,bus_stop
 OSM-14331179955,Mannampatta,,Palakkad,,10.9008,76.43106,bus_stop
 OSM-14331180737,Sreekrishnapuram bus stop,,Palakkad,,10.9052,76.40924,bus_stop
 OSM-14331298053,Aryambavu bus stop,,Palakkad,,10.97906,76.40478,bus_stop
@@ -6478,7 +6171,6 @@ OSM-14411490589,Minippadi,മിനിപ്പടി,Palakkad,,10.78608,76.3207
 OSM-14411490590,Vaniyamkulam Bank,വാണിയംകുളം ബാങ്ക്,Palakkad,,10.78195,76.32545,bus_stop
 OSM-14411994579,Kuzhal Kinar,കുഴൽക്കിണർ,Palakkad,,10.8063,76.2878,bus_stop
 OSM-14411994582,Kayiliad,കയിലിയാട്,Palakkad,,10.81616,76.27926,bus_stop
-OSM-14411994584,Kayiliad,കയിലിയാട്,Palakkad,,10.81695,76.27905,bus_stop
 OSM-14412286739,Railway Station,റെയിൽവേ സ്റ്റേഷൻ,Palakkad,,10.83101,76.25375,bus_stop
 OSM-14412286740,Panchayat,പഞ്ചായത്ത്,Palakkad,,10.83519,76.25276,bus_stop
 OSM-14412286741,Vallapuzha Railway Gate,വല്ലപ്പുഴ റെയിൽവേ ഗേറ്റ്,Palakkad,,10.84002,76.25182,bus_stop
@@ -6486,7 +6178,6 @@ OSM-14501176385,Vaniyamkulam Panchayath,,Palakkad,,10.77891,76.32351,bus_stop
 OSM-14501176386,Paathippaara,,Palakkad,,10.77569,76.3197,bus_stop
 OSM-14501176387,Aalinchuvadu,,Palakkad,,10.77472,76.31466,bus_stop
 OSM-14501176388,Koonathara,,Palakkad,,10.7753,76.30882,bus_stop
-OSM-14501176389,Koonathara,,Palakkad,,10.77536,76.30784,bus_stop
 OSM-14501176391,Carmel,,Palakkad,,10.77617,76.28966,bus_stop
 OSM-14501176392,Sanjeevani,,Palakkad,,10.7839,76.27251,bus_stop
 OSM-14501176393,Sree Narayana,,Palakkad,,10.78625,76.25801,bus_stop
@@ -6506,14 +6197,11 @@ OSM-2355694746,Edavannappara Bustand,,Malappuram,,11.24502,75.97551,bus_stop
 OSM-2434821985,Tirur Market,,Malappuram,,10.91643,75.92444,bus_stop
 OSM-2434822721,City,,Malappuram,,10.91494,75.92303,bus_stop
 OSM-2435033943,Boys High School,,Malappuram,,10.89598,75.92761,bus_stop
-OSM-2435035495,Boys High School,,Malappuram,,10.89511,75.92777,bus_stop
 OSM-2435300880,Panchami,,Malappuram,,10.89902,75.92603,bus_stop
 OSM-2435301869,Police Lane,,Malappuram,,10.90181,75.92513,bus_stop
 OSM-2435302651,Pottathappadi,,Malappuram,,10.90254,75.9224,bus_stop
 OSM-2435303866,K. G. Padi,,Malappuram,,10.90589,75.92105,bus_stop
-OSM-2435303925,K. G. Padi,,Malappuram,,10.9066,75.92077,bus_stop
 OSM-2435304486,Poongottukulam,,Malappuram,,10.90803,75.92057,bus_stop
-OSM-2435305228,Poongottukulam,,Malappuram,,10.90968,75.91987,bus_stop
 OSM-2435305731,Tazhepalam,,Malappuram,,10.91304,75.91927,bus_stop
 OSM-2700967381,Chungathara,ചുങ്കത്തറ,Malappuram,,11.33377,76.27602,bus_stop
 OSM-2705751127,peedikapadi,,Malappuram,,10.97693,76.17499,bus_stop
@@ -6530,7 +6218,6 @@ OSM-2937163714,Eramangalam,,Malappuram,,10.71583,75.97786,bus_stop
 OSM-2937264304,Adhikaripadi,,Malappuram,,10.7403,75.97298,bus_stop
 OSM-2937264322,Maranchery Center,,Malappuram,,10.73365,75.9749,bus_stop
 OSM-2937264516,Mukkala,,Malappuram,,10.74072,75.9705,bus_stop
-OSM-3188487625,Moochikkal,,Malappuram,676553,10.95578,76.0668,bus_stop
 OSM-3558425026,Half Kidangazhi Bus stop,,Malappuram,,11.14121,76.1001,bus_stop
 OSM-3559083015,Nelliparamba,,Malappuram,,11.13105,76.11392,bus_stop
 OSM-3559090012,Ramankulam Bus Stop,,Malappuram,,11.13734,76.09142,bus_stop
@@ -6547,14 +6234,11 @@ OSM-4061862006,Angadipuram Bus Stop,,Malappuram,,10.97753,76.20185,bus_stop
 OSM-4062169620,Perinthalmanna Kodathi Padi Bus Stop,,Malappuram,,10.97509,76.22531,bus_stop
 OSM-4062175602,Perinthalmanna Bus Stop,,Malappuram,,10.97624,76.22355,bus_stop
 OSM-4062238606,BUS Stop Perinthalmanna,,Malappuram,,10.97482,76.22979,bus_stop
-OSM-4062919289,BUS Stop Perinthalmanna,,Malappuram,,10.97471,76.23326,bus_stop
-OSM-4062919589,Pattambi cherpulassery,,Malappuram,,10.97812,76.22562,bus_stop
 OSM-4111044089,Palappetty center,,Malappuram,,10.69897,75.96028,bus_stop
 OSM-4124942291,caprikkad,,Malappuram,,10.69193,75.96235,bus_stop
 OSM-4124942298,Dubai padi bus stop,,Malappuram,,10.69466,75.96112,bus_stop
 OSM-4141362300,KOLAKUTH BUS STOP,,Malappuram,,11.13876,75.86594,bus_stop
 OSM-4153937389,Kaprikad bus Stop,,Malappuram,,10.69195,75.96239,bus_stop
-OSM-4154751790,Perinthalmanna Kodathi Padi Bus Stop,,Malappuram,,10.97436,76.22588,bus_stop
 OSM-4252110263,Kalachal Bus stop,,Malappuram,,10.75942,76.01536,bus_stop
 OSM-4305053368,Kolathur Police Station,,Malappuram,,10.94109,76.14814,bus_stop
 OSM-4308325290,Kandanakam Kerala State Road Transport Corporation,,Malappuram,,10.81392,76.01401,bus_stop
@@ -6572,7 +6256,6 @@ OSM-4498826698,Pandikasala,,Malappuram,,10.86927,76.05293,bus_stop
 OSM-4498838189,Kavumpuram,,Malappuram,,10.90039,76.05931,bus_stop
 OSM-4500378390,Meempara,മീമ്പാറ,Malappuram,,10.89599,76.06198,bus_stop
 OSM-4502377094,Kanhjipura,,Malappuram,,10.91685,76.0413,bus_stop
-OSM-4502579790,Thozhuvanoor,,Malappuram,,10.90076,76.05921,bus_stop
 OSM-4502588189,തൊഴുവാനൂർ,,Malappuram,,10.90072,76.05923,bus_stop
 OSM-4502595189,Pandikasala,,Malappuram,,10.87276,76.05854,bus_stop
 OSM-4537382196,Yerumathadam Bus stop,,Malappuram,,10.96236,76.13159,bus_stop
@@ -6662,10 +6345,8 @@ OSM-8144887941,Gmup School Bus stop,,Malappuram,,11.02536,76.06707,bus_stop
 OSM-8288948047,Vailathur bus stop,,Malappuram,,10.95325,75.94394,bus_stop
 OSM-8289828257,kunnumpuram kakkad bus stop,,Malappuram,,11.08416,75.95216,bus_stop
 OSM-8289890082,thottasseriara kakkad bus stop,,Malappuram,,11.09191,75.95449,bus_stop
-OSM-8290657068,chungam pattikkad,,Malappuram,,11.0163,76.2288,bus_stop
 OSM-8291520320,kamanam,,Malappuram,,11.0348,76.23347,bus_stop
 OSM-8293031420,muliyangadi bus stop,,Malappuram,,11.1296,76.00259,bus_stop
-OSM-8293107717,musliyarangadi bus stop,,Malappuram,,11.13056,76.00147,bus_stop
 OSM-8293298026,valluvambram bus stop,,Malappuram,,11.12776,76.04412,bus_stop
 OSM-8323410042,Vayasan Padi Bus Stop,,Malappuram,,10.97563,75.98055,bus_stop
 OSM-8326615786,parappanangadi,,Malappuram,,11.04836,75.86001,bus_stop
@@ -6721,7 +6402,6 @@ OSM-8841748157,Kaattichira,,Malappuram,,11.35066,76.28314,bus_stop
 OSM-8848453759,Bhavana Bus Stop,,Malappuram,,11.19206,75.86928,bus_stop
 OSM-8848509269,Thali Bus Stop,,Malappuram,,11.19472,75.86823,bus_stop
 OSM-8848842934,Aranadampadam Bus stop,,Malappuram,,11.38448,76.29603,bus_stop
-OSM-8849002313,Kuriyedam Bus Stop,,Malappuram,,11.17292,75.90378,bus_stop
 OSM-8849039482,Pulikkal Bus Stop,,Malappuram,,11.17143,75.92201,bus_stop
 OSM-8849803917,Paduvilthazham,,Malappuram,,11.20056,75.87308,bus_stop
 OSM-8861002046,Cherukara,,Malappuram,,10.92693,76.22671,bus_stop
@@ -6788,7 +6468,7 @@ OSM-11285973915,Jarathingal,,Malappuram,,10.94592,76.04888,bus_stop
 OSM-11285973916,Aanakuzhiyal,ആനക്കുഴിയാൽ,Malappuram,,10.95102,76.05389,bus_stop
 OSM-11285973917,Poonthottappadi,,Malappuram,,10.95159,76.05854,bus_stop
 OSM-11285973918,Palathingal,,Malappuram,,10.9532,76.06373,bus_stop
-OSM-11285973919,Moochikkal,,Malappuram,,10.95516,76.06593,bus_stop
+OSM-11285973919,Moochikkal,,Malappuram,676553,10.95516,76.06593,bus_stop
 OSM-11285973920,Konnikkal,,Malappuram,,10.95848,76.07213,bus_stop
 OSM-11285973921,Pang,,Malappuram,,10.96739,76.08935,bus_stop
 OSM-11285973922,Thazhe Pilathara,,Malappuram,,10.93751,76.03589,bus_stop
@@ -6816,7 +6496,6 @@ OSM-12190236778,Chanthappadi,ചന്തപ്പടി,Malappuram,,10.78253,75
 OSM-12190252253,Kuttikkad,,Malappuram,,10.78273,75.93866,bus_stop
 OSM-12190260935,AVHSS,എ.വി.എച്ച്.എസ്.എസ്,Malappuram,,10.78295,75.94078,bus_stop
 OSM-12190266069,Pournami,പൗർണമി,Malappuram,,10.78041,75.93561,bus_stop
-OSM-12190934151,Chanthappadi,,Malappuram,,10.7824,75.93593,bus_stop
 OSM-12192867713,Pulikkakkadavu,,Malappuram,,10.77715,75.94867,bus_stop
 OSM-12193718677,MSS,എം എസ് എസ്,Malappuram,,10.77144,75.93443,bus_stop
 OSM-12195011919,CV Junction,സിവി ജംഗ്ഷൻ,Malappuram,,10.78562,75.94693,bus_stop
@@ -6836,7 +6515,6 @@ OSM-13340126760,Kadampuzha Bus Stand,,Malappuram,,10.94322,76.04212,bus_stop
 OSM-13428121338,Newbazar Bus Stop,,Malappuram,,11.16043,76.01193,bus_stop
 OSM-13743560066,Parappur,,Malappuram,,10.95396,76.05474,bus_stop
 OSM-13782803807,Korippuram,കോറിപ്പുറം,Malappuram,,11.13489,75.97626,bus_stop
-OSM-13953281214,Edappal,,Malappuram,,10.78408,76.0072,bus_stop
 OSM-13988286721,Vandipetta,വണ്ടിപ്പേട്ട,Malappuram,,10.78119,75.92438,bus_stop
 OSM-13988301902,Chana Road,ചാണ റോഡ്,Malappuram,,10.78141,75.92682,bus_stop
 OSM-13988459726,Pallappuram,പള്ളപ്പുറം,Malappuram,,10.76961,75.93307,bus_stop
@@ -6857,7 +6535,6 @@ OSM-14405300537,Mannuppadam,മണ്ണുപ്പാടം,Malappuram,,11.303
 OSM-14405670629,Panigakkode,പൈങ്ങാക്കോട്,Malappuram,,11.28885,76.2095,bus_stop
 OSM-14489748990,Naduvath Bus Stop,,Malappuram,,11.21532,76.22379,bus_stop
 OSM-14506227937,moochikkall bus stop,,Malappuram,,10.96559,76.00777,bus_stop
-OSM-14506306298,moochikkal bus stop,,Malappuram,,10.96553,76.00813,bus_stop
 OSM-14517036244,Soopy Bazar,സൂപ്പി ബസാർ,Malappuram,,11.00624,75.99968,bus_stop
 OSM-14520971834,Molipadi Bus Stop,,Malappuram,,11.23625,76.20674,bus_stop
 OSM-14527964733,Kuttippuram,,Malappuram,,10.84203,76.02979,bus_stop
@@ -6917,11 +6594,9 @@ OSM-8728792730,Vellamunda 8/4 bus stop,,Wayanad,,11.73414,75.95619,bus_stop
 OSM-8746179936,Nadakkal,നടക്കൽ,Wayanad,,11.7413,75.99374,bus_stop
 OSM-8764050928,Thalipuzha,തളിപ്പുഴ,Wayanad,,11.53515,76.03058,bus_stop
 OSM-8813645265,Panappady,പണപ്പാടി,Wayanad,,11.72767,76.15621,bus_stop
-OSM-8846394020,Chundale,,Wayanad,,11.57421,76.05803,bus_stop
 OSM-8848236558,Vythiri,വൈത്തിരി,Wayanad,,11.55653,76.03896,bus_stop
 OSM-8867470940,kuppakkolly bus stop,,Wayanad,,11.63505,76.21962,bus_stop
 OSM-8867479376,AKG bus stop,,Wayanad,,11.63334,76.21908,bus_stop
-OSM-8907656136,Kainatty,,Wayanad,,11.63352,76.08935,bus_stop
 OSM-10270535233,Motta,,Wayanad,,11.83571,76.02783,bus_stop
 OSM-11758436270,Marry Matha College,,Wayanad,,11.82736,76.03137,bus_stop
 OSM-11771761514,Chundakara,ചുണ്ടക്കര,Wayanad,,11.68004,76.05859,bus_stop
@@ -6952,7 +6627,6 @@ OSM-12484970621,Panamaram,പനമരം,Wayanad,,11.73912,76.07319,bus_stop
 OSM-12484970642,Punchavayal,പുഞ്ചവയൽ,Wayanad,,11.75084,76.09148,bus_stop
 OSM-12484970667,Neervaram,നീർവാരം,Wayanad,,11.77407,76.08112,bus_stop
 OSM-12484970677,"Palakkara Junction, Kalluvayal","പാലക്കര കവല, കല്ലുവയൽ",Wayanad,,11.77867,76.07956,bus_stop
-OSM-12496184434,Beenachi,,Wayanad,,11.66236,76.23391,bus_stop
 OSM-12496195880,Thazhe Arivayal,,Wayanad,,11.67664,76.21253,bus_stop
 OSM-12496195882,C C,,Wayanad,,11.68213,76.20563,bus_stop
 OSM-12496229227,Pulpally,,Wayanad,,11.79218,76.16684,bus_stop
@@ -7067,13 +6741,11 @@ OSM-12520765456,Rippon,,Wayanad,,11.53909,76.17268,bus_stop
 OSM-12520801062,Manichira,മണിച്ചിറ,Wayanad,,11.65208,76.24858,bus_stop
 OSM-12520801063,Poomala,,Wayanad,,11.64631,76.25039,bus_stop
 OSM-12520801074,Ambukuthy,,Wayanad,,11.62177,76.2431,bus_stop
-OSM-12521022015,Lakkidi,ലക്കിടി,Wayanad,,11.52192,76.02131,bus_stop
 OSM-12521032074,Pakkom,പാക്കം,Wayanad,,11.80164,76.10302,bus_stop
 OSM-12521032077,Payyampalli,പയ്യംപള്ളി,Wayanad,,11.81031,76.05553,bus_stop
 OSM-12521032078,Koyilery,കോയിലേരി,Wayanad,,11.78685,76.04562,bus_stop
 OSM-12521032079,Valliyoorkkavu,,Wayanad,,11.80006,76.028,bus_stop
 OSM-12521032081,Valliyoorkkavu Temple,,Wayanad,,11.80201,76.03024,bus_stop
-OSM-12521032088,Valliyoorkkavu,,Wayanad,,11.8007,76.02865,bus_stop
 OSM-12523229774,Pannimunda,പന്നിമുണ്ട,Wayanad,,11.68082,76.17149,bus_stop
 OSM-12523268228,Appad,അപ്പാട്,Wayanad,,11.69318,76.17603,bus_stop
 OSM-12523268239,Yukkalikavala,യൂക്കാലി കവല,Wayanad,,11.69878,76.18555,bus_stop
@@ -7082,7 +6754,6 @@ OSM-12523303443,Valavayal,വാളവയൽ,Wayanad,,11.70838,76.18777,bus_stop
 OSM-12523303450,Cheriyapalam,ചെറിയപാലം,Wayanad,,11.71103,76.18866,bus_stop
 OSM-12523303460,Gandhi Junction,,Wayanad,,11.71466,76.18808,bus_stop
 OSM-12523303465,Paplassery,പാപ്ലശ്ശേരി,Wayanad,,11.71841,76.18848,bus_stop
-OSM-12523303472,Paplassery,പാപ്ലശ്ശേരി,Wayanad,,11.7192,76.19004,bus_stop
 OSM-12523521973,"Chungam, Paplassery","ചുങ്കം, പാപ്ലശ്ശേരി",Wayanad,,11.72115,76.19134,bus_stop
 OSM-12523521981,Azhikodan Nagar,അഴീക്കോടൻ നഗർ,Wayanad,,11.72243,76.19352,bus_stop
 OSM-12523521990,"Pallippady, Kavalamattam","പള്ളിപ്പടി, കവലമറ്റം",Wayanad,,11.72571,76.19407,bus_stop
@@ -7188,7 +6859,6 @@ OSM-7444270617,Periyattadukkam Bus Stop,,Kasaragod,,12.42976,75.07231,bus_stop
 OSM-7444270621,Chattanchal bus stop,,Kasaragod,,12.48276,75.05704,bus_stop
 OSM-7444270636,Cherkala bus stop,,Kasaragod,,12.50894,75.05529,bus_stop
 OSM-7444270637,Cherkala,,Kasaragod,,12.50878,75.05508,bus_stop
-OSM-7444270638,Cherkala bus stop,,Kasaragod,,12.50805,75.05541,bus_stop
 OSM-7444270639,Povval bus stop,,Kasaragod,,12.5101,75.07925,bus_stop
 OSM-7445012191,Kalichampothi bus stop,,Kasaragod,,12.31019,75.13186,bus_stop
 OSM-7445012213,Ambalathara bus stop,,Kasaragod,,12.32207,75.13057,bus_stop
@@ -7203,13 +6873,11 @@ OSM-7448543246,Pallikkare Periya road,,Kasaragod,,12.39306,75.04901,bus_stop
 OSM-7448717347,Bekal Fort,,Kasaragod,,12.39505,75.03548,bus_stop
 OSM-7448717349,Bekal Bus Stop,,Kasaragod,,12.40038,75.03072,bus_stop
 OSM-7448717367,Trikkkanad bus stop,,Kasaragod,,12.41155,75.02245,bus_stop
-OSM-7448717368,Trikkanad bus stop,,Kasaragod,,12.41155,75.02227,bus_stop
 OSM-7448717369,Palakkunnu,,Kasaragod,,12.4238,75.02281,bus_stop
 OSM-7462662810,Ennappara,,Kasaragod,,12.35837,75.18892,bus_stop
 OSM-7462778210,Thayyannur Bus stop,,Kasaragod,,12.34971,75.19505,bus_stop
 OSM-7465914736,kunhiraman bus stop,,Kasaragod,,12.38063,75.07279,bus_stop
 OSM-7468793153,"Bus Stop - Ravaneshwaram, Chamundikkunnu",,Kasaragod,,12.37422,75.09512,bus_stop
-OSM-7468793154,Vellikkoth,,Kasaragod,,12.37405,75.09518,bus_stop
 OSM-7468793155,"Bus Stop - Periye, Kasaragod",,Kasaragod,,12.3779,75.0994,bus_stop
 OSM-7469357718,Challingal motta bus stop- to Kanhangad,,Kasaragod,,12.38817,75.10195,bus_stop
 OSM-7469357719,"Challingal motta bus stop- to Periya, Kasaragod",,Kasaragod,,12.38831,75.10167,bus_stop
@@ -7230,22 +6898,18 @@ OSM-7481790773,Attenganam,അട്ടേങ്ങാനം,Kasaragod,,12.39158,
 OSM-7484422505,Kovvalpally Busstop,കൊവ്വൽപള്ളഇ,Kasaragod,,12.30204,75.09962,bus_stop
 OSM-7484688617,Kattaka,,Kasaragod,,12.48056,75.00844,bus_stop
 OSM-7484688653,chemannad school,,Kasaragod,,12.49487,75.0022,bus_stop
-OSM-7484695833,chemmanad school,,Kasaragod,,12.49487,75.00203,bus_stop
 OSM-7485612548,idumgaal,,Kasaragod,,12.46036,75.01212,bus_stop
-OSM-7485612550,idumgaal,,Kasaragod,,12.46104,75.01175,bus_stop
 OSM-7490166663,Kannivayal Bus stop,,Kasaragod,,12.30443,75.37394,bus_stop
 OSM-7490166665,Nallompuzha bus stop,,Kasaragod,,12.3023,75.3652,bus_stop
 OSM-7490327876,Nadakkavu Bus stand,,Kasaragod,,12.16058,75.17846,bus_stop
 OSM-7502690937,Valiyapoil,,Kasaragod,,12.23908,75.1849,bus_stop
 OSM-7510169261,railway station bus stop,,Kasaragod,,12.4916,74.98815,bus_stop
 OSM-7540596637,Kumbla bus stand,,Kasaragod,,12.59286,74.94408,bus_stop
-OSM-7541732589,Chamudikunnu,,Kasaragod,,12.3623,75.06372,bus_stop
 OSM-7541732591,chithari,,Kasaragod,,12.35375,75.07064,bus_stop
 OSM-7541732592,Madiyan,,Kasaragod,,12.35007,75.0731,bus_stop
 OSM-7541732599,Manzoor Hospital,,Kasaragod,,12.33226,75.08152,bus_stop
 OSM-7541732628,Alamipalli,അലാമിപ്പള്ളി,Kasaragod,,12.30616,75.09786,bus_stop
 OSM-7541732630,Kanhangad South,,Kasaragod,,12.2957,75.10217,bus_stop
-OSM-7711445585,Pakkam bus stop,,Kasaragod,,12.39936,75.06326,bus_stop
 OSM-8058025333,District Hospital Bus Stop,,Kasaragod,,12.31525,75.10592,bus_stop
 OSM-8279153029,Kunnuchi,,Kasaragod,,12.42028,75.06401,bus_stop
 OSM-8289557085,KANJIRADUKKAM,,Kasaragod,,12.47766,75.22078,bus_stop
@@ -7258,13 +6922,10 @@ OSM-8325008781,edneer,,Kasaragod,,12.5237,75.07171,bus_stop
 OSM-8325658993,Santhosh Naga bus stop,,Kasaragod,,12.51177,75.03195,bus_stop
 OSM-8401630539,Bus Stop near Government Junior Basic School Madhur,,Kasaragod,,12.55282,75.00581,bus_stop
 OSM-8402447738,kotappara,,Kasaragod,,12.35231,75.12324,bus_stop
-OSM-8402455356,kottappara,,Kasaragod,,12.35233,75.12347,bus_stop
 OSM-8405574959,vishnu mangalam,,Kasaragod,,12.34909,75.09804,bus_stop
 OSM-8407010952,Keloth,,Kasaragod,,12.3709,75.09896,bus_stop
 OSM-8419008917,Thachangad Bus Stop,,Kasaragod,,12.41412,75.05176,bus_stop
-OSM-8541335804,Thchangad Bus Stop,,Kasaragod,,12.41464,75.05166,bus_stop
 OSM-8761949242,Amminnikode bus stop,,Kasaragod,,12.22534,75.17192,bus_stop
-OSM-8764851605,valiyapoil,,Kasaragod,,12.23782,75.18311,bus_stop
 OSM-8767343905,Bus stop Vellachal junction,,Kasaragod,,12.19925,75.18565,bus_stop
 OSM-8767362932,Vellachal,,Kasaragod,,12.20165,75.18556,bus_stop
 OSM-8772730388,Mundyathal,മുണ്ട്യത്താൽ,Kasaragod,,12.24212,75.19329,bus_stop
@@ -7285,7 +6946,6 @@ OSM-8863181229,Sunday Friends,,Kasaragod,,12.53654,75.00045,bus_stop
 OSM-8869233324,Kunhippara,,Kasaragod,,12.22236,75.18885,bus_stop
 OSM-8872733149,Check Post,,Kasaragod,,12.22807,75.15553,bus_stop
 OSM-8904307349,kizhakkumkara bus stop,,Kasaragod,,12.33108,75.09161,bus_stop
-OSM-9083465275,Uliyathadukka Bus Stop,,Kasaragod,,12.541,75.00044,bus_stop
 OSM-9223107318,Pallikkare Periya Bus Stop,,Kasaragod,,12.39059,75.04198,bus_stop
 OSM-9233170199,"Bus Stop , Arayi",,Kasaragod,,12.30168,75.1154,bus_stop
 OSM-9235378204,Karthika Bus Stop,,Kasaragod,,12.29477,75.11778,bus_stop
@@ -7317,11 +6977,8 @@ OSM-9781228120,Olavara,,Kasaragod,,12.10162,75.1863,bus_stop
 OSM-9781394950,School Stop,,Kasaragod,,12.11919,75.1829,bus_stop
 OSM-9781394959,Udumbunthala,,Kasaragod,,12.10904,75.1854,bus_stop
 OSM-9781427946,Beericheri,,Kasaragod,,12.13601,75.17711,bus_stop
-OSM-9781427947,Beericheri,,Kasaragod,,12.13467,75.17718,bus_stop
-OSM-9783451598,Trikaripur,,Kasaragod,,12.14183,75.17665,bus_stop
 OSM-9789260043,charladka,,Kasaragod,,12.55589,75.06986,bus_stop
 OSM-9789260046,beejanthadka,,Kasaragod,,12.57304,75.0732,bus_stop
-OSM-9789260047,beejanthadka,,Kasaragod,,12.57574,75.07324,bus_stop
 OSM-9789279592,badiadka bus stand,,Kasaragod,,12.58888,75.07224,bus_stop
 OSM-10118141233,Vellikkoth,,Kasaragod,,12.37225,75.09414,bus_stop
 OSM-11560473527,Kedumbady,കേതുംപാടി,Kasaragod,,12.76755,74.90567,bus_stop
@@ -7381,11 +7038,9 @@ OSM-429754640,Patteri Bus Stop,,Kozhikode,,11.25881,75.80529,bus_stop
 OSM-429754643,Thondayad,,Kozhikode,,11.26304,75.80992,bus_stop
 OSM-538871836,NIT Calicut,,Kozhikode,,11.31968,75.93168,bus_stop
 OSM-775942820,Kannanchery,,Kozhikode,,11.22152,75.7929,bus_stop
-OSM-775942821,Kannanchery,,Kozhikode,,11.22064,75.79293,bus_stop
 OSM-775942828,Panniyankara,,Kozhikode,,11.22626,75.79117,bus_stop
 OSM-775949131,Ashramam,,Kozhikode,,11.21933,75.79418,bus_stop
 OSM-1054759920,vattakinnar,,Kozhikode,,11.21624,75.7961,bus_stop
-OSM-1054759922,vattakinar,,Kozhikode,,11.2152,75.79787,bus_stop
 OSM-1063556759,Nadakkave Bus Stop,,Kozhikode,,11.26987,75.77607,bus_stop
 OSM-1063556763,Vandipetta,,Kozhikode,,11.27328,75.77473,bus_stop
 OSM-1080729418,LIC Bus stop,,Kozhikode,,11.25305,75.7818,bus_stop
@@ -7410,7 +7065,6 @@ OSM-1903804053,Kuttikattoor,,Kozhikode,,11.26759,75.87184,bus_stop
 OSM-1903885089,Velliparamba,,Kozhikode,,11.27051,75.84874,bus_stop
 OSM-1903886506,Calicut Medical college toward Mavoor,,Kozhikode,,11.27103,75.83752,bus_stop
 OSM-2135037717,Thottathinkadavu,,Kozhikode,,11.35888,75.99772,bus_stop
-OSM-2301202882,Chevarambalam,,Kozhikode,,11.27818,75.80942,bus_stop
 OSM-2301209739,Chevarambalam Store Bus Stop,,Kozhikode,,11.27553,75.81313,bus_stop
 OSM-2661740836,Panayi,പനായി,Kozhikode,,11.44601,75.80805,bus_stop
 OSM-2787676060,Thamarassery Check Post,,Kozhikode,,11.42605,75.94014,bus_stop
@@ -7466,9 +7120,7 @@ OSM-4507790791,Kakkavayal,,Kozhikode,,11.48773,75.96878,bus_stop
 OSM-4508092554,Malapuram,,Kozhikode,,11.45053,75.96055,bus_stop
 OSM-4703618240,Andona,,Kozhikode,,11.40095,75.94004,bus_stop
 OSM-4764023524,Pookad,,Kozhikode,,11.39527,75.72617,bus_stop
-OSM-4764038321,Pookad,,Kozhikode,,11.39378,75.72725,bus_stop
 OSM-4769000937,Vezhupoor,,Kozhikode,,11.41129,75.94571,bus_stop
-OSM-4817236942,Kotooli Bus Stop,,Kozhikode,,11.25843,75.80205,bus_stop
 OSM-4853803092,New bus stand koyilandy,,Kozhikode,,11.44106,75.69558,bus_stop
 OSM-5127810260,Kannoth,,Kozhikode,,11.45722,76.00205,bus_stop
 OSM-5309706680,Paraladu Bus Stop,,Kozhikode,,11.42428,75.84582,bus_stop
@@ -7537,7 +7189,6 @@ OSM-5786501358,Aanappara,,Kozhikode,,11.30493,75.88961,bus_stop
 OSM-5786573329,Oovungara,,Kozhikode,,11.30337,75.8661,bus_stop
 OSM-5786573344,Kalari,,Kozhikode,,11.2825,75.84913,bus_stop
 OSM-5786573352,Chest,,Kozhikode,,11.27591,75.84024,bus_stop
-OSM-5786649344,Presentation bus stop,,Kozhikode,,11.26807,75.81973,bus_stop
 OSM-5786649480,Police Quarters,,Kozhikode,,11.25474,75.78278,bus_stop
 OSM-5786678400,"Toward Mavoor,Areakode,",,Kozhikode,,11.24943,75.78469,bus_stop
 OSM-5786678401,Towards Tamarassery Koduvalli,,Kozhikode,,11.2493,75.78444,bus_stop
@@ -7549,7 +7200,6 @@ OSM-6253709385,Kaithakkolly,,Kozhikode,,11.53819,75.84078,bus_stop
 OSM-6298996212,East Malaparamba,കിഴക്കേ മലാപ്പറമ്പ്,Kozhikode,,11.28833,75.80881,bus_stop
 OSM-6299003227,Malaparamba Housing Colony,മലാപ്പറമ്പ് ഹൗസിങ്ങ് കോളനി,Kozhikode,,11.28778,75.80624,bus_stop
 OSM-6312842324,Malaparamba,മലാപ്പറമ്പ്,Kozhikode,,11.28679,75.80115,bus_stop
-OSM-6313085972,Malaparamba Housing Colony,മലാപ്പറമ്പ് ഹൗസിങ്ങ് കോളനി,Kozhikode,,11.28711,75.80423,bus_stop
 OSM-6359499487,Engapuzha,ഏങ്ങാപ്പുഴ,Kozhikode,,11.46841,75.96938,bus_stop
 OSM-6359499489,Puddupadi,,Kozhikode,,11.48263,75.9876,bus_stop
 OSM-6359499490,7Th Hair pin bend,,Kozhikode,,11.50528,76.02846,bus_stop
@@ -7624,13 +7274,10 @@ OSM-7485362380,Marikkunnu Bus Stop,,Kozhikode,,11.2928,75.82463,bus_stop
 OSM-7488222077,parambil kadav,,Kozhikode,,11.30761,75.81646,bus_stop
 OSM-7491511464,HiLite Bus Stop,,Kozhikode,,11.2498,75.83359,bus_stop
 OSM-7491942851,nandhi bus stop,,Kozhikode,,11.47399,75.63976,bus_stop
-OSM-7491942859,nadhi bus stop,,Kozhikode,,11.47385,75.64007,bus_stop
 OSM-7494400265,Kunduparamba Bus stop,,Kozhikode,,11.30895,75.77876,bus_stop
 OSM-7498347259,Mims,,Kozhikode,,11.24776,75.79917,bus_stop
-OSM-7498403543,Mims,,Kozhikode,,11.24692,75.79902,bus_stop
 OSM-7499975832,8/2 (Balussery route),,Kozhikode,,11.35654,75.80749,bus_stop
 OSM-7499975847,8/2 Bus stop (Annassery/Patterpallam route),,Kozhikode,,11.35673,75.80752,bus_stop
-OSM-7500158392,Arayidathpalam,,Kozhikode,,11.25874,75.79141,bus_stop
 OSM-7500215396,Pullikal Thazham Bus Stop,,Kozhikode,,11.24786,75.88888,bus_stop
 OSM-7500959047,Mankave,,Kozhikode,,11.23671,75.80439,bus_stop
 OSM-7504094550,Eranhipalam bus stop,,Kozhikode,,11.2792,75.78322,bus_stop
@@ -7642,15 +7289,10 @@ OSM-7514673063,Kannadikkal,,Kozhikode,,11.30336,75.81099,bus_stop
 OSM-7515382452,Kakkodi Mukku,,Kozhikode,,11.32688,75.80969,bus_stop
 OSM-7515408052,Mukkam Old Bus Stand,,Kozhikode,,11.32068,75.9972,bus_stop
 OSM-7516643873,kunhipally,,Kozhikode,,11.67811,75.55149,bus_stop
-OSM-7518270803,Poovatuparamba,,Kozhikode,,11.26444,75.89087,bus_stop
 OSM-7518451533,Karumala,കരുമല,Kozhikode,,11.44807,75.86622,bus_stop
 OSM-7521967750,Kuthiradam Bus stop,,Kozhikode,,11.27805,75.95215,bus_stop
-OSM-7523016488,Kokkallur,കോക്കല്ലൂർ,Kozhikode,,11.44565,75.79981,bus_stop
 OSM-7525069694,chevayur,,Kozhikode,,11.26965,75.82585,bus_stop
 OSM-7527859942,nellamknady,,Kozhikode,,11.37853,75.91032,bus_stop
-OSM-7536124675,Balussery Post Office,,Kozhikode,,11.44681,75.83145,bus_stop
-OSM-7541691520,Thanneerpanthal bus stop,,Kozhikode,,11.30926,75.79768,bus_stop
-OSM-7567118740,Korangad,കോരങ്ങാട്,Kozhikode,,11.42897,75.92482,bus_stop
 OSM-7567119395,Kozhikode Route Ksrtc only,,Kozhikode,,11.3007,75.86025,bus_stop
 OSM-7567119396,Medical college route,,Kozhikode,,11.30131,75.86165,bus_stop
 OSM-7688171544,Palakkurumba Temple bus stop,,Kozhikode,,11.22717,75.8361,bus_stop
@@ -7659,14 +7301,12 @@ OSM-7701749637,"Bus Stop, Chenayi Road","ചേനായി റോഡ്, ബസ
 OSM-7701749638,"Bus Stop, Eravattur Palli","എരവട്ടൂർ പള്ളി, ബസ് സ്റ്റോപ്പ്",Kozhikode,,11.56563,75.73847,bus_stop
 OSM-7701749639,"Bus Stop, Eravattur Canal Mukku","എരവട്ടൂർ കനാൽ മുക്ക്, ബസ് സ്റ്റോപ്പ്",Kozhikode,,11.56732,75.73396,bus_stop
 OSM-7736007848,West Paroppady,പടിഞ്ഞാറേ പാറോപ്പടി,Kozhikode,,11.28947,75.81175,bus_stop
-OSM-7736007849,Paroppady,,Kozhikode,,11.29095,75.81314,bus_stop
 OSM-7793530302,6th Mile Bus Stop,,Kozhikode,,11.26934,75.8585,bus_stop
 OSM-7891108707,Murukkalingal,,Kozhikode,,11.1556,75.82271,bus_stop
 OSM-7915539185,Ottakkandam,,Kozhikode,,11.47349,75.72495,bus_stop
 OSM-7915539186,A G Palace,,Kozhikode,,11.47139,75.72159,bus_stop
 OSM-7919792295,Kaduppini Bus stop,,Kozhikode,,11.2305,75.80965,bus_stop
 OSM-7944687000,Medical College Station,,Kozhikode,,11.27112,75.8369,bus_stop
-OSM-8044364642,Chettikulam Bus Stop,,Kozhikode,,11.32966,75.74269,bus_stop
 OSM-8112413220,Periyanthode bustop,,Kozhikode,,11.36041,75.91712,bus_stop
 OSM-8218101571,District Hospital,ജില്ലാ ആശുപത്രി,Kozhikode,,11.41304,75.93646,bus_stop
 OSM-8219692006,Kalladikkunnu,,Kozhikode,,11.47787,75.9896,bus_stop
@@ -7678,20 +7318,16 @@ OSM-8324327305,Kayanna bus stop,,Kozhikode,,11.53396,75.79196,bus_stop
 OSM-8556144189,Kallu Shapu Bus Stop,,Kozhikode,,11.30831,75.91006,bus_stop
 OSM-8557926659,Anappara Bus Stop,,Kozhikode,,11.30514,75.88924,bus_stop
 OSM-8561205289,Orkkatteri - Nadapuram Bus stop,,Kozhikode,,11.65215,75.60043,bus_stop
-OSM-8600128129,Malaparamba,മലാപ്പറമ്പ്,Kozhikode,,11.28716,75.80189,bus_stop
 OSM-8600128130,Paroppady,പാറോപ്പടി,Kozhikode,,11.29023,75.81274,bus_stop
 OSM-8655676817,Kozhippuram Mosque Bus Stop,,Kozhikode,,11.49143,75.63884,bus_stop
 OSM-8689374399,Rajiv Gandhi Bus Stop,,Kozhikode,,11.66331,75.73407,bus_stop
 OSM-8697681460,Atholi Bus Stop,,Kozhikode,,11.38853,75.75986,bus_stop
-OSM-8697681461,Atholi Bus Stop,,Kozhikode,,11.38915,75.76046,bus_stop
 OSM-8718666861,Bus Stop Vattoli,,Kozhikode,,11.67471,75.71411,bus_stop
 OSM-8733162406,Thazhekoodaranhi Bus Stop,,Kozhikode,,11.34133,76.02841,bus_stop
 OSM-8748492517,Koodaranhi Bus Stop,,Kozhikode,,11.34472,76.03579,bus_stop
-OSM-8763834643,Karakkunnath,കാരക്കുന്നത്ത്,Kozhikode,,11.39888,75.8427,bus_stop
 OSM-8763838217,Olavanna Bus Stop,,Kozhikode,,11.22579,75.83628,bus_stop
 OSM-8763863618,Pantheerankave Bus Stop,,Kozhikode,,11.23076,75.85049,bus_stop
 OSM-8763904917,Chalappuram Bus Stop,,Kozhikode,,11.24633,75.79333,bus_stop
-OSM-8764781446,Malaparamba,മലാപ്പറമ്പ്,Kozhikode,,11.28704,75.80268,bus_stop
 OSM-8769461817,Parambil Bazar busstop,,Kozhikode,,11.3094,75.82474,bus_stop
 OSM-8773115417,Chalilthazham Busstop,,Kozhikode,,11.32372,75.8226,bus_stop
 OSM-8776480619,MMC Bus Stop,,Kozhikode,,11.24487,75.78511,bus_stop
@@ -7777,7 +7413,6 @@ OSM-11704252082,Thenakkuzhi,തേനാക്കുഴി,Kozhikode,,11.44793,7
 OSM-11704252086,Balussery Post Office,ബാലുശ്ശേരി പോസ്റ്റ് ഓഫീസ്,Kozhikode,,11.44652,75.83225,bus_stop
 OSM-11704252090,Vattoli Bazar,വട്ടോളി ബസാർ,Kozhikode,,11.44856,75.8524,bus_stop
 OSM-11704252091,Arapeedika,അറപ്പീടിക,Kozhikode,,11.44512,75.84019,bus_stop
-OSM-11704252093,Vattoli Bazar,വട്ടോളി ബസാർ,Kozhikode,,11.44846,75.85344,bus_stop
 OSM-11704309346,Amarapuri,അമരാപുരി,Kozhikode,,11.4471,75.84728,bus_stop
 OSM-11704350830,Uppum petti,ഉപ്പുംപെട്ടി,Kozhikode,,11.44663,75.86993,bus_stop
 OSM-11730590762,Poonoor,പൂനൂർ,Kozhikode,,11.43623,75.90178,bus_stop
@@ -7797,7 +7432,6 @@ OSM-11769137974,Korangad,കോരങ്ങാട്,Kozhikode,,11.42848,75.9256
 OSM-11769337525,"Chunkam, Thamarassery","ചുങ്കം, താമരശ്ശേരി",Kozhikode,,11.4225,75.93535,bus_stop
 OSM-11769348652,"Library, Thamarassery",,Kozhikode,,11.41468,75.93622,bus_stop
 OSM-11769368078,"Old Busstand, Thamarassery","പഴയ സ്റ്റാൻഡ്, താമരശ്ശേരി",Kozhikode,,11.41506,75.93644,bus_stop
-OSM-11769368288,"Chunkam, Thamarassery","ചുങ്കം, താമരശ്ശേരി",Kozhikode,,11.42271,75.93651,bus_stop
 OSM-11771427401,Kokkallur,കോക്കല്ലൂർ,Kozhikode,,11.4452,75.79733,bus_stop
 OSM-11771427402,"Police Station, Balussery","പോലീസ് സ്റ്റേഷൻ, ബാലുശ്ശേരി",Kozhikode,,11.44865,75.82419,bus_stop
 OSM-11771427405,Parakkulam,പാറക്കുളം,Kozhikode,,11.44458,75.79476,bus_stop
@@ -7819,7 +7453,6 @@ OSM-11773673233,Soopy Road,സൂപ്പി റോഡ്,Kozhikode,,11.40747,7
 OSM-11773707925,Kavilum Para,കാവിലും പാറ,Kozhikode,,11.42444,75.87142,bus_stop
 OSM-11773710416,C.C.U.P,സി.സി.യു.പി,Kozhikode,,11.41623,75.86335,bus_stop
 OSM-11773714275,Iyyad,ഇയ്യാട്,Kozhikode,,11.41974,75.86731,bus_stop
-OSM-11773720140,Kariyathan Kavu,കരിയാത്തൻകാവ്,Kozhikode,,11.43085,75.84806,bus_stop
 OSM-11773722920,Karakkunnath,കാരക്കുന്നത്ത്,Kozhikode,,11.39648,75.84466,bus_stop
 OSM-11773742105,Kuttamboor,കുട്ടമ്പൂർ,Kozhikode,,11.40271,75.85436,bus_stop
 OSM-11782408793,To Koyilandi,കൊയിലാണ്ടിയ്ക്ക്,Kozhikode,,11.44829,75.82876,bus_stop
@@ -7833,9 +7466,7 @@ OSM-11792884585,Thechi,തെച്ചി,Kozhikode,,11.47949,75.89706,bus_stop
 OSM-11792884586,Thazhe Thalayad,താഴെ തലയാട്,Kozhikode,,11.50256,75.89285,bus_stop
 OSM-11793096746,Thechi Estate Gate,തെച്ചി എസ്റ്റേറ്റ് ഗേറ്റ്,Kozhikode,,11.46414,75.89232,bus_stop
 OSM-11793150816,Thalayad,തലയാട്,Kozhikode,,11.50662,75.89133,bus_stop
-OSM-11793150817,Thalayad,തലയാട്,Kozhikode,,11.50568,75.89206,bus_stop
 OSM-11793343075,To Thalayad,തലയാട്ടേയ്ക്ക്,Kozhikode,,11.44836,75.82892,bus_stop
-OSM-11793552842,Estate Mukku,എസ്റ്റേറ്റ് മുക്ക്,Kozhikode,,11.44275,75.88831,bus_stop
 OSM-11793831013,To Thalayad,തലയാട്ടേയ്ക്ക്,Kozhikode,,11.4094,75.93686,bus_stop
 OSM-12345247814,Railway Station,,Kozhikode,,11.2466,75.78131,bus_stop
 OSM-12353549156,Kariyakulangara Bus Stop,,Kozhikode,,11.32066,75.95494,bus_stop
@@ -7844,7 +7475,6 @@ OSM-12521022001,Padanilam,പടനിലം,Kozhikode,,11.33376,75.89247,bus_st
 OSM-12521022002,Thamarassery,,Kozhikode,,11.40953,75.93514,bus_stop
 OSM-12521022003,Kozhikode KSRTC Bus Terminal,,Kozhikode,,11.25951,75.7824,bus_stop
 OSM-12521022004,Koduvally,,Kozhikode,,11.36162,75.91009,bus_stop
-OSM-12521022005,Engapuzha,,Kozhikode,,11.47141,75.96881,bus_stop
 OSM-12521022008,Adivaram,,Kozhikode,,11.48379,76.00925,bus_stop
 OSM-12925932555,Chennilottu Junction,ചെന്നിലോട്ട് മുക്ക്,Kozhikode,,11.60952,75.74101,bus_stop
 OSM-12944791692,Kattyad,,Kozhikode,,11.36792,76.01042,bus_stop
@@ -7889,7 +7519,6 @@ OSM-3738004877,Nirmalagiri,നിർമലഗിരി,Kannur,,11.85414,75.56708
 OSM-3738004879,Nirmalagiri College,നിർമലഗിരി കോളേജ്,Kannur,,11.85663,75.56649,bus_stop
 OSM-3773149793,Anayadi,,Kannur,,12.05665,75.62858,bus_stop
 OSM-3815471775,Mambaram Bus Stop,,Kannur,,11.82803,75.5037,bus_stop
-OSM-3815471776,Mambaram Bus Stop,,Kannur,,11.8284,75.50489,bus_stop
 OSM-3816492337,ITI Kannur Stop,,Kannur,,11.851,75.41678,bus_stop
 OSM-3818298211,Erattathode Bus Stop,,Kannur,,11.89255,75.82137,bus_stop
 OSM-4183750825,Kalliad,കല്ല്യാട്,Kannur,,12.00631,75.58653,bus_stop
@@ -7937,7 +7566,6 @@ OSM-5255461723,Vembuva,,Kannur,,12.06598,75.57992,bus_stop
 OSM-5255461724,Payyavoor,,Kannur,,12.06102,75.58118,bus_stop
 OSM-5255461923,Kottadikavala,,Kannur,,12.12583,75.63388,bus_stop
 OSM-5255461925,Chelimparambu,,Kannur,,12.09624,75.56302,bus_stop
-OSM-5255461926,Poopparamba,,Kannur,,12.08312,75.56316,bus_stop
 OSM-5255497123,Vembuva,,Kannur,,12.07093,75.57627,bus_stop
 OSM-5255497124,Koottakalam,,Kannur,,12.07709,75.56642,bus_stop
 OSM-5255497221,Padankavala,,Kannur,,12.11197,75.62813,bus_stop
@@ -7950,7 +7578,6 @@ OSM-6217904685,Ferry,,Kannur,,11.95233,75.3038,bus_stop
 OSM-6325202350,Narayanpara,,Kannur,,11.95075,75.63358,bus_stop
 OSM-6354051485,Rayarome,,Kannur,,12.2103,75.43984,bus_stop
 OSM-6471879295,Surya Bus Stop,,Kannur,,11.98599,75.73505,bus_stop
-OSM-6726513315,Edatthotty,,Kannur,,11.92933,75.7122,bus_stop
 OSM-6807260275,Hajimukku Bus stop,,Kannur,,12.1971,75.23366,bus_stop
 OSM-6965863275,Pulikurumba,,Kannur,,12.12008,75.5234,bus_stop
 OSM-6965863276,pulikurumba palli,,Kannur,,12.12002,75.51992,bus_stop
@@ -7988,7 +7615,6 @@ OSM-7464573380,pariyaram medical college kannur,,Kannur,,12.06888,75.29545,bus_s
 OSM-7464573381,pariyaram payyanur side bus stop,,Kannur,,12.06898,75.29471,bus_stop
 OSM-7465379622,Chiravakku,,Kannur,,12.04338,75.35569,bus_stop
 OSM-7466229226,Pedayangod,,Kannur,,11.98491,75.57429,bus_stop
-OSM-7467845951,Perumannu,,Kannur,,11.98441,75.5802,bus_stop
 OSM-7470932861,koorari,,Kannur,,11.98935,75.5416,bus_stop
 OSM-7470932864,Mamanam,,Kannur,,11.99321,75.54939,bus_stop
 OSM-7470932865,nilamuttam,,Kannur,,11.99507,75.5486,bus_stop
@@ -8046,10 +7672,7 @@ OSM-7507323613,ENT Bus stop,,Kannur,,11.98489,75.37126,bus_stop
 OSM-7507323614,Keltron Busstop,,Kannur,,11.98473,75.37606,bus_stop
 OSM-7512046606,ABC BUS STOP,,Kannur,,11.78968,75.53051,bus_stop
 OSM-7513348897,thalipparamba-kannur road,,Kannur,,12.04206,75.37022,bus_stop
-OSM-7513348906,thalipparamba-kannur road,,Kannur,,12.04296,75.37294,bus_stop
-OSM-7513348916,thalipparamba-kannur road,,Kannur,,12.04164,75.36738,bus_stop
 OSM-7513348917,thalipparamba-kannur road,,Kannur,,12.04389,75.37484,bus_stop
-OSM-7513348918,thalipparamba-kannur road,,Kannur,,12.04192,75.36906,bus_stop
 OSM-7513348944,thalipparamba-kannur road,,Kannur,,12.03421,75.36171,bus_stop
 OSM-7514466819,Kurunkadavu Rd,,Kannur,,12.08097,75.20263,bus_stop
 OSM-7514466846,Naval Academy Road,,Kannur,,12.06459,75.18984,bus_stop
@@ -8092,7 +7715,6 @@ OSM-7617812124,muneeshwaram kovil,,Kannur,,11.87334,75.36507,bus_stop
 OSM-7617812125,railway sation kannur,,Kannur,,11.87143,75.36689,bus_stop
 OSM-7617812127,plaza,,Kannur,,11.87047,75.36782,bus_stop
 OSM-7617812130,ayikkara,,Kannur,,11.85937,75.37495,bus_stop
-OSM-7617812131,ayikkara,,Kannur,,11.85941,75.37691,bus_stop
 OSM-7617812132,museum,,Kannur,,11.85934,75.37811,bus_stop
 OSM-7617812133,city,,Kannur,,11.85921,75.38018,bus_stop
 OSM-7744449035,Karadi Bus stop,,Kannur,,11.95452,75.51897,bus_stop
@@ -8128,7 +7750,6 @@ OSM-8690481746,Palakkunnu Bus stop,,Kannur,,12.18388,75.18309,bus_stop
 OSM-8706389947,"Bus Stop ,Mayyil",,Kannur,,11.99558,75.4474,bus_stop
 OSM-8706416054,Chekkiyattukavu,,Kannur,,11.99833,75.44126,bus_stop
 OSM-8718853650,Makkuttam bus stop,,Kannur,,11.7298,75.51078,bus_stop
-OSM-8728382395,"Bus Stop ,Mayyil",,Kannur,,11.9949,75.44815,bus_stop
 OSM-8730136469,"Bus Stop ,Kandakkai Road",,Kannur,,11.99388,75.4562,bus_stop
 OSM-8736509178,"Bus Stop ,Paarapuram",,Kannur,,12.00562,75.44946,bus_stop
 OSM-8763493553,Madayikkavu Bus Stop,,Kannur,,12.03408,75.26468,bus_stop
@@ -8167,11 +7788,9 @@ OSM-9017458376,Onakunne,,Kannur,,12.17359,75.19457,bus_stop
 OSM-9106176830,Chemperi Bus Stop,,Kannur,670632,12.09642,75.54706,bus_stop
 OSM-9467782517,"Manantheri karinthiri metta, kargil bus stop",,Kannur,,11.84888,75.60683,bus_stop
 OSM-9467782518,Palayi bus stop,,Kannur,,11.84636,75.57492,bus_stop
-OSM-9765280488,Perumba,,Kannur,,12.10975,75.21862,bus_stop
 OSM-9765354898,LIC Junction,,Kannur,,12.11346,75.21057,bus_stop
 OSM-9765389012,Krishnapilla Smaraka Waiting Shed,,Kannur,,12.11292,75.20542,bus_stop
 OSM-9775890256,Kotti,,Kannur,,12.09096,75.1943,bus_stop
-OSM-9775890274,Punnakadavu,,Kannur,,12.07545,75.19469,bus_stop
 OSM-9775890282,Vadakkumbad,,Kannur,,12.07496,75.18316,bus_stop
 OSM-9775890289,CM Musahaji Sahib Smaraka Waiting Shelter,,Kannur,,12.07727,75.18613,bus_stop
 OSM-9775890298,Vadukkumbad,,Kannur,,12.07576,75.18785,bus_stop
@@ -8215,7 +7834,6 @@ OSM-10677590274,chenayannoor,,Kannur,,12.06815,75.38191,bus_stop
 OSM-10677625249,Thiruvattoor,തിരുവട്ടൂർ,Kannur,,12.09951,75.36455,bus_stop
 OSM-10677625397,Ammanappara,,Kannur,,12.08342,75.32793,bus_stop
 OSM-10706895354,Menachoor,മേനച്ചൂർ,Kannur,,12.08631,75.33489,bus_stop
-OSM-10706895355,Menchoor,മേനച്ചൂർ,Kannur,,12.08636,75.33481,bus_stop
 OSM-10706895356,Ammanappara,,Kannur,,12.07795,75.32725,bus_stop
 OSM-10727476774,Taluk hospital,,Kannur,,12.04487,75.37658,bus_stop
 OSM-10775334739,madam thattu,മഠം തട്ട്,Kannur,,12.13789,75.40251,bus_stop
@@ -8285,7 +7903,6 @@ OSM-13788508863,Edappuzha,എടപ്പുഴ,Kannur,,12.00239,75.7777,bus_sto
 OSM-13788529535,Valayamkode,വളയംകോട്,Kannur,,11.98967,75.75473,bus_stop
 OSM-13788955670,Mangode,മാങ്ങോട്,Kannur,,11.98713,75.78871,bus_stop
 OSM-13788978410,Edathotty,എടത്തൊട്ടി,Kannur,,11.92929,75.71248,bus_stop
-OSM-13788978411,Edathotty,എടത്തൊട്ടി,Kannur,,11.92761,75.71231,bus_stop
 OSM-13791005561,Kodolippuram,,Kannur,,11.95381,75.5371,bus_stop
 OSM-14432502998,Chakkalakkunnu,,Kannur,,12.20731,75.37267,bus_stop
 TVC-RAIL,Thiruvananthapuram Central,തിരുവനന്തപുരം സെൻട്രൽ,Thiruvananthapuram,695014,8.4875,76.9525,rail_station
@@ -8320,8 +7937,6 @@ AAY-RAIL,ARALVAYMOLI,,,,8.249207,77.529302,rail_station
 ADPT-RAIL,ANDIPATTI,,,,9.9938,77.619,rail_station
 AFK-RAIL,ANGAMALI,,,,10.1834,76.3776,rail_station
 AKK-RAIL,AKKIHEBBAIU,,,,12.62476,76.377468,rail_station
-ALLP-2-RAIL,ALAPPUZHA,,,,9.4835,76.3222,rail_station
-AMPA-2-RAIL,AMBALAPPUZHA,,,,9.386149,76.363907,rail_station
 AMVA-RAIL,AMARAVILA HALT,,,,8.396809,77.100062,rail_station
 AMY-RAIL,AKATHUMURI,,,,8.70016,76.758642,rail_station
 ANC-RAIL,ANNECHAKANAHALI,,,,12.73814,76.283054,rail_station
@@ -8346,21 +7961,18 @@ BJM-RAIL,BHAGAVATHIPURAM,,,,9.0188,77.1918,rail_station
 BLGA-RAIL,BELAGULA,,,,12.387581,76.587753,rail_station
 BRAM-RAIL,BALARAMPURAM,,,,8.4303,77.0515,rail_station
 BRBL-RAIL,BIRAHALLI,,,,12.667472,76.385536,rail_station
-CAN-2-RAIL,KANNUR,,,,11.871,75.3687,rail_station
 CBE-RAIL,COIMBATORE JN,,,,10.997479,76.966138,rail_station
 CBF-RAIL,COIMBATORE NORTH JN.,,,,11.020227,76.954594,rail_station
 CDRA-RAIL,CHANDERA,,,,12.1794,75.1679,rail_station
 CGHD-RAIL,CHINNADAGUDIHDI,,,,12.0841,76.732,rail_station
 CGKR-RAIL,CHANDAGIRIKOPAL,,,,12.485437,76.730447,rail_station
 CGV-RAIL,CHINGAVANAM,,,,9.5375,76.5256,rail_station
-CGY-2-RAIL,CHANGANASSERI,,,,9.449781,76.548314,rail_station
 CHPD-RAIL,CHEPPAD,,,,9.232969,76.477032,rail_station
 CHV-RAIL,CHARVATTUR,,,,12.2137,75.1548,rail_station
 CKI-RAIL,CHALAKUDI,,,,10.3019,76.3219,rail_station
 CMC-RAIL,CHEMANCHERI,,,,11.4048,75.7196,rail_station
 CMJ-RAIL,CHAMARAJAPURAM,,,,12.2982,76.6376,rail_station
 CMNR-RAIL,CHAMARAJANAGAR,,,,11.9347,76.9327,rail_station
-CNGR-2-RAIL,CHENGANNUR,,,,9.3194,76.6081,rail_station
 CNV-RAIL,KINATTUKKADAVU,,,,10.8135,77.0237,rail_station
 CPT-RAIL,CHANNAPATNA,,,,12.6592,77.2033,rail_station
 CQA-RAIL,CHERUKARA,,,,10.928888,76.227779,rail_station
@@ -8380,7 +7992,6 @@ EKN-RAIL,EZHUKONE,,,,8.9792,76.7151,rail_station
 ELM-RAIL,ELIMALA,,,,12.0765,75.2137,rail_station
 ERL-RAIL,ERANIEL,,,,8.213,77.3086,rail_station
 ETK-RAIL,ETAKKOT,,,,11.8059,75.4435,rail_station
-ETM-2-RAIL,ETTUMANUR,,,,9.6765,76.5454,rail_station
 ETMD-RAIL,ETTIMADAI,,,,10.8985,76.8969,rail_station
 ETR-RAIL,ELATTUR,,,,11.3463,75.7411,rail_station
 EVA-RAIL,EDAVAI,,,,8.763023,76.697617,rail_station
@@ -8388,7 +7999,6 @@ EZP-RAIL,EZHUPPUNNA,,,,9.819888,76.301991,rail_station
 FK-RAIL,FEROK,,,,11.1749,75.8302,rail_station
 GMGM-RAIL,GOMANGALAM,,,,10.6031,77.1449,rail_station
 GUV-RAIL,GURUVAYUR,,,,10.597,76.0456,rail_station
-HAD-2-RAIL,HARIPAD,,,,9.2799,76.4625,rail_station
 HAH-RAIL,HOSA AGRAHARA,,,,12.561098,76.364937,rail_station
 HJL-RAIL,HEJJALA,,,,12.8459,77.4168,rail_station
 HLG-RAIL,HILLIGROVE,,,,11.3366,76.837,rail_station
@@ -8433,7 +8043,6 @@ KN-RAIL,KADALUNDI,,,,11.1337,75.8283,rail_station
 KNYR-RAIL,KANIURU HALT,,,,12.717377,75.365696,rail_station
 KPQ-RAIL,KANNAPURAM,,,,11.9842,75.3139,rail_station
 KPTM-RAIL,KANJIRAMITTAM,,,,9.861981,76.410599,rail_station
-KPY-2-RAIL,KARUNAGAPPALLI,,,,9.065568,76.544323,rail_station
 KQK-RAIL,KOTIKULAM,,,,12.4234,75.0239,rail_station
 KRAN-RAIL,KORATTI ANGADI,,,,10.260533,76.356311,rail_station
 KRKD-RAIL,KARAKAD,,,,10.7823,76.2274,rail_station
@@ -8452,7 +8061,6 @@ KVTA-RAIL,KARUVATTA HALT,,,,9.316661,76.431112,rail_station
 KVU-RAIL,KADAKAVUR,,,,8.6792,76.7668,rail_station
 KXP-RAIL,KANIYAPURAM,,,,8.587302,76.854172,rail_station
 KXT-RAIL,KETTI,,,,11.3816,76.7371,rail_station
-KYJ-2-RAIL,KAYANKULAM JN,,,,9.182176,76.512523,rail_station
 KYZ-RAIL,KIZHA PULIYUR,,,,8.956764,77.323451,rail_station
 KZC-RAIL,KULUKKALUR,,,,10.867867,76.239023,rail_station
 KZE-RAIL,KANHANGAD,,,,12.3198,75.0848,rail_station
@@ -8481,7 +8089,6 @@ MTE-RAIL,METTUR,,,,8.874726,77.369499,rail_station
 MTP-RAIL,METUPALAIYAM,,,,11.3,76.9348,rail_station
 MUC-RAIL,MULLURCARAI,,,,10.706153,76.271725,rail_station
 MUKE-RAIL,MUKKALI,,,,11.6838,75.5499,rail_station
-MVLK-2-RAIL,MAVELIKARA,,,,9.2395,76.5457,rail_station
 MVRD-RAIL,MAIVADI ROAD,,,,10.5632,77.3162,rail_station
 MXM-RAIL,MINATCHIPURAM,,,,10.6299,76.8755,rail_station
 MYA-RAIL,MANDYA,,,,12.5291,76.8972,rail_station
@@ -8533,7 +8140,6 @@ PTJ-RAIL,PODANUR JN,,,,10.9649,76.9896,rail_station
 PUK-RAIL,PUDUKAD,,,,10.4206,76.2608,rail_station
 PUM-RAIL,PALLIPPURAM,,,,10.8417,76.1122,rail_station
 PUU-RAIL,PUNALUR,,,,9.023,76.9157,rail_station
-PVRD-2-RAIL,PIRAVAM ROAD,,,,9.8291,76.4552,rail_station
 PVU-RAIL,PARAVUR,,,,8.8158,76.6683,rail_station
 PY-RAIL,PERUNDURAI,,,,11.2532,77.6286,rail_station
 PYD-RAIL,PALLIYADI,,,,8.2652,77.2597,rail_station
@@ -8552,8 +8158,6 @@ SJPM-RAIL,SUJATA PURAM HALT,,,,12.140033,76.675301,rail_station
 SMD-RAIL,CHERAN MAHADEVI,,,,8.678779,77.56176,rail_station
 SNKL-RAIL,SANKARANKOVIL,,,,9.1766,77.526,rail_station
 SNO-RAIL,SOMANUR,,,,11.0868,77.1859,rail_station
-SRR-2-RAIL,SHORANUR JN,,,,10.7589,76.2723,rail_station
-SRTL-2-RAIL,CHERTHALA,,,,9.6909,76.3251,rail_station
 SRVN-RAIL,SRAVANUR,,,,12.743163,76.355324,rail_station
 STE-RAIL,SAGARKATTE,,,,12.426015,76.46244,rail_station
 STKT-RAIL,SASTHANKOTTA,,,,9.0312,76.6008,rail_station
@@ -8566,16 +8170,13 @@ TENI-RAIL,TENI,,,,10.014285,77.472904,rail_station
 THX-RAIL,TOVALAI,,,,8.227885,77.506042,rail_station
 TKQ-RAIL,TRIKARPUR,,,,12.1417,75.1757,rail_station
 TKT-RAIL,TIKKOTTI,,,,11.4902,75.6261,rail_station
-TLY-2-RAIL,THALASSERY,,,,11.75305,75.492897,rail_station
 TML-RAIL,TENMALAI,,,,8.967997,77.071667,rail_station
 TMPY-RAIL,TUMBOLI,,,,9.51882,76.321507,rail_station
-TRVL-2-RAIL,TIRUVALLA,,,,9.3917,76.5798,rail_station
 TRVZ-RAIL,TIRUVIZHA,,,,9.641708,76.326141,rail_station
 TSI-RAIL,TENKASI JN,,,,8.964013,77.307358,rail_station
 TUA-RAIL,TIRUNNAVAYA,,,,10.8746,75.9855,rail_station
 TUP-RAIL,TIRUPPUR,,,,11.1093,77.3416,rail_station
 TUV-RAIL,TUVVUR,,,,11.120465,76.282883,rail_station
-TUVR-2-RAIL,TURAVUR,,,,9.773179,76.310349,rail_station
 TVCN-RAIL,THIRUVANANTHAPURAM NORTH,,,,8.5101,76.8969,rail_station
 TVCS-RAIL,THIRUVANANTHAPURAM SOUTH,,,,8.4535305,77.0102779,rail_station
 TVP-RAIL,THIRUVANANTHAPURAM PETTAH,,,,8.494614,76.931763,rail_station
@@ -8586,7 +8187,6 @@ UAM-RAIL,UDAGAMANDALAM,,,,11.4049,76.6951,rail_station
 UDT-RAIL,UDUMALAIPPETTAI,,,,10.5789,77.2501,rail_station
 UKL-RAIL,UTTUKULI,,,,11.1562,77.4483,rail_station
 ULL-RAIL,ULLAL,,,,12.7916,74.855,rail_station
-VAK-2-RAIL,VARKALA,,,,8.7408,76.723,rail_station
 VAPM-RAIL,VALAPATTANAM,,,,11.9273,75.3459,rail_station
 VARD-RAIL,VAIKAM ROAD,,,,9.777408,76.474371,rail_station
 VAY-RAIL,VAYALAR,,,,9.741712,76.311378,rail_station

@@ -89,7 +89,7 @@ const translations = {
     stopsAwayOne: "1 stop away",
     stopsAwayOther: "{count} stops away",
     alreadyPassed: "already passed",
-    scheduledNoCheckin: "Scheduled departure • No live check-in yet",
+    scheduledNoCheckin: "Awaiting live driver/commuter check-in • Tap button to report live position",
     catchabilityUnavailable: "Catchability unavailable",
     ntesLiveStatus: "NTES Live Status ↗",
     checkIn: "I'm on this bus / Just saw it",
@@ -182,7 +182,7 @@ const translations = {
     stopsAwayOne: "1 സ്റ്റോപ്പ് അകലെ",
     stopsAwayOther: "{count} സ്റ്റോപ്പുകൾ അകലെ",
     alreadyPassed: "ഇതിനകം കടന്നുപോയി",
-    scheduledNoCheckin: "ഷെഡ്യൂൾ പുറപ്പെടൽ • തത്സമയ ചെക്ക്-ഇൻ ഇതുവരെ ഇല്ല",
+    scheduledNoCheckin: "ഡ്രൈവർ/യാത്രക്കാരുടെ തത്സമയ ചെക്ക്-ഇൻ കാത്തിരിക്കുന്നു • തത്സമയ സ്ഥാനം അറിയിക്കാൻ ബട്ടൺ അമർത്തുക",
     catchabilityUnavailable: "എത്തിച്ചേരാനുള്ള സമയം ലഭ്യമല്ല",
     ntesLiveStatus: "NTES Live Status ↗",
     checkIn: "ഞാൻ ഈ ബസിലുണ്ട് / ഇപ്പോൾ കണ്ടു",
@@ -1308,7 +1308,7 @@ async function submitCheckIn(arrival, button) {
       );
     }
     showToast(text("checkInSuccess"));
-    await loadArrivals();
+    await loadArrivals({ preserveExisting: false });
   } catch (error) {
     console.error("Could not submit check-in:", error);
     showToast(text("checkInFailed"), true);

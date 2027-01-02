@@ -2,13 +2,17 @@ import csv
 import math
 import os
 
+from deduplicate_stops import (
+    deduplicate_stop_rows,
+    rail_station_match_distance,
+)
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 KERALA_BOUNDS = (8.15, 12.85, 74.80, 77.65)
 EARTH_RADIUS_KM = 6371.0
 TRACK_FACTOR = 1.15
-STATION_MATCH_RADIUS_METERS = 300.0
 
 STOPS_HEADERS = [
     "stop_code",
@@ -160,17 +164,29 @@ def map_kerala_stops(gtfs_stops, existing_stops):
             continue
 
         closest_station = None
-        closest_distance = STATION_MATCH_RADIUS_METERS
+        closest_distance = math.inf
+        station_name = (
+            gtfs_stop.get("stop_name_en")
+            or gtfs_stop.get("stop_name")
+            or stop_id
+        )
+        station_code = normalize_station_code(
+            gtfs_stop.get("stop_code") or stop_id
+        ) + "-RAIL"
+        candidate_station = {
+            "stop_code": station_code,
+            "name_en": station_name,
+            "lat": lat,
+            "lon": lon,
+        }
         for station in rail_stations:
             try:
-                station_lat = float(station["lat"])
-                station_lon = float(station["lon"])
+                distance = rail_station_match_distance(
+                    candidate_station, station
+                )
             except (KeyError, TypeError, ValueError):
                 continue
-            distance = haversine_meters(
-                lat, lon, station_lat, station_lon
-            )
-            if distance <= closest_distance:
+            if distance is not None and distance < closest_distance:
                 closest_station = station
                 closest_distance = distance
 
@@ -186,11 +202,7 @@ def map_kerala_stops(gtfs_stops, existing_stops):
         code = _new_station_code(gtfs_stop, used_codes)
         station = {
             "stop_code": code,
-            "name_en": (
-                gtfs_stop.get("stop_name_en")
-                or gtfs_stop.get("stop_name")
-                or code
-            ),
+            "name_en": station_name or code,
             "name_ml": gtfs_stop.get("stop_name_ml", ""),
             "district": "",
             "pincode": "",
@@ -439,6 +451,9 @@ def sync_rail_gtfs(data_dir=DATA_DIR, gtfs_dir=None):
     existing_stops = read_csv_rows(stops_path, expected_headers=STOPS_HEADERS)
     routes = read_csv_rows(routes_path, expected_headers=ROUTES_HEADERS)
     trips = read_csv_rows(trips_path, expected_headers=TRIPS_HEADERS)
+    existing_stops, routes, dedup_before_sync = deduplicate_stop_rows(
+        existing_stops, routes
+    )
     gtfs_stops = read_csv_rows(
         os.path.join(gtfs_dir, "stops.txt"),
         required_headers=("stop_id", "stop_name", "stop_lat", "stop_lon"),
@@ -585,6 +600,9 @@ def sync_rail_gtfs(data_dir=DATA_DIR, gtfs_dir=None):
     updated_stops = existing_stops + new_stations
     updated_routes = routes + new_routes
     updated_trips = trips + new_trips
+    updated_stops, updated_routes, dedup_after_sync = deduplicate_stop_rows(
+        updated_stops, updated_routes
+    )
     write_csvs_atomically(
         (
             (stops_path, STOPS_HEADERS, updated_stops),
@@ -594,10 +612,18 @@ def sync_rail_gtfs(data_dir=DATA_DIR, gtfs_dir=None):
     )
 
     return {
-        "new_stations": len(new_stations),
+        "new_stations": max(0, len(updated_stops) - len(existing_stops)),
         "reused_stations": reused_station_count,
         "new_routes": len(new_routes),
         "new_trips": len(new_trips),
+        "merged_rail_stations": (
+            dedup_before_sync["rail_stations_merged"]
+            + dedup_after_sync["rail_stations_merged"]
+        ),
+        "merged_bus_stops": (
+            dedup_before_sync["bus_stops_merged"]
+            + dedup_after_sync["bus_stops_merged"]
+        ),
     }
 
 
@@ -608,5 +634,7 @@ if __name__ == "__main__":
         f"{summary['new_stations']} new Kerala stations, "
         f"{summary['reused_stations']} existing stations reused, "
         f"{summary['new_routes']} routes, "
-        f"{summary['new_trips']} trips added."
+        f"{summary['new_trips']} trips added, "
+        f"{summary['merged_rail_stations']} duplicate rail stations merged, "
+        f"{summary['merged_bus_stops']} duplicate bus stops merged."
     )
