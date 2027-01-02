@@ -74,6 +74,8 @@ const translations = {
     online: "Connection restored.",
     footer: "Built for Kerala. Updated by commuters.",
     liveEta: "Live ETA",
+    trainNumberBadge: "Train No. {number}",
+    tripCompletedForToday: "Trip completed for today",
     scheduledTime: "Scheduled time",
     scheduledArrival: "Scheduled",
     scheduleHeading: "Schedule & Catchability",
@@ -173,6 +175,8 @@ const translations = {
     online: "കണക്ഷൻ പുനഃസ്ഥാപിച്ചു.",
     footer: "കേരളത്തിനായി. യാത്രക്കാർ പുതുക്കുന്നത്.",
     liveEta: "തത്സമയ എത്തിച്ചേരൽ",
+    trainNumberBadge: "ട്രെയിൻ നമ്പർ {number}",
+    tripCompletedForToday: "ഇന്നത്തെ യാത്ര പൂർത്തിയായി",
     scheduledTime: "ഷെഡ്യൂൾ സമയം",
     scheduledArrival: "ഷെഡ്യൂൾ",
     scheduleHeading: "സമയക്രമവും എത്തിച്ചേരൽ സാധ്യതയും",
@@ -759,6 +763,18 @@ function modeLabel(mode) {
   return mode || "Transit";
 }
 
+function routeBadgeLabel(arrival) {
+  const mode = String(arrival.mode || "").toLowerCase();
+  const routeNumber = String(arrival.route_number || "");
+  if (mode === "rail") {
+    const trainNumber = routeNumber
+      .replace(/^RAIL-/i, "")
+      .replace(/-\d+$/, "");
+    return text("trainNumberBadge", { number: trainNumber || routeNumber });
+  }
+  return routeNumber || "—";
+}
+
 function makeElement(tagName, className, content) {
   const element = document.createElement(tagName);
   if (className) {
@@ -810,18 +826,29 @@ function createStopTimeline(arrival) {
           ? stop.stop_name_ml || stop.stop_name_en
           : stop.stop_name_en || stop.stop_name_ml;
       const time = stop.estimated_time || stop.scheduled_time || "—";
+      const statusText =
+        currentLanguage === "ml"
+          ? stop.status_text_ml || stop.status_text
+          : stop.status_text || stop.status_text_ml;
       const item = makeElement("li", `stop-timeline-item is-${status}`);
       item.append(makeElement("span", "stop-timeline-marker"));
 
       const stopDetails = makeElement("div", "stop-timeline-details");
       stopDetails.append(makeElement("span", "stop-timeline-name", stopName || ""));
-      const timeLabel = passed
-        ? "timelinePassed"
-        : isNext
-          ? "timelineNext"
-          : "timelineUpcoming";
       stopDetails.append(
-        makeElement("span", "stop-timeline-time", text(timeLabel, { time }))
+        makeElement(
+          "span",
+          "stop-timeline-time",
+          statusText ||
+            text(
+              passed
+                ? "timelinePassed"
+                : isNext
+                  ? "timelineNext"
+                  : "timelineUpcoming",
+              { time }
+            )
+        )
       );
       if (
         stop.scheduled_time &&
@@ -877,6 +904,7 @@ function createRunningStatusPanel(arrival) {
     makeElement("span", "", text(sourceLabels[source]))
   );
   panel.append(statusPill);
+  const isCompleted = arrival.trip_state === "completed";
 
   const progressHeadline =
     currentLanguage === "ml"
@@ -889,9 +917,9 @@ function createRunningStatusPanel(arrival) {
   }
 
   const location = makeElement("p", "running-location");
-  if (source === "scheduled") {
+  if (source === "scheduled" && !isCompleted) {
     location.textContent = text("scheduledNoCheckin");
-  } else if (!progressHeadline) {
+  } else if (source !== "scheduled" && !progressHeadline) {
     const stopName =
       currentLanguage === "ml"
         ? arrival.last_crossed_stop_name_ml ||
@@ -958,7 +986,7 @@ function createArrivalCard(arrival, catchabilityLabel) {
   const topLine = makeElement("div", "card-topline");
   const routeHeading = makeElement("div", "route-heading");
   routeHeading.append(
-    makeElement("span", "route-number", arrival.route_number || "—"),
+    makeElement("span", "route-number", routeBadgeLabel(arrival)),
     makeElement(
       "h3",
       "route-title",
@@ -1010,6 +1038,7 @@ function createArrivalCard(arrival, catchabilityLabel) {
 
   const etaRow = makeElement("div", "eta-row");
   const etaCopy = makeElement("div", "eta-copy");
+  const isCompleted = arrival.trip_state === "completed";
   const etaLabel = arrival.full_day_timetable
     ? text("timetableStopTime")
     : arrival.is_live
@@ -1046,10 +1075,26 @@ function createArrivalCard(arrival, catchabilityLabel) {
   etaRow.append(etaCopy);
   schedule.append(etaRow);
 
-  const checkInButton = makeElement("button", "checkin-button", checkInLabel(arrival));
-  checkInButton.type = "button";
-  checkInButton.addEventListener("click", () => submitCheckIn(arrival, checkInButton));
-  schedule.append(checkInButton);
+  if (isCompleted) {
+    schedule.append(
+      makeElement(
+        "span",
+        "trip-completed-badge",
+        text("tripCompletedForToday")
+      )
+    );
+  } else {
+    const checkInButton = makeElement(
+      "button",
+      "checkin-button",
+      checkInLabel(arrival)
+    );
+    checkInButton.type = "button";
+    checkInButton.addEventListener("click", () =>
+      submitCheckIn(arrival, checkInButton)
+    );
+    schedule.append(checkInButton);
+  }
 
   layout.append(schedule, createRunningStatusPanel(arrival));
   card.append(layout);
@@ -1350,6 +1395,9 @@ function getCurrentPosition() {
 }
 
 async function submitCheckIn(arrival, button) {
+  if (arrival.trip_state === "completed") {
+    return;
+  }
   const stopId = Number(fromStopSelect.value);
   if (!Number.isInteger(stopId) || stopId <= 0) {
     showToast(text("sameStop"), true);

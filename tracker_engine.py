@@ -396,10 +396,8 @@ def get_upcoming_arrivals(
     mode_clause = ""
     route_params = [from_stop_id]
     destination_join = ""
-    destination_select = "NULL AS to_stop_sequence,"
     destination_condition = ""
     if not full_timetable:
-        destination_select = "to_rs.stop_sequence AS to_stop_sequence,"
         destination_join = """
             JOIN transit_route_stops AS to_rs
               ON to_rs.route_id = r.route_id AND to_rs.stop_id = ?
@@ -424,9 +422,6 @@ def get_upcoming_arrivals(
             SELECT r.route_id, r.route_number, r.name_en, r.name_ml, r.mode,
                    from_rs.stop_sequence AS from_stop_sequence,
                    from_rs.mins_from_origin AS from_mins_from_origin,
-            """
-            + destination_select
-            + """
                    final_rs.stop_id AS final_stop_id,
                    final_stop.name_en AS final_destination_en,
                    final_stop.name_ml AS final_destination_ml
@@ -457,18 +452,14 @@ def get_upcoming_arrivals(
             cursor.execute(
                 """
                 SELECT rs.stop_sequence, rs.mins_from_origin,
+                       rs.stop_id,
                        s.name_en AS stop_name_en, s.name_ml AS stop_name_ml
                 FROM transit_route_stops AS rs
                 JOIN transit_stops AS s ON s.stop_id = rs.stop_id
                 WHERE rs.route_id = ?
-                  AND (? IS NULL OR rs.stop_sequence <= ?)
                 ORDER BY rs.stop_sequence
                 """,
-                (
-                    route["route_id"],
-                    route["to_stop_sequence"],
-                    route["to_stop_sequence"],
-                ),
+                (route["route_id"],),
             )
             route_stops = cursor.fetchall()
             cursor.execute(
@@ -478,7 +469,6 @@ def get_upcoming_arrivals(
                        live.confirmations, live.source_type,
                        live.reporter_ids_json,
                        last_rs.stop_sequence AS last_stop_sequence,
-                       last_rs.mins_from_origin AS last_mins_from_origin,
                        last_stop.name_en AS last_crossed_stop_name,
                        last_stop.name_ml AS last_crossed_stop_name_ml
                 FROM transit_trips AS t
@@ -517,48 +507,289 @@ def get_upcoming_arrivals(
                     crossed_at_dt = datetime.fromisoformat(trip["crossed_at"])
                     if crossed_at_dt.tzinfo is None:
                         crossed_at_dt = crossed_at_dt.replace(tzinfo=IST)
+                crossed_at_local = (
+                    crossed_at_dt.astimezone(IST)
+                    if crossed_at_dt is not None
+                    else None
+                )
                 has_live_data = (
                     crossed_at_dt is not None
                     and timedelta(0)
                     <= now_ist - crossed_at_dt
                     <= timedelta(minutes=90)
+                    and trip["last_stop_sequence"] is not None
                     and _has_corroborated_live_status(
                         trip["source_type"],
                         trip["confirmations"],
                         trip["reporter_ids_json"],
                     )
                 )
-                if (
-                    has_live_data
-                    and trip["last_stop_sequence"] is not None
-                    and trip["last_stop_sequence"] <= route["from_stop_sequence"]
-                ):
-                    live_eta_dt = crossed_at_dt + timedelta(
-                        minutes=(
-                            route["from_mins_from_origin"]
-                            - trip["last_mins_from_origin"]
+                from_stop_index = next(
+                    index
+                    for index, route_stop in enumerate(route_stops)
+                    if route_stop["stop_sequence"] == route["from_stop_sequence"]
+                )
+                live_stop_index = next(
+                    (
+                        index
+                        for index, route_stop in enumerate(route_stops)
+                        if (
+                            has_live_data
+                            and route_stop["stop_sequence"]
+                            == trip["last_stop_sequence"]
                         )
-                    )
-                    live_eta = live_eta_dt.strftime("%H:%M")
-                    is_live = True
-                    delay_mins = trip["delay_mins"]
-                    confirmations = trip["confirmations"]
-                    status = "On Route"
-                elif (
+                    ),
+                    None,
+                )
+                is_live_report = (
                     has_live_data
-                    and trip["last_stop_sequence"] is not None
-                    and trip["last_stop_sequence"] > route["from_stop_sequence"]
+                    and live_stop_index is not None
+                    and crossed_at_local is not None
+                )
+                estimated_stop_datetimes = []
+                live_delay_minutes = 0
+                if is_live_report:
+                    live_stop = route_stops[live_stop_index]
+                    scheduled_live_stop_dt = origin_departure_dt + timedelta(
+                        minutes=live_stop["mins_from_origin"]
+                    )
+                    live_delay_minutes = int(
+                        (
+                            crossed_at_local - scheduled_live_stop_dt
+                        ).total_seconds()
+                        // 60
+                    )
+
+                for index, route_stop in enumerate(route_stops):
+                    scheduled_stop_dt = origin_departure_dt + timedelta(
+                        minutes=route_stop["mins_from_origin"]
+                    )
+                    if is_live_report and index <= live_stop_index:
+                        minutes_before_live_stop = (
+                            route_stops[live_stop_index]["mins_from_origin"]
+                            - route_stop["mins_from_origin"]
+                        )
+                        estimated_stop_dt = crossed_at_local - timedelta(
+                            minutes=minutes_before_live_stop
+                        )
+                    elif is_live_report:
+                        segment_minutes = (
+                            route_stop["mins_from_origin"]
+                            - route_stops[live_stop_index]["mins_from_origin"]
+                        )
+                        estimated_stop_dt = crossed_at_local + timedelta(
+                            minutes=segment_minutes
+                        )
+                    else:
+                        estimated_stop_dt = scheduled_stop_dt
+                    estimated_stop_datetimes.append(estimated_stop_dt)
+
+                trip_started_today = (
+                    bool(estimated_stop_datetimes)
+                    and estimated_stop_datetimes[0].date() == now_ist.date()
+                    and estimated_stop_datetimes[0] <= now_ist
+                )
+                if (
+                    route_stops
+                    and estimated_stop_datetimes[-1] <= now_ist
+                    and trip_started_today
                 ):
-                    live_eta = scheduled_arrival
-                    is_live = True
-                    delay_mins = trip["delay_mins"]
-                    confirmations = trip["confirmations"]
-                    status = "Departed"
+                    trip_state = "completed"
+                elif estimated_stop_datetimes and estimated_stop_datetimes[0] <= now_ist:
+                    trip_state = "en_route"
                 else:
-                    live_eta = scheduled_arrival
-                    is_live = False
-                    delay_mins = 0
-                    confirmations = 0
+                    trip_state = "scheduled"
+
+                is_live = is_live_report
+                delay_mins = live_delay_minutes if is_live_report else 0
+                confirmations = (
+                    trip["confirmations"] if is_live_report else 0
+                )
+                status_source = (
+                    "verified_driver"
+                    if is_live_report and trip["source_type"] == "verified_driver"
+                    else "crowd_checkin"
+                    if is_live_report
+                    else "scheduled"
+                )
+                last_crossed_stop_name = (
+                    trip["last_crossed_stop_name"] if is_live_report else None
+                )
+                last_crossed_stop_name_ml = (
+                    trip["last_crossed_stop_name_ml"] if is_live_report else None
+                )
+                last_crossed_time = (
+                    crossed_at_local.strftime("%H:%M")
+                    if is_live_report
+                    else None
+                )
+                stops_away = (
+                    route["from_stop_sequence"] - trip["last_stop_sequence"]
+                    if (
+                        is_live_report
+                        and trip["last_stop_sequence"]
+                        <= route["from_stop_sequence"]
+                    )
+                    else None
+                )
+                stop_timeline = []
+                for index, route_stop in enumerate(route_stops):
+                    scheduled_stop_dt = origin_departure_dt + timedelta(
+                        minutes=route_stop["mins_from_origin"]
+                    )
+                    estimated_stop_dt = estimated_stop_datetimes[index]
+                    estimated_time = estimated_stop_dt.strftime("%H:%M")
+                    scheduled_time = scheduled_stop_dt.strftime("%H:%M")
+                    stop_name_en = route_stop["stop_name_en"]
+                    stop_name_ml = route_stop["stop_name_ml"] or stop_name_en
+                    passed = estimated_stop_dt <= now_ist
+                    mins_away = int(
+                        (estimated_stop_dt - now_ist).total_seconds() // 60
+                    )
+                    eta_suffix_en = ""
+                    eta_suffix_ml = ""
+                    if not passed and 0 < mins_away <= 60 and index not in {
+                        0,
+                        len(route_stops) - 1,
+                    }:
+                        eta_suffix_en = f" • in {mins_away} min"
+                        eta_suffix_ml = f" • {mins_away} മിനിറ്റിനകം"
+
+                    if index == 0:
+                        status_text = (
+                            f"Started from {stop_name_en} at {estimated_time}"
+                            if passed
+                            else f"Starts from {stop_name_en} at {estimated_time}"
+                        )
+                        status_text_ml = (
+                            f"{stop_name_ml}-ൽ നിന്ന് {estimated_time}-ന് പുറപ്പെട്ടു"
+                            if passed
+                            else f"{stop_name_ml}-ൽ നിന്ന് {estimated_time}-ന് പുറപ്പെടും"
+                        )
+                    elif index == len(route_stops) - 1:
+                        status_text = (
+                            f"Arrived at {stop_name_en} at {estimated_time}"
+                            if passed
+                            else f"ETA {estimated_time}"
+                        )
+                        status_text_ml = (
+                            f"{stop_name_ml}-ൽ {estimated_time}-ന് എത്തിച്ചേർന്നു"
+                            if passed
+                            else f"എത്തിച്ചേരുന്ന സമയം {estimated_time}"
+                        )
+                    elif passed:
+                        status_text = f"Passed {stop_name_en} at {estimated_time}"
+                        status_text_ml = (
+                            f"{stop_name_ml} {estimated_time}-ന് കടന്നു"
+                        )
+                    else:
+                        status_text = f"ETA {estimated_time}{eta_suffix_en}"
+                        status_text_ml = (
+                            f"എത്തിച്ചേരുന്ന സമയം {estimated_time}{eta_suffix_ml}"
+                        )
+                    stop_timeline.append(
+                        {
+                            "stop_id": route_stop["stop_id"],
+                            "stop_sequence": route_stop["stop_sequence"],
+                            "scheduled_mins_from_origin": route_stop[
+                                "mins_from_origin"
+                            ],
+                            "stop_name_en": stop_name_en,
+                            "stop_name_ml": stop_name_ml,
+                            "scheduled_time": scheduled_time,
+                            "estimated_time": estimated_time,
+                            "passed": passed,
+                            "mins_away": mins_away if not passed else None,
+                            "status_text": status_text,
+                            "status_text_ml": status_text_ml,
+                        }
+                    )
+
+                if trip_state == "completed":
+                    final_stop = route_stops[-1]
+                    final_arrival_time = estimated_stop_datetimes[-1].strftime(
+                        "%H:%M"
+                    )
+                    progress_headline = (
+                        f"Arrived at {final_stop['stop_name_en']} "
+                        f"at {final_arrival_time}"
+                    )
+                    progress_headline_ml = (
+                        f"{final_stop['stop_name_ml'] or final_stop['stop_name_en']}-ൽ "
+                        f"{final_arrival_time}-ന് എത്തിച്ചേർന്നു"
+                    )
+                elif is_live_report:
+                    crossed_stop = route_stops[live_stop_index]
+                    crossed_name_en = crossed_stop["stop_name_en"]
+                    crossed_name_ml = (
+                        crossed_stop["stop_name_ml"] or crossed_name_en
+                    )
+                    action_en = "Started from" if live_stop_index == 0 else "Passed"
+                    if live_stop_index == 0:
+                        progress_headline = (
+                            f"{action_en} {crossed_name_en} at {last_crossed_time}"
+                        )
+                        progress_headline_ml = (
+                            f"{crossed_name_ml}-ൽ നിന്ന് {last_crossed_time}-ന് "
+                            "പുറപ്പെട്ടു"
+                        )
+                    else:
+                        progress_headline = (
+                            f"{action_en} {crossed_name_en} at {last_crossed_time}"
+                        )
+                        progress_headline_ml = (
+                            f"{crossed_name_ml} {last_crossed_time}-ന് കടന്നു"
+                        )
+                elif trip_state == "en_route":
+                    passed_indices = [
+                        index
+                        for index, stop in enumerate(stop_timeline)
+                        if stop["passed"]
+                    ]
+                    last_passed_index = passed_indices[-1]
+                    last_passed_stop = stop_timeline[last_passed_index]
+                    if last_passed_index == 0:
+                        progress_headline = (
+                            f"Started from {last_passed_stop['stop_name_en']} "
+                            f"at {last_passed_stop['estimated_time']}"
+                        )
+                        progress_headline_ml = (
+                            f"{last_passed_stop['stop_name_ml']}-ൽ നിന്ന് "
+                            f"{last_passed_stop['estimated_time']}-ന് പുറപ്പെട്ടു"
+                        )
+                    else:
+                        progress_headline = (
+                            f"Passed {last_passed_stop['stop_name_en']} at "
+                            f"{last_passed_stop['estimated_time']} (Scheduled)"
+                        )
+                        progress_headline_ml = (
+                            f"{last_passed_stop['stop_name_ml']} "
+                            f"{last_passed_stop['estimated_time']}-ന് കടന്നു (ഷെഡ്യൂൾ)"
+                        )
+                else:
+                    origin_stop = route_stops[0]
+                    origin_time = estimated_stop_datetimes[0].strftime("%H:%M")
+                    progress_headline = (
+                        f"Starts from {origin_stop['stop_name_en']} at {origin_time}"
+                    )
+                    progress_headline_ml = (
+                        f"{origin_stop['stop_name_ml'] or origin_stop['stop_name_en']}-ൽ "
+                        f"നിന്ന് {origin_time}-ന് പുറപ്പെടും"
+                    )
+
+                live_eta_dt = estimated_stop_datetimes[from_stop_index]
+                live_eta = (
+                    live_eta_dt.strftime("%H:%M")
+                    if is_live_report
+                    else scheduled_arrival
+                )
+                if is_live_report:
+                    status = (
+                        "On Route"
+                        if live_stop_index <= from_stop_index
+                        else "Departed"
+                    )
+                else:
                     status = (
                         "Departed"
                         if now_ist
@@ -566,122 +797,21 @@ def get_upcoming_arrivals(
                         else "Scheduled"
                     )
 
-                status_source = (
-                    "verified_driver"
-                    if has_live_data and trip["source_type"] == "verified_driver"
-                    else "crowd_checkin"
-                    if has_live_data
-                    else "scheduled"
+                effective_arrival_dt = (
+                    live_eta_dt if is_live_report else scheduled_arrival_dt
                 )
-                last_crossed_stop_name = (
-                    trip["last_crossed_stop_name"] if has_live_data else None
-                )
-                last_crossed_stop_name_ml = (
-                    trip["last_crossed_stop_name_ml"] if has_live_data else None
-                )
-                last_crossed_time = (
-                    crossed_at_dt.astimezone(IST).strftime("%H:%M")
-                    if has_live_data and crossed_at_dt is not None
-                    else None
-                )
-                stops_away = (
-                    route["from_stop_sequence"] - trip["last_stop_sequence"]
-                    if (
-                        has_live_data
-                        and trip["last_stop_sequence"] is not None
-                        and trip["last_stop_sequence"]
-                        <= route["from_stop_sequence"]
-                    )
-                    else None
-                )
-                delay_minutes = int(delay_mins or 0)
-                stop_timeline = []
-                for route_stop in route_stops:
-                    scheduled_stop_dt = origin_departure_dt + timedelta(
-                        minutes=route_stop["mins_from_origin"]
-                    )
-                    estimated_stop_dt = scheduled_stop_dt + timedelta(
-                        minutes=delay_minutes
-                    )
-                    stop_timeline.append(
-                        {
-                            "stop_name_en": route_stop["stop_name_en"],
-                            "stop_name_ml": route_stop["stop_name_ml"],
-                            "scheduled_time": scheduled_stop_dt.strftime("%H:%M"),
-                            "estimated_time": estimated_stop_dt.strftime("%H:%M"),
-                            "passed": (
-                                origin_departure_dt <= now_ist
-                                and estimated_stop_dt <= now_ist
-                            ),
-                        }
-                    )
-
-                progress_headline = None
-                progress_headline_ml = None
-                is_live_report = False
-                if last_crossed_stop_name and last_crossed_time:
-                    progress_headline = (
-                        f"Passed {last_crossed_stop_name} at {last_crossed_time}"
-                    )
-                    progress_headline_ml = (
-                        f"{last_crossed_stop_name_ml or last_crossed_stop_name} "
-                        f"{last_crossed_time}-ന് കടന്നു"
-                    )
-                    is_live_report = True
-                else:
-                    passed_before_from = [
-                        (route_stop, timeline_stop)
-                        for route_stop, timeline_stop in zip(
-                            route_stops, stop_timeline
-                        )
-                        if (
-                            route_stop["stop_sequence"]
-                            < route["from_stop_sequence"]
-                            and timeline_stop["passed"]
-                        )
-                    ]
-                    if passed_before_from:
-                        _, previous_stop = passed_before_from[-1]
-                        progress_headline = (
-                            f"Passed {previous_stop['stop_name_en']} at "
-                            f"{previous_stop['scheduled_time']} (Scheduled)"
-                        )
-                        progress_headline_ml = (
-                            f"{previous_stop['stop_name_ml'] or previous_stop['stop_name_en']} "
-                            f"{previous_stop['scheduled_time']}-ന് കടന്നു (ഷെഡ്യൂൾ)"
-                        )
-                    elif origin_departure_dt > now_ist and route_stops:
-                        origin_stop = route_stops[0]
-                        origin_name_en = origin_stop["stop_name_en"]
-                        origin_name_ml = (
-                            origin_stop["stop_name_ml"] or origin_name_en
-                        )
-                        origin_departure_time = origin_departure_dt.strftime("%H:%M")
-                        progress_headline = (
-                            f"Departs {origin_name_en} at {origin_departure_time}"
-                        )
-                        progress_headline_ml = (
-                            f"{origin_name_ml} {origin_departure_time}-ന് പുറപ്പെടും"
-                        )
-
-                if status in {"On Route", "Scheduled"}:
-                    effective_arrival_dt = (
-                        live_eta_dt
-                        if is_live and status == "On Route"
-                        else scheduled_arrival_dt
-                    )
-                elif status == "Departed":
-                    effective_arrival_dt = scheduled_arrival_dt
-                else:
-                    continue
 
                 is_past_today = (
                     effective_arrival_dt < now_ist - timedelta(minutes=15)
                 )
                 if not include_past and not full_timetable:
-                    if status == "Departed":
+                    if trip_state == "completed":
+                        continue
+                    elif status == "Departed":
                         departed_at_dt = (
-                            crossed_at_dt if has_live_data else scheduled_arrival_dt
+                            crossed_at_local
+                            if is_live_report
+                            else scheduled_arrival_dt
                         )
                         if not (
                             now_ist - timedelta(minutes=10)
@@ -704,6 +834,9 @@ def get_upcoming_arrivals(
                     "final_destination_id": route["final_stop_id"],
                     "final_destination_en": route["final_destination_en"],
                     "final_destination_ml": route["final_destination_ml"],
+                    "final_arrival_time": estimated_stop_datetimes[-1].strftime(
+                        "%H:%M"
+                    ),
                     "full_day_timetable": full_timetable,
                     "live_eta": live_eta,
                     "is_live": is_live,
@@ -718,6 +851,7 @@ def get_upcoming_arrivals(
                     "progress_headline": progress_headline,
                     "progress_headline_ml": progress_headline_ml,
                     "is_live_report": is_live_report,
+                    "trip_state": trip_state,
                     "confirmations": confirmations,
                     "status": status,
                 }
@@ -726,9 +860,7 @@ def get_upcoming_arrivals(
 
                 arrivals.append(
                     (
-                        scheduled_arrival_dt
-                        if full_timetable
-                        else effective_arrival_dt,
+                        effective_arrival_dt,
                         arrival,
                     )
                 )

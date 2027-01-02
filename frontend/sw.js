@@ -1,4 +1,4 @@
-const CACHE_NAME = "kerala-transit-static-v14";
+const CACHE_NAME = "kerala-transit-static-v18";
 const STATIC_FILES = new Set([
   "",
   "index.html",
