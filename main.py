@@ -231,7 +231,7 @@ def get_client_ip_hash(request: Request) -> str:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "kerala-transit"}
+    return {"status": "ok"}
 
 
 @app.get("/stops")
