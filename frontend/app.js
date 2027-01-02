@@ -81,6 +81,12 @@ const translations = {
     lateBy: "Late by {minutes} min",
     earlyBy: "Early by {minutes} min",
     runningStatusHeading: "Live Running Status",
+    routeStopsTimes: "Route Stops & Times",
+    timelinePassed: "✓ Passed {time}",
+    timelineNext: "● Next {time}",
+    timelineUpcoming: "○ {time}",
+    timelineScheduled: "Scheduled {time}",
+    timelineUnavailable: "Route times are unavailable.",
     liveLocationUnavailable: "Live check-in recorded • Location unavailable",
     liveVerified: "Live (Verified Driver)",
     liveCommuter: "Live (Commuter)",
@@ -174,6 +180,12 @@ const translations = {
     lateBy: "{minutes} മിനിറ്റ് വൈകി",
     earlyBy: "{minutes} മിനിറ്റ് നേരത്തെ",
     runningStatusHeading: "തത്സമയ ഓട്ടനില",
+    routeStopsTimes: "റൂട്ട് സ്റ്റോപ്പുകളും സമയവും",
+    timelinePassed: "✓ കടന്നു {time}",
+    timelineNext: "● അടുത്തത് {time}",
+    timelineUpcoming: "○ {time}",
+    timelineScheduled: "ഷെഡ്യൂൾ {time}",
+    timelineUnavailable: "റൂട്ട് സമയങ്ങൾ ലഭ്യമല്ല.",
     liveLocationUnavailable: "തത്സമയ ചെക്ക്-ഇൻ രേഖപ്പെടുത്തി • സ്ഥലം ലഭ്യമല്ല",
     liveVerified: "തത്സമയം (സ്ഥിരീകരിച്ച ഡ്രൈവർ)",
     liveCommuter: "തത്സമയം (യാത്രക്കാരൻ)",
@@ -765,6 +777,74 @@ function checkInLabel(arrival) {
   return text(label);
 }
 
+function createStopTimeline(arrival) {
+  const details = makeElement("details", "stop-timeline");
+  const summary = makeElement(
+    "summary",
+    "stop-timeline-toggle",
+    text("routeStopsTimes")
+  );
+  const list = makeElement("ol", "stop-timeline-list");
+  const stops = Array.isArray(arrival.stop_timeline)
+    ? arrival.stop_timeline
+    : [];
+  let nextStopPending = true;
+
+  if (stops.length === 0) {
+    const emptyItem = makeElement(
+      "li",
+      "stop-timeline-empty",
+      text("timelineUnavailable")
+    );
+    list.append(emptyItem);
+  } else {
+    for (const stop of stops) {
+      const passed = stop.passed === true;
+      const isNext = !passed && nextStopPending;
+      if (isNext) {
+        nextStopPending = false;
+      }
+      const status = passed ? "passed" : isNext ? "next" : "upcoming";
+      const stopName =
+        currentLanguage === "ml"
+          ? stop.stop_name_ml || stop.stop_name_en
+          : stop.stop_name_en || stop.stop_name_ml;
+      const time = stop.estimated_time || stop.scheduled_time || "—";
+      const item = makeElement("li", `stop-timeline-item is-${status}`);
+      item.append(makeElement("span", "stop-timeline-marker"));
+
+      const stopDetails = makeElement("div", "stop-timeline-details");
+      stopDetails.append(makeElement("span", "stop-timeline-name", stopName || ""));
+      const timeLabel = passed
+        ? "timelinePassed"
+        : isNext
+          ? "timelineNext"
+          : "timelineUpcoming";
+      stopDetails.append(
+        makeElement("span", "stop-timeline-time", text(timeLabel, { time }))
+      );
+      if (
+        stop.scheduled_time &&
+        stop.estimated_time &&
+        stop.scheduled_time !== stop.estimated_time
+      ) {
+        stopDetails.append(
+          makeElement(
+            "span",
+            "stop-timeline-scheduled",
+            text("timelineScheduled", { time: stop.scheduled_time })
+          )
+        );
+      }
+      item.append(stopDetails);
+      list.append(item);
+    }
+  }
+
+  details.append(summary, list);
+  return details;
+}
+
 function createRunningStatusPanel(arrival) {
   const panel = makeElement("section", "running-status-panel");
   panel.setAttribute("aria-label", text("runningStatusHeading"));
@@ -798,10 +878,20 @@ function createRunningStatusPanel(arrival) {
   );
   panel.append(statusPill);
 
+  const progressHeadline =
+    currentLanguage === "ml"
+      ? arrival.progress_headline_ml || arrival.progress_headline
+      : arrival.progress_headline || arrival.progress_headline_ml;
+  if (progressHeadline) {
+    panel.append(
+      makeElement("p", "progress-headline", progressHeadline)
+    );
+  }
+
   const location = makeElement("p", "running-location");
   if (source === "scheduled") {
     location.textContent = text("scheduledNoCheckin");
-  } else {
+  } else if (!progressHeadline) {
     const stopName =
       currentLanguage === "ml"
         ? arrival.last_crossed_stop_name_ml ||
@@ -824,7 +914,9 @@ function createRunningStatusPanel(arrival) {
       location.textContent = text("liveLocationUnavailable");
     }
   }
-  panel.append(location);
+  if (location.textContent) {
+    panel.append(location);
+  }
 
   const rawDelay = arrival.delay_minutes ?? arrival.delay_mins;
   const delay = Number(rawDelay);
@@ -845,6 +937,7 @@ function createRunningStatusPanel(arrival) {
       punctualityText
     )
   );
+  panel.append(createStopTimeline(arrival));
 
   if (String(arrival.mode).toLowerCase() === "rail") {
     const ntesLink = makeElement("a", "ntes-link", text("ntesLiveStatus"));

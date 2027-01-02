@@ -396,8 +396,10 @@ def get_upcoming_arrivals(
     mode_clause = ""
     route_params = [from_stop_id]
     destination_join = ""
+    destination_select = "NULL AS to_stop_sequence,"
     destination_condition = ""
     if not full_timetable:
+        destination_select = "to_rs.stop_sequence AS to_stop_sequence,"
         destination_join = """
             JOIN transit_route_stops AS to_rs
               ON to_rs.route_id = r.route_id AND to_rs.stop_id = ?
@@ -422,6 +424,9 @@ def get_upcoming_arrivals(
             SELECT r.route_id, r.route_number, r.name_en, r.name_ml, r.mode,
                    from_rs.stop_sequence AS from_stop_sequence,
                    from_rs.mins_from_origin AS from_mins_from_origin,
+            """
+            + destination_select
+            + """
                    final_rs.stop_id AS final_stop_id,
                    final_stop.name_en AS final_destination_en,
                    final_stop.name_ml AS final_destination_ml
@@ -449,6 +454,23 @@ def get_upcoming_arrivals(
         routes = cursor.fetchall()
 
         for route in routes:
+            cursor.execute(
+                """
+                SELECT rs.stop_sequence, rs.mins_from_origin,
+                       s.name_en AS stop_name_en, s.name_ml AS stop_name_ml
+                FROM transit_route_stops AS rs
+                JOIN transit_stops AS s ON s.stop_id = rs.stop_id
+                WHERE rs.route_id = ?
+                  AND (? IS NULL OR rs.stop_sequence <= ?)
+                ORDER BY rs.stop_sequence
+                """,
+                (
+                    route["route_id"],
+                    route["to_stop_sequence"],
+                    route["to_stop_sequence"],
+                ),
+            )
+            route_stops = cursor.fetchall()
             cursor.execute(
                 """
                 SELECT t.trip_id, t.departure_time, t.days_active, t.vehicle_reg,
@@ -482,6 +504,9 @@ def get_upcoming_arrivals(
                 departure_time = datetime.strptime(
                     trip["departure_time"], "%H:%M"
                 ).time()
+                origin_departure_dt = datetime.combine(
+                    now_ist.date(), departure_time, tzinfo=IST
+                )
                 scheduled_arrival_dt = datetime.combine(
                     now_ist.date(), departure_time, tzinfo=IST
                 ) + timedelta(minutes=route["from_mins_from_origin"])
@@ -569,6 +594,75 @@ def get_upcoming_arrivals(
                     )
                     else None
                 )
+                delay_minutes = int(delay_mins or 0)
+                stop_timeline = []
+                for route_stop in route_stops:
+                    scheduled_stop_dt = origin_departure_dt + timedelta(
+                        minutes=route_stop["mins_from_origin"]
+                    )
+                    estimated_stop_dt = scheduled_stop_dt + timedelta(
+                        minutes=delay_minutes
+                    )
+                    stop_timeline.append(
+                        {
+                            "stop_name_en": route_stop["stop_name_en"],
+                            "stop_name_ml": route_stop["stop_name_ml"],
+                            "scheduled_time": scheduled_stop_dt.strftime("%H:%M"),
+                            "estimated_time": estimated_stop_dt.strftime("%H:%M"),
+                            "passed": (
+                                origin_departure_dt <= now_ist
+                                and estimated_stop_dt <= now_ist
+                            ),
+                        }
+                    )
+
+                progress_headline = None
+                progress_headline_ml = None
+                is_live_report = False
+                if last_crossed_stop_name and last_crossed_time:
+                    progress_headline = (
+                        f"Passed {last_crossed_stop_name} at {last_crossed_time}"
+                    )
+                    progress_headline_ml = (
+                        f"{last_crossed_stop_name_ml or last_crossed_stop_name} "
+                        f"{last_crossed_time}-ന് കടന്നു"
+                    )
+                    is_live_report = True
+                else:
+                    passed_before_from = [
+                        (route_stop, timeline_stop)
+                        for route_stop, timeline_stop in zip(
+                            route_stops, stop_timeline
+                        )
+                        if (
+                            route_stop["stop_sequence"]
+                            < route["from_stop_sequence"]
+                            and timeline_stop["passed"]
+                        )
+                    ]
+                    if passed_before_from:
+                        _, previous_stop = passed_before_from[-1]
+                        progress_headline = (
+                            f"Passed {previous_stop['stop_name_en']} at "
+                            f"{previous_stop['scheduled_time']} (Scheduled)"
+                        )
+                        progress_headline_ml = (
+                            f"{previous_stop['stop_name_ml'] or previous_stop['stop_name_en']} "
+                            f"{previous_stop['scheduled_time']}-ന് കടന്നു (ഷെഡ്യൂൾ)"
+                        )
+                    elif origin_departure_dt > now_ist and route_stops:
+                        origin_stop = route_stops[0]
+                        origin_name_en = origin_stop["stop_name_en"]
+                        origin_name_ml = (
+                            origin_stop["stop_name_ml"] or origin_name_en
+                        )
+                        origin_departure_time = origin_departure_dt.strftime("%H:%M")
+                        progress_headline = (
+                            f"Departs {origin_name_en} at {origin_departure_time}"
+                        )
+                        progress_headline_ml = (
+                            f"{origin_name_ml} {origin_departure_time}-ന് പുറപ്പെടും"
+                        )
 
                 if status in {"On Route", "Scheduled"}:
                     effective_arrival_dt = (
@@ -620,6 +714,10 @@ def get_upcoming_arrivals(
                     "stops_away": stops_away,
                     "delay_minutes": int(delay_mins or 0),
                     "status_source": status_source,
+                    "stop_timeline": stop_timeline,
+                    "progress_headline": progress_headline,
+                    "progress_headline_ml": progress_headline_ml,
+                    "is_live_report": is_live_report,
                     "confirmations": confirmations,
                     "status": status,
                 }
